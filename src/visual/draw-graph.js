@@ -69,7 +69,8 @@ export function drawGraph(ctx,p,W,H,s,three,frames=360,talk=null,body=null,phras
  else{
   const a=beginFilm(ctx,W,H,shutterSamples(p,frames,f.motionBlur),(x,t)=>world(x,t,W,H,s,three,talk,body));
   const project=createProjection(state.camera.position,state.camera.target,state.camera.zoom,[360,640]),F=fmtOf(s),focus=F.id===DEFAULT_FORMAT?project(state.camera.target):worldMap(F).toLogical(project(state.camera.target));
-  finishFilm(ctx,a,f,focus,Math.round(p*(frames-1)),F.logical);
+  // GPU-08: a Three backend with post-dof-v1 already drew real depth of field; the 2D softening is not added on top.
+  finishFilm(ctx,a,s.backend==='three'&&three?.depthOfField?{...f,depthOfField:0}:f,focus,Math.round(p*(frames-1)),F.logical);
  }
  const F=fmtOf(s);ctx.save();ctx.scale(W/F.logical.w,H/F.logical.h);
  // Owner 2026-11-26 ("No titles at all" for new films): titles 'none' leaves the top clean (no pill, heading or
