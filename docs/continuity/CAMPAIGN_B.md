@@ -29,7 +29,7 @@ Status words: PLANNED · NEXT · ACTIVE · IMPLEMENTED · TESTED · RENDERED · 
 | GPU-07 | Rich environments and scene dressing | **MERGED** (PR #79 → 924b23f) | `feature/gpu-07-environments` | src/director/rooms.js, tests/gpu07-rooms.test.js, examples/gpu07-classroom.request.json |
 | GPU-08 | Cinematic camera and post-processing | **MERGED** (PR #81 → 8755858; Studio switch PR #82 → 05bd640) | feature/gpu-08-post | gpu08-classroom-r5 |
 | GPU-09 | Scientific and non-character cinematic modes | **MERGED** (PR #83 → 87483ea) | feature/gpu-09-science | gpu09-moon-r2, gpu09-shapes-r3 |
-| GPU-10 | Performance and adaptive quality profiles | step 1 (RP-06 budget check) TESTED, PR open | feature/gpu-10-budget | calibration out/bench/cal-* (not kept after merge) |
+| GPU-10 | Performance and adaptive quality profiles | step 1 MERGED (PR #84 → c95f74b); step 2 Draft TESTED + RENDERED, PR open | feature/gpu-10-draft | gpu10-draft-sw (software GL) |
 | GPU-11 | Intelligent visual direction and Studio integration | PLANNED | — | — |
 | GPU-12 | Final cinematic showcase and v2.0 qualification (proposed tag `v2.0-gpu-cinematic`) | PLANNED | — | — |
 
@@ -373,3 +373,4 @@ Found by the owner in gpu03-product-r1. The same plan exists in gpu00-product-r1
 - 2026-11-28: PR #82 merged ("merge and continue") → main 05bd640. GPU-09 on `feature/gpu-09-science`: owner chose orbits, molecules, maths surfaces, 3D data and networks and the suggested topics; `scene3d` sci3d-v1 (Cinematic only); films gpu09-moon-r1 and gpu09-shapes-r1 PASS, glitch clean.
 - 2026-11-28: owner: random set pieces before the orbit → every shot of a 3D-visual film shows a 3D visual, continuous across cuts; films gpu09-moon-r2 and gpu09-shapes-r3 PASS, glitch clean.
 - 2026-11-28: PR #83 merged → main 87483ea. GPU-10 step 1 on `feature/gpu-10-budget`: owner configured the RP-06 check (stop and ask; 75 % GPU memory, free RAM − 1 GB; adjustable in Studio Advanced and env; unmeasurable GPU → warn, RAM checked); calibration measured (Cinematic ≈ 500 MiB GPU memory per tab).
+- 2026-11-28: PR #84 merged → main c95f74b. GPU-10 step 2 on `feature/gpu-10-draft`: owner wants a Draft for computers without a graphics card; chose "Keep story, simpler shading" and "Suggest + manual"; film gpu10-draft-sw rendered on software GL in 8.9 min, PASS, glitch clean.

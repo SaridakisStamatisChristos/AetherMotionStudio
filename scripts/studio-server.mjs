@@ -68,13 +68,17 @@ async function serveFile(req,res,base,p,{download=false}={}){
 // GPU-10: job options → environment for the render (validated; unknown values are refused with 400).
 export function jobBudgetEnv(input){const e={};
  if(input.budget!==undefined){if(input.budget!=='override')throw status(400,'budget must be override');e.AETHER_BUDGET='override';}
+ // GPU-10 quality tier: 'draft' (no graphics card needed) or 'full'
+ if(input.tier!==undefined){if(!['draft','full'].includes(input.tier))throw status(400,'tier must be draft or full');e.AETHER_QUALITY=input.tier;}
  if(input.concurrency!==undefined){if(!Number.isSafeInteger(input.concurrency)||input.concurrency<1||input.concurrency>16)throw status(400,'concurrency must be 1–16');e.AETHER_CONCURRENCY=String(input.concurrency);}
  if(input.limits!==undefined){const l=input.limits;if(!l||typeof l!=='object'||Array.isArray(l)||Object.keys(l).some(k=>!['gpuSharePct','ramKeepGB'].includes(k)))throw status(400,'limits: {gpuSharePct, ramKeepGB}');
   try{budgetLimits(l);}catch(x){throw status(400,String(x.message));}if(l.gpuSharePct!==undefined)e.AETHER_GPU_SHARE=String(l.gpuSharePct);if(l.ramKeepGB!==undefined)e.AETHER_RAM_KEEP_GB=String(l.ramKeepGB);}
  return e;}
 // The RP-06 stop of a failed job, read from its log (the CLI prints it): the reason and the largest tab count that fits.
-export function budgetStop(log){const m=/RP-06 over-budget: ([^\n]*?)\. Choices:/.exec(String(log));if(!m)return null;const c=/render with (\d+) parallel tab/.exec(String(log));
- return {stopped:true,reason:m[1].slice(0,400),fitsConcurrency:c?Number(c[1]):null,cinematic:/switch to GPU Standard/.test(String(log))};}
+export function budgetStop(log){const L=String(log),q=/RP-05 software-gl-stop: ([^\n]*?)\. Choices: render as Draft, about (\d+) min/.exec(L);
+ if(q)return {stopped:true,kind:'draft',reason:q[1].slice(0,400),draftMinutes:Number(q[2])};
+ const m=/RP-06 over-budget: ([^\n]*?)\. Choices:/.exec(L);if(!m)return null;const c=/render with (\d+) parallel tab/.exec(String(log));
+ return {stopped:true,kind:'budget',reason:m[1].slice(0,400),fitsConcurrency:c?Number(c[1]):null,cinematic:/switch to GPU Standard/.test(String(log))};}
 export function nativeRunner({root,job,snapshot,flags,log,lockToken,env:extra={}}){
  return new Promise((resolve,reject)=>{
   // DUAL-08: the CLI inherits the Studio's render lock for this job.
@@ -106,7 +110,7 @@ export async function createStudio({root=ROOT,dataDir=join(root,'studio-data'),r
  function publicJob(j){return {...j};}
  function update(j,chunk){j.log=(j.log+chunk).slice(-MAX_LOG);if(/QUALITY:|PASS: native|verify/i.test(chunk))j.phase='verification';else if(/Rendered|Rendering|Bundling|Encoded|Compositing/i.test(chunk))j.phase='rendering';else if(/Compiled|Speech-first|Kokoro/i.test(chunk))j.phase='audio preparation';}
  async function startJob(input){
-  keys(input,['id','revision','mode','quality','repair','budget','concurrency','limits'],['id','revision','mode','quality','repair']);
+  keys(input,['id','revision','mode','quality','repair','budget','concurrency','limits','tier'],['id','revision','mode','quality','repair']);
   // GPU-10 RP-06 (owner: stop and ask): a job may render anyway (budget 'override'), use fewer parallel tabs
   // (concurrency 1–16) and carry the person's render limits (Studio Advanced view); passed to the CLI as env variables.
   const budgetEnv=jobBudgetEnv(input);
