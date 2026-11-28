@@ -27,7 +27,7 @@ Status words: PLANNED · NEXT · ACTIVE · IMPLEMENTED · TESTED · RENDERED · 
 | GPU-05 | High-fidelity character system | **MERGED** (PR #76 → 586d938; skeleton/morph/LOD moved to GPU-06 on the owner's word) | `feature/gpu-05-characters` | src/core/hero-characters.js, tests/gpu05-characters.test.js, out/gpu05-portrait-r1-* |
 | GPU-06 | Animation, dialogue and facial performance (+ skeleton, morph targets, LODs, rig adapters from GPU-05) | **MERGED** (step 1 PR #77 → 07c6992; step 2 PR #78 → 7193dfb) | `feature/gpu-06-animation`, `feature/gpu-06-skeleton` | scripts/visemes_rhubarb.py, scripts/setup_rhubarb.py, tools-lock.json, tests/gpu06-mouths.test.js, tests/test_visemes_rhubarb.py |
 | GPU-07 | Rich environments and scene dressing | **MERGED** (PR #79 → 924b23f) | `feature/gpu-07-environments` | src/director/rooms.js, tests/gpu07-rooms.test.js, examples/gpu07-classroom.request.json |
-| GPU-08 | Cinematic camera and post-processing | TESTED + RENDERED, PR open | feature/gpu-08-post | gpu08-classroom-r5 |
+| GPU-08 | Cinematic camera and post-processing | **MERGED** (PR #81 → 8755858); Studio switch PR open | feature/gpu-08-post | gpu08-classroom-r5 |
 | GPU-09 | Scientific and non-character cinematic modes | PLANNED | — | — |
 | GPU-10 | Performance and adaptive quality profiles | PLANNED | — | — |
 | GPU-11 | Intelligent visual direction and Studio integration | PLANNED | — | — |
@@ -369,3 +369,4 @@ Found by the owner in gpu03-product-r1. The same plan exists in gpu00-product-r1
 - 2026-11-28: PR #79 (GPU-07) merged → main 924b23f on the owner's "merge"; renders deleted. Fresh-session handoff prepared (owner "prepare a handoff for next session based on the principles of fod continue"). Next: GPU-08.
 - 2026-11-28: GPU-08 on `feature/gpu-08-post`: owner chose real depth of field via three's own post tools, then made it the Cinematic default; GPU-02's deferred AO tried as opt-in `cinematic.occlusion: 'gtao-v1'` (barely visible at phone size; owner decides). Film gpu08-classroom-r4 PASS, glitch clean.
 - 2026-11-28: owner before the merge: "they lean … better move the hands" → Director dialogue films lose the idle weight shift; hero films gesture with their hands while speaking (`bodyLanguage.gestures`). Film gpu08-classroom-r5 PASS, glitch clean.
+- 2026-11-28: PRs #80 and #81 merged on the owner's "merge" → main 8755858; renders deleted (512 MB). Owner kept AO: Studio gets GPU Cinematic and a Soft contact shadows tick (Advanced only, off by default) on `feature/gpu-08-ao-switch`.

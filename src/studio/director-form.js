@@ -2,6 +2,7 @@
 // Director request (the server validates it again with src/director/schema.js `request`); `scriptHelp` gives the live
 // word count and the owner script rules (docs/SCRIPT_FORMAT.md). Browser-safe: no Node or director imports.
 import {requestSpeech} from './production.js';
+import {CINEMATIC_DEFAULTS} from '../core/render-profiles.js';
 const bad=m=>{throw Error(m)};
 // Casts offered by the form. `interview` is the same cast and voices as examples/gen01-interview.request.json (and the
 // owner's forest script example); `trio` is the TALK-04 three-person cast the form offered before (round-robin turns);
@@ -14,7 +15,11 @@ export const STUDIO_CASTS=Object.freeze({
  narrator:Object.freeze({label:'Narrator only (no characters)',fields:{},dialogue:null})
 });
 // Owner 2026-11-26: roles in captions "Off by default" and "No titles at all" for new films (both are checkboxes).
-export const STUDIO_DEFAULTS=Object.freeze({cast:'interview',backend:'three',profile:'polished',seconds:60,reels:false,speakerNames:false,titles:false,content:'none',format:'vertical-v1',theme:'aether-v1',captionStyle:'box-v1',soundtrack:'mix',music:'soft',font:'auto'});
+// GPU-08 (owner 2026-11-28: "keep it but make it clickable on ui . choose if yes or no . but in advanced . in simple it
+// can be off by default"): backend 'cinematic' = GPU Cinematic (Three.js with renderProfile cinematic-v1 and the
+// Director's Cinematic defaults); softShadows (Advanced view only, default off) adds ambient occlusion (gtao-v1).
+export const STUDIO_BACKENDS=Object.freeze({three:'GPU Standard · Three.js (WebGL)',cinematic:'GPU Cinematic · Three.js (WebGL), depth of field',cpu:'CPU Classic · CPU Canvas'});
+export const STUDIO_DEFAULTS=Object.freeze({cast:'interview',backend:'three',softShadows:false,profile:'polished',seconds:60,reels:false,speakerNames:false,titles:false,content:'none',format:'vertical-v1',theme:'aether-v1',captionStyle:'box-v1',soundtrack:'mix',music:'soft',font:'auto'});
 // DUAL-07 choices (labels shown in the Studio; IDs are the validated Director capabilities). Defaults = earlier films.
 export const STUDIO_CONTENT=Object.freeze({none:'Characters only (classic)','mixed-v1':'Characters + visual aids','explainer-v1':'Explainer (no characters)','typography-v1':'Typography (no characters)'});
 export const STUDIO_FORMATS=Object.freeze({'vertical-v1':'Vertical 9:16 (1080×1920)','landscape-v1':'Landscape 16:9 (1920×1080)','square-v1':'Square 1:1 (1080×1080)'});
@@ -41,11 +46,14 @@ export function directorRequest(form){
  if(!topic)bad(script?'Add a topic: one short question (it picks the set and shows as the subtitle)':'Add a topic, or a topic and a script');
  const seconds=typeof form.seconds==='number'?form.seconds:Number(form.seconds);wordRange(seconds);
  if(!Object.hasOwn(STUDIO_CASTS,form.cast))bad('Unknown cast: '+String(form.cast));
- if(!['cpu','three'].includes(form.backend))bad('Unknown backend: '+String(form.backend));
+ if(!Object.hasOwn(STUDIO_BACKENDS,form.backend))bad('Unknown backend: '+String(form.backend));
  if(!['polished','original'].includes(form.profile))bad('Unknown profile: '+String(form.profile));
  if(typeof form.id!=='string'||!form.id)bad('Request ID required');
- const cast=STUDIO_CASTS[form.cast];
- const q={version:1,id:form.id,topic,seconds,...structuredClone(cast.fields),backend:form.backend,profile:form.profile};
+ if(![true,false,undefined].includes(form.softShadows))bad('Soft contact shadows must be on or off');
+ if(form.softShadows===true&&form.backend!=='cinematic')bad('Soft contact shadows need the backend "'+STUDIO_BACKENDS.cinematic+'": choose it, or untick Soft contact shadows');
+ const cast=STUDIO_CASTS[form.cast],cine=form.backend==='cinematic';
+ const q={version:1,id:form.id,topic,seconds,...structuredClone(cast.fields),backend:cine?'three':form.backend,profile:form.profile};
+ if(cine){q.renderProfile='cinematic-v1';if(form.softShadows===true)q.cinematic={...CINEMATIC_DEFAULTS,occlusion:'gtao-v1'};}
  if(cast.dialogue)q.dialogue=structuredClone(cast.dialogue);
  else{if(typeof form.voice!=='string'||!form.voice)bad('Choose a narrator voice');q.voice=form.voice;if(form.staging)q.staging='art-v1';}
  if(script)q.script=script;
