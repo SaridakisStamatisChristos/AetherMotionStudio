@@ -31,7 +31,7 @@ export function validateProject(s){
  const ids=new Set();let minimum=0;
  for(const [i,x] of s.shots.entries()){
   const p='shots['+i+']',chapter=x?.template==='blockchain-chapter',graph=x?.template==='cinematic-graph';
-  fields(x,['id','template','durationFrames','transitionFrames','narration',...(chapter?['chapter','heading','subheading']:graph?['backend','heading','subheading','environment','camera','assets','effects']:['copy'])],p,graph?['fidelity','cameraRig','overlays','layers','transition','continuity','geometryProfile','materialProfile','lodPolicy','cameraInterpolation','lighting','speakerAssets','dialogue','bodyLanguage','titleHold','look','titles','composition','dressing']:[]);
+  fields(x,['id','template','durationFrames','transitionFrames','narration',...(chapter?['chapter','heading','subheading']:graph?['backend','heading','subheading','environment','camera','assets','effects']:['copy'])],p,graph?['fidelity','cameraRig','overlays','layers','transition','continuity','geometryProfile','materialProfile','lodPolicy','cameraInterpolation','lighting','speakerAssets','dialogue','bodyLanguage','titleHold','look','titles','composition','dressing','scene3d']:[]);
   if(Object.hasOwn(x,'titleHold')&&x.titleHold!==true)fail(p+'.titleHold','true or absent');
   if(x.titleHold&&i===0)fail(p+'.titleHold','the first shot has nothing to continue');
   slug(x.id,p+'.id');if(ids.has(x.id))fail(p,'duplicate ID');ids.add(x.id);
@@ -52,7 +52,8 @@ export function validateProject(s){
  // GPU-00 / ADR-001: opt-in film-level render profile; absent = v1.2 (CPU Classic / GPU Standard by shot backend).
  // GPU-01: opt-in Cinematic feature block (capabilities such as pbr-v1); without renderProfile it fails with RP-03.
  if(s.cinematic!==undefined)validateCinematic(s.cinematic);
- if(s.renderProfile!==undefined||s.cinematic!==undefined)assertNegotiated({renderProfile:s.renderProfile,project:s,path:'film.renderProfile'});
+ // GPU-09: a shot with scene3d needs the Cinematic profile too (RP-03 otherwise).
+  if(s.renderProfile!==undefined||s.cinematic!==undefined||s.shots.some(x=>x&&Object.hasOwn(x,'scene3d')))assertNegotiated({renderProfile:s.renderProfile,project:s,path:'film.renderProfile'});
  return s;
 }
 export function validateTimeline(s,t){

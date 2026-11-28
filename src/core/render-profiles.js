@@ -24,7 +24,9 @@ export const CAPABILITIES=Object.freeze({shared:Object.freeze({since:'v1.2',prof
  // GPU-08: real depth of field from the scene depth (src/visual/cinematic-post.js), selected by film.cinematic.post.
  'post-dof-v1':Object.freeze({since:'GPU-08',profiles:Object.freeze(['cinematic-v1'])}),
  // GPU-08: ambient occlusion / contact shading (three's GTAOPass), selected by film.cinematic.occlusion.
- 'post-ao-v1':Object.freeze({since:'GPU-08',profiles:Object.freeze(['cinematic-v1'])})});
+ 'post-ao-v1':Object.freeze({since:'GPU-08',profiles:Object.freeze(['cinematic-v1'])}),
+ // GPU-09: 3D science and maths visuals (src/core/science3d.js), derived from any shot carrying scene3d.
+ 'sci3d-v1':Object.freeze({since:'GPU-09',profiles:Object.freeze(['cinematic-v1'])})});
 // GPU-02 light preset ids. 'auto-v1' picks a preset per shot from the shot's environment (laboratory, midnight, amber).
 export const LIGHT_PRESET_IDS=Object.freeze(['auto-v1','neutral-studio-v1','warm-interior-v1','forest-daylight-v1','night-v1','scientific-dark-v1']);
 // GPU-01: the film-level Cinematic feature block (versioned, every key optional). It only selects capabilities; the
@@ -66,6 +68,7 @@ export function requiredCapabilities(project){
  if(!project||typeof project!=='object')return [];
  const c=['shared'],x=project.cinematic;
  if(x&&typeof x==='object')for(const [k,values] of Object.entries(CINEMATIC_FEATURES))if(Object.hasOwn(values,x[k]))c.push(values[x[k]]);
+ if(Array.isArray(project.shots)&&project.shots.some(s=>s&&typeof s==='object'&&Object.hasOwn(s,'scene3d')))c.push('sci3d-v1');
  return c;
 }
 // Renderer options for one film: the Cinematic features to draw, only when the film is Cinematic (validated first).

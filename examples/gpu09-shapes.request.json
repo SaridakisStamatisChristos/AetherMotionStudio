@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "gpu09-shapes",
+  "topic": "How do shapes help us see ideas?",
+  "seconds": 60,
+  "audience": "curious beginners",
+  "tone": "friendly",
+  "style": "cinematic explainer",
+  "language": "en-us",
+  "voice": "af_bella",
+  "backend": "three",
+  "profile": "polished",
+  "seed": 9,
+  "content": "explainer-v1",
+  "renderProfile": "cinematic-v1",
+  "script": "Maths can turn a formula into a shape you can look around. Take z equals x squared plus y squared. Every point on this surface is one answer of the formula, and together they make a smooth bowl. Change one plus sign into a minus, and the bowl becomes a saddle. It curves up in one direction and down in the other. Molecules have shapes too. A water molecule has one oxygen atom and two hydrogen atoms. The two bonds meet at an angle of about one hundred and four point five degrees, so water is bent, not straight. Scientists also draw networks, where dots are things and lines are the links between them. Shapes like these help us see ideas that numbers alone can hide.",
+  "visuals": [
+    {
+      "at": "Take z equals x squared plus y squared.",
+      "through": "Every point on this surface is one answer of the formula, and together they make a smooth bowl.",
+      "scene3d": {"version": "sci3d-v1", "kind": "surface", "fn": "paraboloid", "x": [-2, 2], "y": [-2, 2], "spin": 0.15, "size": 1.7}
+    },
+    {
+      "at": "Change one plus sign into a minus, and the bowl becomes a saddle.",
+      "through": "It curves up in one direction and down in the other.",
+      "scene3d": {"version": "sci3d-v1", "kind": "surface", "fn": "saddle", "x": [-2, 2], "y": [-2, 2], "spin": 0.15, "size": 1.7}
+    },
+    {
+      "at": "A water molecule has one oxygen atom and two hydrogen atoms.",
+      "through": "The two bonds meet at an angle of about one hundred and four point five degrees, so water is bent, not straight.",
+      "scene3d": {"version": "sci3d-v1", "kind": "molecule", "preset": "water", "spin": 0.4, "size": 1.6}
+    },
+    {
+      "at": "Scientists also draw networks, where dots are things and lines are the links between them.",
+      "scene3d": {"version": "sci3d-v1", "kind": "network", "spin": 0.2, "size": 2.3,
+        "nodes": [{"id": "grass", "label": "Grass"}, {"id": "rabbit", "label": "Rabbit"}, {"id": "mouse", "label": "Mouse"}, {"id": "deer", "label": "Deer"}, {"id": "fox", "label": "Fox"}, {"id": "hawk", "label": "Hawk"}, {"id": "wolf", "label": "Wolf"}],
+        "edges": [["grass", "rabbit"], ["grass", "mouse"], ["grass", "deer"], ["rabbit", "fox"], ["mouse", "fox"], ["mouse", "hawk"], ["rabbit", "hawk"], ["deer", "wolf"], ["rabbit", "wolf"]]}
+    }
+  ]
+}

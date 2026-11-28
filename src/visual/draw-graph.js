@@ -4,6 +4,7 @@ import {drawComposition} from './draw-composition.js';
 import {createProjection,createMesh} from '../visual/mesh.js';
 import {polygon,glow,star,text,r} from '../visual/primitives.js';
 import {evaluateGraph,emitGraph} from '../core/graph.js';
+import {scene3dAt} from '../core/science3d.js';
 import {applyTalk} from '../core/talk.js';
 import {applyBody} from '../core/body.js';
 import {shutterSamples} from '../core/fidelity.js';
@@ -63,6 +64,26 @@ function world(ctx,p,W,H,s,three,talk=null,body=null){
  const vignette=ctx.createRadialGradient(360,640,270,360,640,800);vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'rgba(2,6,15,.57)');ctx.fillStyle=vignette;ctx.fillRect(X0,0,XW,1280);
  ctx.restore();
 }
+// GPU-09 sci3d-v1 labels: drawn flat after the 3D picture and its post effects (always sharp), anchored by projecting
+// their 3D points with the same camera; the title and the not-to-scale note sit at fixed places near the top.
+export const SCI_LABEL=Object.freeze({name:{size:30,color:'#f4f7fb',weight:800},value:{size:28,color:'#ffd27a',weight:800},axis:{size:23,color:'#e6edf5',weight:700},title:{size:42,color:'#f8f3ea',weight:900,y:150},note:{size:24,color:'#c9d3df',weight:700,y:205}});
+function scienceLabels(ctx,s,state,p,W,H){
+ const F=fmtOf(s),c=state.camera,project=createProjection(c.position,c.target,c.zoom,[360,640]),toLogical=F.id===DEFAULT_FORMAT?q=>q:q=>worldMap(F).toLogical(q);
+ ctx.save();ctx.scale(W/F.logical.w,H/F.logical.h);ctx.shadowColor='rgba(0,0,0,.75)';ctx.shadowBlur=8;ctx.shadowOffsetY=2;
+ // whole labels stay inside the frame (30 px margin); a label that would overlap one already placed moves down,
+ // then up, in small steps (deterministic order: the order scene3dAt gives)
+ const placed=[],M=30,LW=F.logical.w;
+ for(const l of scene3dAt(state.scene3d,p).labels){const st=SCI_LABEL[l.kind]??SCI_LABEL.name,maxW=LW-2*M;
+  // a shot's own composition (title card, aids) keeps the top: the visual's title and note give way to it
+  if(l.screen){if(!s.composition)text(ctx,l.text,LW/2,st.y,st.size,st.color,st.weight,'Arial',maxW);continue;}
+  const q=project(l.at);if(!(q[2]>.1))continue;let [x,y]=toLogical(q);
+  ctx.font=st.weight+' '+st.size+'px Arial';const w=Math.min(maxW,ctx.measureText(l.text).width),h=st.size*1.15;
+  x=Math.max(M+w/2,Math.min(LW-M-w/2,x));
+  const hit=yy=>placed.some(b=>Math.abs(b.x-x)<(b.w+w)/2+6&&Math.abs(b.y-yy)<(b.h+h)/2);
+  for(let k=1;k<=10&&hit(y);k++){const d=Math.ceil(k/2)*h*.6*(k%2?1:-1);if(!hit(y+d)){y+=d;break;}}
+  placed.push({x,y,w,h});text(ctx,l.text,x,y,st.size,st.color,st.weight,'Arial',maxW);}
+ ctx.restore();
+}
 export function drawGraph(ctx,p,W,H,s,three,frames=360,talk=null,body=null,phrases=null){
  const state=evaluateGraph(s,p),env=state.environment,f=state.fidelity;
  if(!f)world(ctx,p,W,H,s,three,talk,body);
@@ -72,6 +93,7 @@ export function drawGraph(ctx,p,W,H,s,three,frames=360,talk=null,body=null,phras
   // GPU-08: a Three backend with post-dof-v1 already drew real depth of field; the 2D softening is not added on top.
   finishFilm(ctx,a,s.backend==='three'&&three?.depthOfField?{...f,depthOfField:0}:f,focus,Math.round(p*(frames-1)),F.logical);
  }
+ if(state.scene3d)scienceLabels(ctx,s,state,p,W,H);
  const F=fmtOf(s);ctx.save();ctx.scale(W/F.logical.w,H/F.logical.h);
  // Owner 2026-11-26 ("No titles at all" for new films): titles 'none' leaves the top clean (no pill, heading or
  // subheading); absent keeps every earlier layout below exactly as it was.
