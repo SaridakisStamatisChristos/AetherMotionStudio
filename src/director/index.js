@@ -19,13 +19,13 @@ import {placeVisuals,mergeShotsForVisuals} from './visuals.js';
 // zoomed so its bounding sphere fills about 80 % of the 9:16 width (zoom within the camera limits 850–1350),
 // drifting slowly sideways (0.6 units over the shot).
 export function sciCamera(sci){const R=(sci.size??1.6)*1.05,d=Math.hypot(7.5,1.4),zoom=Math.max(850,Math.min(1350,Math.round(d*640*(9/16)/(1.25*R)))),[a,b]=sci.time??[0,1],x=u=>Math.round((-.3+.6*u)*1e4)/1e4;return {x:[[0,x(a)],[1,x(b)]],y:[[0,2.6]],z:[[0,7.5]],zoom:[[0,zoom]]};}
-// GPU-09 owner repair: content shots without a 3D visual take the neighbouring one (before the first 3D shot: the first;
-// after a 3D shot: that one). A visual and the shots that take it form one run; the run's animation time and camera
+// GPU-09 owner repair: content shots without a 3D visual take the neighbouring one: the next visual (a sentence before a
+// visual usually leads into it), or the last one for shots after the last visual. A visual and the shots that take it form one run; the run's animation time and camera
 // drift are split by spoken words (spec.time), so motion continues across the cuts instead of restarting. Shots keep
 // their compositions; set pieces, effects and camera presets are replaced by the visual and its framing camera.
 export function spreadScience(shots){
  const own=shots.map((s,i)=>s.template==='cinematic-graph'&&s.scene3d?i:-1).filter(i=>i>=0);if(!own.length)return shots;
- const src=shots.map((s,i)=>s.template!=='cinematic-graph'?-1:s.scene3d?i:(own.filter(j=>j<i).at(-1)??own[0]));
+ const src=shots.map((s,i)=>s.template!=='cinematic-graph'?-1:s.scene3d?i:(own.find(j=>j>i)??own.at(-1)));
  const words=s=>Math.max(1,s.narration.join(' ').split(/\s+/).filter(Boolean).length),out=[...shots];
  for(const k of own){const run=src.map((v,i)=>v===k?i:-1).filter(i=>i>=0),total=run.reduce((n,i)=>n+words(shots[i]),0);let done=0;
   for(const i of run){const w=words(shots[i]),a=done/total,b=(done+w)/total;done+=w;const r=v=>Math.round(v*1e4)/1e4,sci={...shots[k].scene3d,time:[r(a),r(b)]};

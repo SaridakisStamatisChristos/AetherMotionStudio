@@ -71,6 +71,7 @@ test('Director: scene3d visuals make their own shots (at … through), framed, n
  const run=project.shots.slice(0,3);assert.equal(run[0].scene3d.time[0],0);assert.equal(run[2].scene3d.time[1],1);
  for(let i=1;i<run.length;i++){assert.equal(run[i].scene3d.time[0],run[i-1].scene3d.time[1]);assert.deepEqual(scene3dAt(run[i].scene3d,0).prims,scene3dAt(run[i-1].scene3d,1).prims);assert.equal(run[i].camera.x[0][1],run[i-1].camera.x[1][1]);}
  const shapes=(await direct(load('gpu09-shapes.request.json'))).project;assert.ok(shapes.shots.every(s=>s.scene3d&&s.assets.length===0),'no set piece in any shot');
+ assert.deepEqual(shapes.shots.map(s=>s.scene3d.kind),['surface','surface','surface','molecule','molecule','network','network'],'a lead-in sentence takes the next visual; the closing one keeps the last');
  for(const bad of [[.5,.5],[-.1,.5],[0,1.2],[.2],'0,1'])assert.throws(()=>validateScene3d({version:V,kind:'molecule',preset:'water',time:bad},'x'),/x\.time/,String(bad));
  for(const s of sci){assert.deepEqual(s.assets,[]);assert.deepEqual(s.effects,[]);assert.equal(s.cameraRig,undefined);assert.deepEqual(s.camera,sciCamera(s.scene3d));}
  for(const size of [.6,1.6,3]){const z=sciCamera({size}).zoom[0][1];assert.ok(z>=850&&z<=1350,String(z));}
