@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {CAPABILITIES,CINEMATIC_DEFAULTS,validateCinematic,requiredCapabilities,threeOptions,RenderProfileError} from '../src/core/render-profiles.js';
 import {validateProject} from '../src/core/timeline.js';
-import {POST_MODES,DOF_V1,dofParams,dofShader} from '../src/visual/cinematic-post.js';
+import {POST_MODES,OCCLUSION_MODES,DOF_V1,GTAO_V1,dofParams,dofShader} from '../src/visual/cinematic-post.js';
 const load=n=>JSON.parse(readFileSync(new URL('../examples/'+n,import.meta.url),'utf8'));
 const swatch=c=>({...load('gpu01-swatches-cinematic.json'),cinematic:c});
 const dof={version:1,materials:'pbr-v1',post:'dof-v1'};
@@ -13,9 +13,9 @@ const coc=(p,d)=>Math.min(p.maxBlur,Math.max(0,(d>p.far?d-p.far:d<p.near?p.near-
 // camera on +z looking at the origin; subjects at given z (depth = 8 - z)
 const state=(zs,scale=1)=>({camera:{position:[0,1.4,8],target:[0,1.4,0],zoom:900},assets:zs.map((z,i)=>({id:'a'+i,pose:{origin:[i-.5,0,z],scale}}))});
 
-test('capability post-dof-v1: Cinematic only, one mode dof-v1, opt-in (not a default yet), closed values',()=>{
+test('capability post-dof-v1: Cinematic only, one mode dof-v1, Director default (owner), closed values',()=>{
  assert.deepEqual(POST_MODES,['dof-v1']);assert.deepEqual(CAPABILITIES['post-dof-v1'].profiles,['cinematic-v1']);
- assert.equal(CINEMATIC_DEFAULTS.post,undefined);
+ assert.equal(CINEMATIC_DEFAULTS.post,'dof-v1');
  assert.deepEqual(requiredCapabilities({cinematic:dof}),['shared','pbr-v1','post-dof-v1']);
  validateProject(swatch(dof));validateCinematic({version:1,post:'dof-v1'});
  for(const bad of ['bokeh','dof-v2','',1,null,true])assert.throws(()=>validateCinematic({version:1,post:bad}),/post: dof-v1 or absent/,String(bad));
@@ -52,5 +52,21 @@ test('shader: bounded taps, no time or randomness, background colour never read 
  const src=readFileSync(new URL('../src/visual/cinematic-post.js',import.meta.url),'utf8');
  assert.match(src,/scene\.background=null;scene\.overrideMaterial=depthMaterial/);
  const backend=readFileSync(new URL('../src/visual/three-backend.js',import.meta.url),'utf8');
- assert.match(backend,/options\.renderProfile==='cinematic-v1'&&options\.post==='dof-v1'\?createDofPipeline/);
+ assert.match(backend,/cine=options\.renderProfile==='cinematic-v1',postFx=\{dof:cine&&options\.post==='dof-v1',ao:cine&&options\.occlusion==='gtao-v1'\}/);
+ assert.match(backend,/postFx\.dof\|\|postFx\.ao\?createPostPipeline/);
+});
+
+test('capability post-ao-v1: Cinematic only, its own toggle gtao-v1, opt-in, fixed parameters',()=>{
+ const ao={version:1,materials:'pbr-v1',occlusion:'gtao-v1'};
+ assert.deepEqual(OCCLUSION_MODES,['gtao-v1']);assert.deepEqual(CAPABILITIES['post-ao-v1'].profiles,['cinematic-v1']);
+ assert.equal(CINEMATIC_DEFAULTS.occlusion,undefined);
+ assert.deepEqual(requiredCapabilities({cinematic:{...ao,post:'dof-v1'}}),['shared','pbr-v1','post-dof-v1','post-ao-v1']);
+ validateProject(swatch(ao));
+ for(const bad of ['ssao','gtao-v2','',0,null])assert.throws(()=>validateCinematic({version:1,occlusion:bad}),/occlusion: gtao-v1 or absent/,String(bad));
+ const noProfile=swatch(ao);delete noProfile.renderProfile;
+ assert.throws(()=>validateProject(noProfile),e=>e instanceof RenderProfileError&&e.code==='RP-03'&&/post-ao-v1/.test(e.message));
+ assert.equal(threeOptions(swatch(ao)).occlusion,'gtao-v1');assert.equal(threeOptions(swatch(ao)).post,null);
+ assert.ok(GTAO_V1.samples<=16&&GTAO_V1.blendIntensity<=1&&GTAO_V1.radius<=.5);
+ const src=readFileSync(new URL('../src/visual/cinematic-post.js',import.meta.url),'utf8');
+ assert.match(src,/if\(!dof&&!ao\)throw Error/);assert.doesNotMatch(src,/Math\.random/);
 });

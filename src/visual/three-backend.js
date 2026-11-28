@@ -13,7 +13,7 @@ import {PART_TILE,FLOOR_REPEAT,TEXTURE_BASE_MEAN,TEXTURE_NORMAL_SCALE,TEXTURE_AN
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {PBR_LIGHT,pbrParameters,surfaceFor} from './pbr.js';
 import {SOFT,softRadius,heroPart} from '../core/hero-characters.js';
-import {createDofPipeline} from './cinematic-post.js';
+import {createPostPipeline} from './cinematic-post.js';
 // Explicit real WebGL renderer. No silent fallback. Remotion CI uses software GL.
 // GPU-01: options come from threeOptions(project) (src/core/render-profiles.js); {} = GPU Standard, exactly as at v1.2.
 export function createThreeBackend(options={}){
@@ -87,8 +87,10 @@ export function createThreeBackend(options={}){
  function wallGeometry(size,uv){const s=size.map(v=>Math.max(Math.abs(v),1e-4)),k=(uv?'u':'g')+s.map(v=>Math.round(v*1e4)).join(',');let g=wallGeometries.get(k);if(g)return g;
   g=new THREE.BoxGeometry(s[0],s[1],s[2]);if(uv)g.setAttribute('uv',new THREE.Float32BufferAttribute(boxUV(g.attributes.position.array,g.attributes.normal.array,PART_TILE),2));
   if(wallGeometries.size>4000){for(const x of wallGeometries.values())x.dispose();wallGeometries.clear();}wallGeometries.set(k,g);return g;}
- // GPU-08 post-dof-v1: depth of field through three's EffectComposer (src/visual/cinematic-post.js), Cinematic only.
- const post=options.renderProfile==='cinematic-v1'&&options.post==='dof-v1'?createDofPipeline(THREE,renderer,scene,camera):null;
+ // GPU-08 post-dof-v1 / post-ao-v1: depth of field and ambient occlusion through three's EffectComposer
+ // (src/visual/cinematic-post.js), Cinematic only; GPU Standard never creates the composer.
+ const cine=options.renderProfile==='cinematic-v1',postFx={dof:cine&&options.post==='dof-v1',ao:cine&&options.occlusion==='gtao-v1'};
+ const post=postFx.dof||postFx.ao?createPostPipeline(THREE,renderer,scene,camera,postFx):null;
  let width=0,height=0;
  function render(state,W,H){
   if(width!==W||height!==H){renderer.setSize(W,H,false);width=W;height=H;}
@@ -130,5 +132,5 @@ export function createThreeBackend(options={}){
   if(ext)return {renderer:String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)),vendor:String(gl.getParameter(ext.UNMASKED_VENDOR_WEBGL)),source:'unmasked'};
   return {renderer:String(gl.getParameter(gl.RENDERER)),vendor:String(gl.getParameter(gl.VENDOR)),source:'masked'};}catch{return {renderer:'unknown',vendor:'unknown',source:'unknown'};}}
  // depthOfField: the backend draws real depth of field itself, so the 2D screen-space softening is skipped.
- return {render,dispose,adapter,depthOfField:!!post};
+ return {render,dispose,adapter,depthOfField:postFx.dof};
 }

@@ -8,6 +8,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 
 export const POST_MODES=Object.freeze(['dof-v1']);
 // Blur radius = clamp((distance outside the band) * aperture, 0, maxBlur) in units of the frame width.
@@ -47,10 +48,32 @@ export function dofShader(taps=DOF_V1.taps){
    ' gl_FragColor=sum/wsum;}'].join('\n')};
 }
 
-// The composer for one Three backend. render(state,W,H) draws the frame through it; dispose() frees every target.
-export function createDofPipeline(THREE,renderer,scene,camera,P=DOF_V1){
+// GPU-08 post-ao-v1 (film.cinematic.occlusion 'gtao-v1'; owner 2026-11-28 "Try it now", the contact shadows and
+// ambient occlusion GPU-02 deferred): three's GTAOPass, soft darkening where things touch the floor and in corners.
+// Its noise and sample patterns are fixed (no randomness); the shadow map is not re-rendered for its normal pass.
+export const OCCLUSION_MODES=Object.freeze(['gtao-v1']);
+export const GTAO_V1=Object.freeze({radius:.3,distanceExponent:1,thickness:1,scale:1,samples:16,blendIntensity:.85,denoiseRadius:14,denoiseSamples:24});
+class SteadyGTAOPass extends GTAOPass{render(r,w,rb){const au=r.shadowMap.autoUpdate;r.shadowMap.autoUpdate=false;try{super.render(r,w,rb);}finally{r.shadowMap.autoUpdate=au;}}}
+
+// The composer for one Three backend ({dof, ao} select the effects; at least one). render(state,W,H) draws the frame
+// through it; dispose() frees every target.
+export function createPostPipeline(THREE,renderer,scene,camera,{dof=false,ao=false}={},P=DOF_V1,A=GTAO_V1){
+ if(!dof&&!ao)throw Error('createPostPipeline: no effect selected');
  const target=new THREE.WebGLRenderTarget(16,16,{type:THREE.HalfFloatType,samples:4});
  const composer=new EffectComposer(renderer,target);composer.setPixelRatio(1);
+ composer.addPass(new RenderPass(scene,camera));
+ let gtao=null;if(ao){gtao=new SteadyGTAOPass(scene,camera,16,16,undefined,{radius:A.radius,distanceExponent:A.distanceExponent,thickness:A.thickness,scale:A.scale,samples:A.samples},{radius:A.denoiseRadius,samples:A.denoiseSamples});gtao.blendIntensity=A.blendIntensity;composer.addPass(gtao);}
+ const d=dof?dofStage(THREE,renderer,scene,camera,composer,P):null;
+ composer.addPass(new OutputPass());
+ let w=0,h=0;
+ function render(state,W,H){
+  if(W!==w||H!==h){composer.setSize(W,H);w=W;h=H;}
+  d?.update(state,W,H);composer.render();
+ }
+ function dispose(){composer.dispose();target.dispose();gtao?.dispose();d?.dispose();}
+ return {render,dispose,depthOfField:!!dof,occlusion:!!ao};
+}
+function dofStage(THREE,renderer,scene,camera,composer,P){
  const depthTarget=new THREE.WebGLRenderTarget(16,16,{type:THREE.UnsignedByteType,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});
  const depthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,blending:THREE.NoBlending});
  const dof=new ShaderPass(dofShader(P.taps));
@@ -60,14 +83,11 @@ export function createDofPipeline(THREE,renderer,scene,camera,P=DOF_V1){
   render(r){const bg=scene.background,ov=scene.overrideMaterial,au=r.shadowMap.autoUpdate,cc=r.getClearColor(new THREE.Color()),ca=r.getClearAlpha();
    scene.background=null;scene.overrideMaterial=depthMaterial;r.shadowMap.autoUpdate=false;r.setClearColor(0xffffff,1);r.setRenderTarget(depthTarget);r.clear();r.render(scene,camera);
    scene.background=bg;scene.overrideMaterial=ov;r.shadowMap.autoUpdate=au;r.setClearColor(cc,ca);}};
- composer.addPass(new RenderPass(scene,camera));composer.addPass(depthPass);composer.addPass(dof);composer.addPass(new OutputPass());
- let w=0,h=0;
- function render(state,W,H){
-  if(W!==w||H!==h){composer.setSize(W,H);depthTarget.setSize(W,H);w=W;h=H;}
+ composer.addPass(depthPass);composer.addPass(dof);
+ function update(state,W,H){
   const p=dofParams(state,P),u=dof.uniforms;
   u.tDepth.value=depthTarget.texture;u.cameraNear.value=camera.near;u.cameraFar.value=camera.far;u.focusNear.value=p.near;u.focusFar.value=p.far;u.aperture.value=p.aperture;u.maxBlur.value=p.maxBlur;u.aspect.value=W/H;
-  composer.render();
  }
- function dispose(){composer.dispose();target.dispose();depthTarget.dispose();depthMaterial.dispose();dof.dispose?.();}
- return {render,dispose};
+ function dispose(){depthTarget.dispose();depthMaterial.dispose();dof.dispose?.();}
+ return {update,dispose};
 }
