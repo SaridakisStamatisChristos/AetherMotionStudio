@@ -95,8 +95,8 @@ test('negotiation: pbr-v1 without the Cinematic profile is RP-03, never ignored 
 test('renderer options: GPU Standard gets {} (v1.2 renderer), Cinematic gets exactly its features',()=>{
  assert.deepEqual(threeOptions(load('art05-workshop-three-polished.json')),{});
  assert.deepEqual(threeOptions({renderProfile:'cinematic-v1'}),{}); // no block: Standard pixels
- assert.deepEqual(threeOptions(swatches()),{renderProfile:'cinematic-v1',materials:'pbr-v1',lights:null,textures:null,characters:null});
- assert.deepEqual(threeOptions({renderProfile:'cinematic-v1',cinematic:{version:1}}),{renderProfile:'cinematic-v1',materials:null,lights:null,textures:null,characters:null});
+ assert.deepEqual(threeOptions(swatches()),{renderProfile:'cinematic-v1',materials:'pbr-v1',lights:null,textures:null,characters:null,post:null});
+ assert.deepEqual(threeOptions({renderProfile:'cinematic-v1',cinematic:{version:1}}),{renderProfile:'cinematic-v1',materials:null,lights:null,textures:null,characters:null,post:null});
  assert.deepEqual(threeOptions(null),{});
 });
 

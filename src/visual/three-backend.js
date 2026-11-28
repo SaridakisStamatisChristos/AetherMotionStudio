@@ -13,6 +13,7 @@ import {PART_TILE,FLOOR_REPEAT,TEXTURE_BASE_MEAN,TEXTURE_NORMAL_SCALE,TEXTURE_AN
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {PBR_LIGHT,pbrParameters,surfaceFor} from './pbr.js';
 import {SOFT,softRadius,heroPart} from '../core/hero-characters.js';
+import {createDofPipeline} from './cinematic-post.js';
 // Explicit real WebGL renderer. No silent fallback. Remotion CI uses software GL.
 // GPU-01: options come from threeOptions(project) (src/core/render-profiles.js); {} = GPU Standard, exactly as at v1.2.
 export function createThreeBackend(options={}){
@@ -86,6 +87,8 @@ export function createThreeBackend(options={}){
  function wallGeometry(size,uv){const s=size.map(v=>Math.max(Math.abs(v),1e-4)),k=(uv?'u':'g')+s.map(v=>Math.round(v*1e4)).join(',');let g=wallGeometries.get(k);if(g)return g;
   g=new THREE.BoxGeometry(s[0],s[1],s[2]);if(uv)g.setAttribute('uv',new THREE.Float32BufferAttribute(boxUV(g.attributes.position.array,g.attributes.normal.array,PART_TILE),2));
   if(wallGeometries.size>4000){for(const x of wallGeometries.values())x.dispose();wallGeometries.clear();}wallGeometries.set(k,g);return g;}
+ // GPU-08 post-dof-v1: depth of field through three's EffectComposer (src/visual/cinematic-post.js), Cinematic only.
+ const post=options.renderProfile==='cinematic-v1'&&options.post==='dof-v1'?createDofPipeline(THREE,renderer,scene,camera):null;
  let width=0,height=0;
  function render(state,W,H){
   if(width!==W||height!==H){renderer.setSize(W,H,false);width=W;height=H;}
@@ -118,13 +121,14 @@ export function createThreeBackend(options={}){
    mesh.matrix.makeBasis(...v);mesh.matrix.setPosition(...origin);mesh.matrixWorldNeedsUpdate=true;
   });
   for(;i<pool.length;i++)pool[i].visible=false;
-  renderer.render(scene,camera);return renderer.domElement;
+  if(post)post.render(state,W,H);else renderer.render(scene,camera);return renderer.domElement;
  }
- function dispose(){for(const s of texSets.values())for(const t of Object.values(s))t?.dispose();texSets.clear();for(const g of uvGeometries.values())g.dispose();uvGeometries.clear();for(const g of heroGeometries.values())g.dispose();heroGeometries.clear();for(const g of wallGeometries.values())g.dispose();wallGeometries.clear();texCache?.clear?.();
+ function dispose(){post?.dispose();for(const s of texSets.values())for(const t of Object.values(s))t?.dispose();texSets.clear();for(const g of uvGeometries.values())g.dispose();uvGeometries.clear();for(const g of heroGeometries.values())g.dispose();heroGeometries.clear();for(const g of wallGeometries.values())g.dispose();wallGeometries.clear();texCache?.clear?.();
   for(const m of pbrMaterials.values())m.dispose();pbrMaterials.clear();roomTexture?.dispose();pmrem?.dispose();premium.dispose();roughnessMap.dispose();geometry.dispose();for(const g of foundryGeometry.values())g.dispose();floorGeo.dispose();floorMat.dispose();grid.geometry.dispose();grid.material.dispose();for(const m of materialCache.values())m.dispose();for(const g of craftedGeometry.values())g.dispose();for(const m of craftedMaterials.values())m.dispose();key.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();}
  // DUAL-07 audit repair: the actual WebGL adapter (unmasked when the browser allows it), never a guess.
  function adapter(){try{const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
   if(ext)return {renderer:String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)),vendor:String(gl.getParameter(ext.UNMASKED_VENDOR_WEBGL)),source:'unmasked'};
   return {renderer:String(gl.getParameter(gl.RENDERER)),vendor:String(gl.getParameter(gl.VENDOR)),source:'masked'};}catch{return {renderer:'unknown',vendor:'unknown',source:'unknown'};}}
- return {render,dispose,adapter};
+ // depthOfField: the backend draws real depth of field itself, so the 2D screen-space softening is skipped.
+ return {render,dispose,adapter,depthOfField:!!post};
 }
