@@ -49,12 +49,15 @@ const PALETTE=['#5fb3d9','#f2a65a','#7bc47f','#d97a9a','#b39ddb','#e6c35c','#6cc
 const num=(v,[a,b],p,d)=>{if(v===undefined)return d;if(typeof v!=='number'||!Number.isFinite(v)||v<a||v>b)fail(p,'a number from '+a+' to '+b+' required');return v;};
 const text=(v,p,max=LIMITS.text)=>{if(typeof v!=='string'||!v.trim()||v.length>max||/[\u0000-\u001f<>]/.test(v))fail(p,'text of 1–'+max+' characters required');return v;};
 const keys=(x,allowed,p)=>{if(!x||typeof x!=='object'||Array.isArray(x))fail(p,'object required');for(const k of Object.keys(x))if(!allowed.includes(k))fail(p+'.'+k,'unknown field');};
-const COMMON=['version','kind','size','labels','center'];
+// time: [from, to] (0 ≤ from < to ≤ 1) maps shot progress to the visual's own animation time, so one visual can run
+// on across several shots without jumping at the cuts (default [0, 1]).
+const COMMON=['version','kind','size','labels','center','time'];
 export function validateScene3d(x,p='scene3d'){
  if(!x||typeof x!=='object'||Array.isArray(x))fail(p,'object required');
  if(x.version!==SCI3D_VERSION)fail(p+'.version',SCI3D_VERSION+' required');
  if(!SCI3D_KINDS.includes(x.kind))fail(p+'.kind',SCI3D_KINDS.join(', ')+' required');
  num(x.size,LIMITS.size,p+'.size');if(x.labels!==undefined&&typeof x.labels!=='boolean')fail(p+'.labels','boolean required');
+ if(x.time!==undefined&&(!Array.isArray(x.time)||x.time.length!==2||!x.time.every(Number.isFinite)||x.time[0]<0||x.time[1]>1||x.time[1]-x.time[0]<.01))fail(p+'.time','[from, to] with 0 ≤ from < to ≤ 1 (at least 0.01 apart) required');
  if(x.center!==undefined){if(!Array.isArray(x.center)||x.center.length!==3||!x.center.every(Number.isFinite)||Math.abs(x.center[0])>4||Math.abs(x.center[2])>4||x.center[1]<0||x.center[1]>4)fail(p+'.center','[x, y, z] with |x|, |z| ≤ 4 and 0 ≤ y ≤ 4 required');}
  if(x.kind==='orbit'){keys(x,[...COMMON,'preset','turns','tilt'],p);if(!Object.hasOwn(ORBITS,x.preset))fail(p+'.preset',Object.keys(ORBITS).join(', ')+' required');num(x.turns,LIMITS.turns,p+'.turns');num(x.tilt,LIMITS.tilt,p+'.tilt');}
  else if(x.kind==='molecule'){keys(x,[...COMMON,'preset','spin'],p);if(!Object.hasOwn(MOLECULES,x.preset))fail(p+'.preset',Object.keys(MOLECULES).join(', ')+' required');num(x.spin,LIMITS.spin,p+'.spin');}
@@ -78,8 +81,8 @@ const rotY=(v,t)=>[v[0]*Math.cos(t)+v[2]*Math.sin(t),v[1],-v[0]*Math.sin(t)+v[2]
 const rotX=(v,t)=>[v[0],v[1]*Math.cos(t)-v[2]*Math.sin(t),v[1]*Math.sin(t)+v[2]*Math.cos(t)];
 const r3=v=>v.map(x=>Math.round(x*1e5)/1e5);
 // One frame of a scene3d spec at shot progress p (0..1).
-export function scene3dAt(spec,p){
- const size=spec.size??1.6,C=spec.center??[0,1.2,0],labels=spec.labels!==false,prims=[],lab=[];
+export function scene3dAt(spec,p0){
+ const p=spec.time?spec.time[0]+(spec.time[1]-spec.time[0])*p0:p0,size=spec.size??1.6,C=spec.center??[0,1.2,0],labels=spec.labels!==false,prims=[],lab=[];
  const L=(t,at,kind='name')=>{if(labels)lab.push({text:t,at:r3(at),kind});};
  if(spec.kind==='orbit'){const o=ORBITS[spec.preset],tilt=spec.tilt??.45,turns=spec.turns??1,ref=o.bodies.find(b=>b.id===o.ref),amax=Math.max(...o.bodies.map(b=>b.a));
   const W=v=>add(C,rotX(v,tilt));

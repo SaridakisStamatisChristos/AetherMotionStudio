@@ -74,7 +74,8 @@ function scienceLabels(ctx,s,state,p,W,H){
  // then up, in small steps (deterministic order: the order scene3dAt gives)
  const placed=[],M=30,LW=F.logical.w;
  for(const l of scene3dAt(state.scene3d,p).labels){const st=SCI_LABEL[l.kind]??SCI_LABEL.name,maxW=LW-2*M;
-  if(l.screen){text(ctx,l.text,LW/2,st.y,st.size,st.color,st.weight,'Arial',maxW);continue;}
+  // a shot's own composition (title card, aids) keeps the top: the visual's title and note give way to it
+  if(l.screen){if(!s.composition)text(ctx,l.text,LW/2,st.y,st.size,st.color,st.weight,'Arial',maxW);continue;}
   const q=project(l.at);if(!(q[2]>.1))continue;let [x,y]=toLogical(q);
   ctx.font=st.weight+' '+st.size+'px Arial';const w=Math.min(maxW,ctx.measureText(l.text).width),h=st.size*1.15;
   x=Math.max(M+w/2,Math.min(LW-M-w/2,x));

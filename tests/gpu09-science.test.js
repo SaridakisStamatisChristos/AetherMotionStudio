@@ -64,7 +64,14 @@ test('capability sci3d-v1: Cinematic only, derived from shots, refused without t
 
 test('Director: scene3d visuals make their own shots (at … through), framed, no set piece; requests are checked',async()=>{
  const q=load('gpu09-moon.request.json'),{project}=await direct(q),sci=project.shots.filter(s=>s.scene3d);
- assert.deepEqual(sci.map(s=>s.scene3d.kind),['orbit','orbit','bars']);assert.deepEqual(sci.map(s=>s.narration.length),[4,3,1]);
+ // owner repair: every content shot shows a 3D visual (the first one from the start), never a catalog set piece
+ assert.deepEqual(project.shots.map(s=>s.scene3d.kind+':'+s.scene3d.preset),['orbit:earth-moon','orbit:earth-moon','orbit:earth-moon','orbit:inner-planets','bars:undefined']);
+ assert.deepEqual(project.shots.map(s=>s.narration.length),[1,1,4,3,1]);assert.ok(project.shots[0].composition&&project.shots[1].composition,'earlier shots keep their cards');
+ // one run = continuous time and camera drift across the cuts (no restart, no jump)
+ const run=project.shots.slice(0,3);assert.equal(run[0].scene3d.time[0],0);assert.equal(run[2].scene3d.time[1],1);
+ for(let i=1;i<run.length;i++){assert.equal(run[i].scene3d.time[0],run[i-1].scene3d.time[1]);assert.deepEqual(scene3dAt(run[i].scene3d,0).prims,scene3dAt(run[i-1].scene3d,1).prims);assert.equal(run[i].camera.x[0][1],run[i-1].camera.x[1][1]);}
+ const shapes=(await direct(load('gpu09-shapes.request.json'))).project;assert.ok(shapes.shots.every(s=>s.scene3d&&s.assets.length===0),'no set piece in any shot');
+ for(const bad of [[.5,.5],[-.1,.5],[0,1.2],[.2],'0,1'])assert.throws(()=>validateScene3d({version:V,kind:'molecule',preset:'water',time:bad},'x'),/x\.time/,String(bad));
  for(const s of sci){assert.deepEqual(s.assets,[]);assert.deepEqual(s.effects,[]);assert.equal(s.cameraRig,undefined);assert.deepEqual(s.camera,sciCamera(s.scene3d));}
  for(const size of [.6,1.6,3]){const z=sciCamera({size}).zoom[0][1];assert.ok(z>=850&&z<=1350,String(z));}
  assert.throws(()=>request({...q,renderProfile:undefined}),/need renderProfile 'cinematic-v1'/);
