@@ -6,7 +6,7 @@
 export function rendererLine(timing,adapter=timing?.adapter??null){
  if(!timing||!['cpu','three'].includes(timing.backend))return 'renderer unknown';
  if(timing.backend==='cpu')return 'rendered with CPU Canvas';
- return 'rendered with Three.js (WebGL, GL route '+(typeof timing.gl==='string'&&timing.gl?timing.gl:'unknown')+', adapter '+(adapter&&typeof adapter.renderer==='string'&&adapter.renderer?adapter.renderer:'unknown')+')';
+ return 'rendered with '+(timing.renderProfile==='cinematic-v1'?'GPU Cinematic, ':'')+'Three.js (WebGL, GL route '+(typeof timing.gl==='string'&&timing.gl?timing.gl:'unknown')+', adapter '+(adapter&&typeof adapter.renderer==='string'&&adapter.renderer?adapter.renderer:'unknown')+')';
 }
 export function finishedSummary(quality,probe){
  const video=probe?.streams?.find(s=>s.codec_type==='video');
