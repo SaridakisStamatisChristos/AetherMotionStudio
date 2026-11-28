@@ -5,7 +5,8 @@
 // STUDIO_DEFAULTS field by field, so a stored value can never produce a request the form could not. Pure, browser-safe.
 import {STUDIO_CASTS,STUDIO_BACKENDS,STUDIO_DEFAULTS,STUDIO_CONTENT,STUDIO_FORMATS,STUDIO_THEMES,STUDIO_CAPTIONS,STUDIO_SOUND,STUDIO_MUSIC,STUDIO_FONTS} from './director-form.js';
 export const SETTINGS_KEY='aethermotion.studio.settings.v1';
-export const SETTINGS_DEFAULTS=Object.freeze({...STUDIO_DEFAULTS,voice:null,staging:true,advanced:false});
+// GPU-10 render limits (Advanced view; owner: adjustable, defaults = the proposed budget 75 % GPU memory, 1 GB RAM free).
+export const SETTINGS_DEFAULTS=Object.freeze({...STUDIO_DEFAULTS,voice:null,staging:true,advanced:false,gpuSharePct:75,ramKeepGB:1});
 const isBool=x=>typeof x==='boolean';
 // voices: the catalog's voice IDs (a stored voice the catalog no longer has is dropped)
 export function checkedSettings(x,voices=[]){
@@ -13,6 +14,8 @@ export function checkedSettings(x,voices=[]){
  if(typeof o.cast==='string'&&Object.hasOwn(STUDIO_CASTS,o.cast))s.cast=o.cast;
  if(typeof o.backend==='string'&&Object.hasOwn(STUDIO_BACKENDS,o.backend))s.backend=o.backend;
  if(isBool(o.softShadows))s.softShadows=o.softShadows;
+ if(Number.isFinite(o.gpuSharePct)&&o.gpuSharePct>=10&&o.gpuSharePct<=95)s.gpuSharePct=o.gpuSharePct;
+ if(Number.isFinite(o.ramKeepGB)&&o.ramKeepGB>=0&&o.ramKeepGB<=32)s.ramKeepGB=o.ramKeepGB;
  if(['polished','original'].includes(o.profile))s.profile=o.profile;
  if(Number.isSafeInteger(o.seconds)&&o.seconds>=6&&o.seconds<=300)s.seconds=o.seconds;
  if(typeof o.voice==='string'&&voices.includes(o.voice))s.voice=o.voice;

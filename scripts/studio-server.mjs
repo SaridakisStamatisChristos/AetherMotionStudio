@@ -8,6 +8,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {randomBytes,createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {validateProject,validateTimeline} from '../src/core/timeline.js';
+import {budgetLimits} from '../src/core/render-budget.js';
 import {direct} from '../src/director/index.js';
 import {safeMediaPath,readLock} from '../src/director/media-loader.js';
 import {directorCatalog} from '../src/director/catalog.js';
@@ -64,10 +65,20 @@ async function serveFile(req,res,base,p,{download=false}={}){
  if(req.method==='HEAD'||!info.size){res.end();return;}
  const stream=createReadStream(file,{start,end});stream.on('error',()=>res.destroy());res.on('close',()=>stream.destroy());stream.pipe(res);
 }
-export function nativeRunner({root,job,snapshot,flags,log,lockToken}){
+// GPU-10: job options → environment for the render (validated; unknown values are refused with 400).
+export function jobBudgetEnv(input){const e={};
+ if(input.budget!==undefined){if(input.budget!=='override')throw status(400,'budget must be override');e.AETHER_BUDGET='override';}
+ if(input.concurrency!==undefined){if(!Number.isSafeInteger(input.concurrency)||input.concurrency<1||input.concurrency>16)throw status(400,'concurrency must be 1–16');e.AETHER_CONCURRENCY=String(input.concurrency);}
+ if(input.limits!==undefined){const l=input.limits;if(!l||typeof l!=='object'||Array.isArray(l)||Object.keys(l).some(k=>!['gpuSharePct','ramKeepGB'].includes(k)))throw status(400,'limits: {gpuSharePct, ramKeepGB}');
+  try{budgetLimits(l);}catch(x){throw status(400,String(x.message));}if(l.gpuSharePct!==undefined)e.AETHER_GPU_SHARE=String(l.gpuSharePct);if(l.ramKeepGB!==undefined)e.AETHER_RAM_KEEP_GB=String(l.ramKeepGB);}
+ return e;}
+// The RP-06 stop of a failed job, read from its log (the CLI prints it): the reason and the largest tab count that fits.
+export function budgetStop(log){const m=/RP-06 over-budget: ([^\n]*?)\. Choices:/.exec(String(log));if(!m)return null;const c=/render with (\d+) parallel tab/.exec(String(log));
+ return {stopped:true,reason:m[1].slice(0,400),fitsConcurrency:c?Number(c[1]):null,cinematic:/switch to GPU Standard/.test(String(log))};}
+export function nativeRunner({root,job,snapshot,flags,log,lockToken,env:extra={}}){
  return new Promise((resolve,reject)=>{
   // DUAL-08: the CLI inherits the Studio's render lock for this job.
-  const child=spawn(process.execPath,[join(root,'scripts','cli.mjs'),job.mode,snapshot,...flags],{cwd:root,env:{...process.env,...(lockToken?{AETHER_RENDER_LOCK_TOKEN:lockToken}:{})},stdio:['ignore','pipe','pipe'],shell:false});
+  const child=spawn(process.execPath,[join(root,'scripts','cli.mjs'),job.mode,snapshot,...flags],{cwd:root,env:{...process.env,...extra,...(lockToken?{AETHER_RENDER_LOCK_TOKEN:lockToken}:{})},stdio:['ignore','pipe','pipe'],shell:false});
   child.stdout.on('data',b=>log(b.toString()));child.stderr.on('data',b=>log(b.toString()));child.on('error',reject);
   child.on('close',(code,signal)=>code===0?resolve():reject(Error('Native CLI exited '+(code??signal))));
  });
@@ -95,7 +106,10 @@ export async function createStudio({root=ROOT,dataDir=join(root,'studio-data'),r
  function publicJob(j){return {...j};}
  function update(j,chunk){j.log=(j.log+chunk).slice(-MAX_LOG);if(/QUALITY:|PASS: native|verify/i.test(chunk))j.phase='verification';else if(/Rendered|Rendering|Bundling|Encoded|Compositing/i.test(chunk))j.phase='rendering';else if(/Compiled|Speech-first|Kokoro/i.test(chunk))j.phase='audio preparation';}
  async function startJob(input){
-  keys(input,['id','revision','mode','quality','repair']);
+  keys(input,['id','revision','mode','quality','repair','budget','concurrency','limits'],['id','revision','mode','quality','repair']);
+  // GPU-10 RP-06 (owner: stop and ask): a job may render anyway (budget 'override'), use fewer parallel tabs
+  // (concurrency 1–16) and carry the person's render limits (Studio Advanced view); passed to the CLI as env variables.
+  const budgetEnv=jobBudgetEnv(input);
   if(active)throw status(409,'One local render/preparation job is already active');
   if(!['render','prepare'].includes(input.mode)||typeof input.quality!=='boolean'||typeof input.repair!=='boolean')throw status(400,'Invalid job settings');
   // Reserve before asynchronous reads; concurrent submissions cannot both start.
@@ -115,7 +129,7 @@ export async function createStudio({root=ROOT,dataDir=join(root,'studio-data'),r
    const work=async()=>{
     let outcome='failed';
     try{
-     await runner({root,job:publicJob(job),snapshot,flags,log:s=>update(job,s),lockToken:lock.token});
+     await runner({root,job:publicJob(job),snapshot,flags,log:s=>update(job,s),lockToken:lock.token,env:budgetEnv});
      const dir=join(outputDir,id),scene=validateProject(await json(join(dir,'scene.json')));
      if(scene.id!==id)throw Error('Produced project ID mismatch');
      if(scene.version===2)validateTimeline(scene,await json(join(dir,'timeline.json')));
@@ -124,7 +138,7 @@ export async function createStudio({root=ROOT,dataDir=join(root,'studio-data'),r
      // Copy audio for prepared playback without exposing arbitrary public files.
      const {copyFile}=await import('node:fs/promises');await copyFile(audio,join(dir,'preview-audio.wav'));
      outcome='succeeded';
-    }catch(e){job.error=String(e.message??e).slice(0,1000);}
+    }catch(e){job.error=String(e.message??e).slice(0,1000);job.budget=budgetStop(job.log);}
     finally{
      try{job.files=(await readdir(join(outputDir,id))).filter(x=>FILES.has(x)&& (outcome==='succeeded'||x!=='film.mp4'));}catch{}
      job.finishedAt=new Date().toISOString();job.status=outcome;job.phase=outcome==='succeeded'?'complete':'failed';lock.release();active=null;

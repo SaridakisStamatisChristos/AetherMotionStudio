@@ -34,6 +34,7 @@ The owner asked for a budget that is not tied to one laptop. So every limit is *
 - **Never silent:** a film over budget is reported, never quietly cut down. The owner decides: keep it, make the feature optional, or revise the budget.
 - **Lower concurrency** (fewer parallel tabs) is the only allowed way to fit RAM. It is chosen explicitly, declared in the report and measured.
 - **Machines that cannot be measured:** no `nvidia-smi` (AMD, Intel, Apple) or software GL means GPU memory is unknown. That gives an "unverified device" warning, not a refusal, and the report says so.
+- **RP-06 configured by the owner (2026-11-28, GPU-10):** stop and ask; limits as above; adjustable (Studio Advanced view, AETHER_GPU_SHARE, AETHER_RAM_KEEP_GB); render anyway with AETHER_BUDGET=override; unmeasurable GPU memory → warning, RAM still checked. Estimate table src/core/render-budget.js (budget-v1), calibrated on the GPU-10 runs (Standard ×8 1508 MiB; Cinematic depth of field ×8 4358, ×4 2345; + soft shadows ×8 4937 MiB; RAM 2.5 / 3.6 / 3.7 GB; wall time 0.98 × and 1.25 × Standard).
 - **Enforcement:** the automatic preflight estimate and the RP-06 check (device memory and free RAM before rendering) are GPU-10 work. **GPU-10 must first ask the owner to configure it** (owner 2026-11-27; see CAMPAIGN_B.md GPU-10). Until then, budgets are checked from perf-bench measurements at each milestone.
 
 ## Reference workloads and the GPU Standard baseline (GPU-00)

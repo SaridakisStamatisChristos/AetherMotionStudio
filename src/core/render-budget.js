@@ -1,0 +1,52 @@
+// GPU-10 RP-06 pre-render budget check (owner 2026-11-28: "Stop and ask"; keep the proposed limits; adjustable in the
+// Studio's Advanced view and by environment variables; a GPU whose memory cannot be measured → warn and check RAM only).
+// Pure: the estimate of what a film needs on this machine, and the decision against the device and the limits.
+// Limits are relative to the rendering machine (CAMPAIGN_B_PROTOCOL.md "Budget"): GPU memory ≤ gpuShare of the device,
+// RAM growth ≤ free RAM − ramKeepGB. Wall time is never predicted or used to block (it is measured and reported).
+import {FORMATS,DEFAULT_FORMAT} from './formats.js';
+export const BUDGET_VERSION='budget-v1';
+export const BUDGET_DEFAULTS=Object.freeze({gpuShare:.75,ramKeepGB:1});
+export const BUDGET_LIMITS=Object.freeze({gpuShare:[.1,.95],ramKeepGB:[0,32]});
+// Costs measured on the reference machine (GPU-10 calibration 2026-11-28: RTX 4060 Laptop 8 GB, vulkan, 1080×1920,
+// gpu08-classroom film; peak GPU memory Standard ×8 tabs 1508 MiB, Cinematic depth of field ×8 4358 MiB and ×4 2345 MiB,
+// + soft shadows ×8 4937 MiB; RAM growth 2.5–3.7 GB, noisy). Per parallel render tab, plus a fixed base; full-frame
+// buffers (post effects) scale with the frame's pixel count. `margin` makes the estimate conservative.
+export const BUDGET_COSTS=Object.freeze({refPixels:1080*1920,margin:1.1,
+ gpu:Object.freeze({baseMiB:340,tabMiB:150,cinematicTabMiB:60,dofTabMiB:300,aoTabMiB:75}),
+ // RAM fitted to the 8-tab runs (Standard 2.48 GB, Cinematic 3.60, + soft shadows 3.72); system-wide RAM is noisy.
+ ram:Object.freeze({baseGB:.4,tabGB:.26,cinematicTabGB:.14})});
+const bad=(p,m)=>{throw Error(p+': '+m)};
+// Limits from Studio settings or environment variables (percent and gigabytes as typed by people).
+export function budgetLimits({gpuSharePct,ramKeepGB}={}){
+ const L={...BUDGET_DEFAULTS};
+ if(gpuSharePct!==undefined&&gpuSharePct!==''){const v=Number(gpuSharePct);if(!Number.isFinite(v)||v<BUDGET_LIMITS.gpuShare[0]*100||v>BUDGET_LIMITS.gpuShare[1]*100)bad('GPU memory share','a percentage from '+BUDGET_LIMITS.gpuShare[0]*100+' to '+BUDGET_LIMITS.gpuShare[1]*100+' required');L.gpuShare=v/100;}
+ if(ramKeepGB!==undefined&&ramKeepGB!==''){const v=Number(ramKeepGB);if(!Number.isFinite(v)||v<BUDGET_LIMITS.ramKeepGB[0]||v>BUDGET_LIMITS.ramKeepGB[1])bad('RAM to keep free','gigabytes from '+BUDGET_LIMITS.ramKeepGB[0]+' to '+BUDGET_LIMITS.ramKeepGB[1]+' required');L.ramKeepGB=v;}
+ return L;
+}
+// What one native render of `scene` needs with `concurrency` tabs. usesGpu: a Three film on a hardware GL route.
+export function estimateRender(scene,{concurrency,usesGpu}){
+ if(!Number.isSafeInteger(concurrency)||concurrency<1||concurrency>16)bad('concurrency','1–16 required');
+ const C=BUDGET_COSTS,f=FORMATS[scene?.format??DEFAULT_FORMAT]??FORMATS[DEFAULT_FORMAT],k=f.width*f.height/C.refPixels;
+ const cine=scene?.renderProfile==='cinematic-v1',x=cine?scene.cinematic??{}:{},dof=x.post==='dof-v1',ao=x.occlusion==='gtao-v1';
+ const parts={base:C.gpu.baseMiB,tabs:C.gpu.tabMiB*concurrency,cinematic:cine?C.gpu.cinematicTabMiB*concurrency:0,depthOfField:dof?C.gpu.dofTabMiB*k*concurrency:0,softShadows:ao?C.gpu.aoTabMiB*k*concurrency:0};
+ const gpuMiB=usesGpu?Math.round(Object.values(parts).reduce((a,b)=>a+b,0)*C.margin):null;
+ const ramGB=Math.round((C.ram.baseGB+concurrency*(C.ram.tabGB+(cine?C.ram.cinematicTabGB:0)))*C.margin*100)/100;
+ return {version:BUDGET_VERSION,concurrency,usesGpu,gpuMiB,ramGB,parts:usesGpu?parts:null,features:{cinematic:cine,depthOfField:dof,softShadows:ao}};
+}
+// Decision. device: {gpuTotalMiB: number|null (null = could not be measured), freeRamGB: number}.
+// Returns {ok, diagnostics, fitsConcurrency}: ok false = over budget (RP-06 error with the person's choices).
+export function checkBudget(scene,{concurrency,usesGpu},device,limits=BUDGET_DEFAULTS){
+ const e=estimateRender(scene,{concurrency,usesGpu}),d=[],gpuAllow=usesGpu&&Number.isFinite(device?.gpuTotalMiB)?Math.floor(device.gpuTotalMiB*limits.gpuShare):null;
+ const ramAllow=Number.isFinite(device?.freeRamGB)?Math.round((device.freeRamGB-limits.ramKeepGB)*100)/100:null;
+ const fits=c=>{const x=estimateRender(scene,{concurrency:c,usesGpu});return (gpuAllow===null||x.gpuMiB<=gpuAllow)&&(ramAllow===null||x.ramGB<=ramAllow);};
+ if(usesGpu&&gpuAllow===null)d.push({code:'RP-06',severity:'warning',path:'device.gpu',message:'GPU memory could not be measured on this machine; only free RAM is checked',choices:['continue']});
+ if(ramAllow===null)d.push({code:'RP-06',severity:'warning',path:'device.ram',message:'free RAM could not be measured; only GPU memory is checked',choices:['continue']});
+ const overGpu=gpuAllow!==null&&e.gpuMiB>gpuAllow,overRam=ramAllow!==null&&e.ramGB>ramAllow;
+ let fitsConcurrency=null;for(let c=concurrency-1;c>=1;c--)if(fits(c)){fitsConcurrency=c;break;}
+ if(overGpu||overRam){
+  const why=[overGpu?'needs about '+(e.gpuMiB/1024).toFixed(1)+' GB of GPU memory; the limit here is '+(gpuAllow/1024).toFixed(1)+' GB ('+Math.round(limits.gpuShare*100)+' % of '+(device.gpuTotalMiB/1024).toFixed(1)+' GB)':null,
+   overRam?'needs about '+e.ramGB.toFixed(1)+' GB of RAM; '+Math.max(0,ramAllow).toFixed(1)+' GB may be used now ('+device.freeRamGB.toFixed(1)+' GB free, '+limits.ramKeepGB+' GB kept free)':null].filter(Boolean);
+  d.push({code:'RP-06',severity:'error',path:'render.budget',message:'this film probably does not fit this computer with '+concurrency+' parallel tabs: '+why.join('; '),
+   choices:['render anyway',...(fitsConcurrency?['render with '+fitsConcurrency+' parallel tab'+(fitsConcurrency>1?'s':'')+' (slower, less memory)']:[]),...(e.features.cinematic?['switch to GPU Standard']:[]),'cancel']});}
+ return {version:BUDGET_VERSION,ok:!(overGpu||overRam),estimate:e,limits:{...limits},device:{gpuTotalMiB:usesGpu?device?.gpuTotalMiB??null:null,freeRamGB:device?.freeRamGB??null},allowed:{gpuMiB:gpuAllow,ramGB:ramAllow},fitsConcurrency,diagnostics:d};
+}
