@@ -54,3 +54,8 @@ test('Studio: the tier travels with the job, the stop offers Draft with its time
  assert.equal(checkedSettings({tier:'draft'}).tier,'draft');assert.equal(checkedSettings({tier:'fast'}).tier,'full');
  const html=readFileSync(new URL('../studio/index.html',import.meta.url),'utf8');assert.match(html,/<select id="directTier"><option value="full">Full<\/option><option value="draft">Draft \(no graphics card needed\)<\/option><\/select>/);
 });
+
+test('render order: the tier and the budget are applied before the render props are written (a Draft never renders the full film)',()=>{
+ const nr=readFileSync(new URL('../scripts/native-render.mjs',import.meta.url),'utf8'),q=nr.indexOf('const tier=qualityGate('),b=nr.indexOf('const budget=budgetGate('),w=nr.indexOf('writeFileSync(propsPath,');
+ assert.ok(q>0&&b>q&&w>b,'qualityGate, then budgetGate, then the props');assert.match(nr,/scene=tier\.scene;/);
+});

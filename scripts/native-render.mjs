@@ -18,6 +18,10 @@ export function renderNative({root,out,scene,timeline,quality=false,python=proce
  validateProject(scene);if(scene.version===2)validateTimeline(scene,timeline);
  if(!existsSync(join(root,'public','audio',scene.id+'.wav')))throw Error('Prepared soundtrack missing');
  const propsPath=join(out,'props.json');
+ // GPU-10: the quality tier and the budget come first: the props Remotion renders are the tier's scene (a Draft must
+ // never render the full film).
+ const tier=qualityGate({scene,env,frames:timeline?.durationFrames??900});scene=tier.scene;
+ const budget=budgetGate({scene,env});
  writeFileSync(propsPath,JSON.stringify({scene,timeline}));
  const pkg=JSON.parse(readFileSync(join(root,'node_modules/@remotion/cli/package.json'),'utf8'));
  const bin=typeof pkg.bin==='string'?pkg.bin:pkg.bin.remotion;
@@ -25,9 +29,6 @@ export function renderNative({root,out,scene,timeline,quality=false,python=proce
  // Explicit opt-in settings (LOCAL-03): AETHER_CONCURRENCY (default 2), AETHER_GL (Three only, default swangle),
  // AETHER_HW_ENCODE (default disable). Defaults produce the exact historical CLI arguments.
  // GPU-10 RP-06: the pre-render budget check (stop and ask; AETHER_BUDGET=override renders anyway).
- // GPU-10 quality tier first (Draft leaves out the expensive looks; on software GL an unchosen tier stops and asks).
- const tier=qualityGate({scene,env,frames:timeline?.durationFrames??900});scene=tier.scene;
- const budget=budgetGate({scene,env});
  const settings=renderSettings(env),{concurrency,gl,hardwareAcceleration}=settings,start=performance.now();
  runChecked(root,process.execPath,[join(root,'node_modules/@remotion/cli',bin),...remotionRenderArgs({film:join(out,'film.mp4'),propsPath,usesThree,...settings})],env);
  // DUAL-07 audit repair: the WebGL adapter behind this GL route, measured in Remotion's Chromium with the same gl option
