@@ -61,7 +61,9 @@ export function request(input){
  // DUAL-07 music level shortcut (speech.mix.music): off, soft (unchanged) or louder
  if(input.music!==undefined&&!['off','soft','louder'].includes(input.music))bad('request.music','off, soft, louder or absent');
  // DUAL-03 authored visuals (compositions attached to script sentences); only with a content mode and a script.
- if(input.visuals!==undefined){if(input.content===undefined)bad('request.visuals','visuals need request.content');validateVisualsRequest(input.visuals);}
+ if(input.visuals!==undefined){if(input.content===undefined)bad('request.visuals','visuals need request.content');validateVisualsRequest(input.visuals);
+  // GPU-09: 3D visuals are GPU Cinematic only and only in films without characters.
+  if(input.visuals.some(v=>v.scene3d)){if(input.renderProfile!=='cinematic-v1')bad('request.visuals',"3D visuals (scene3d) need renderProfile 'cinematic-v1' (GPU Cinematic): add it, or remove the scene3d visuals");if(!['explainer-v1','typography-v1'].includes(input.content))bad('request.visuals','3D visuals (scene3d) need content explainer-v1 or typography-v1 (no characters)');}}
  if(input.look!==undefined&&!['crafted-v1','crafted-v2','none'].includes(input.look))bad('request.look','crafted-v1, crafted-v2, none or absent');
  const q={audience:'general audience',tone:'clear',style:'cinematic explainer',language:'en',voice:'af_heart',backend:'cpu',profile:'polished',seed:0,...input};
  if(q.version!==REQUEST_VERSION)bad('request.version','unsupported');

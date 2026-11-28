@@ -14,6 +14,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {PBR_LIGHT,pbrParameters,surfaceFor} from './pbr.js';
 import {SOFT,softRadius,heroPart} from '../core/hero-characters.js';
 import {createPostPipeline} from './cinematic-post.js';
+import {createScienceLayer} from './science3d-three.js';
 // Explicit real WebGL renderer. No silent fallback. Remotion CI uses software GL.
 // GPU-01: options come from threeOptions(project) (src/core/render-profiles.js); {} = GPU Standard, exactly as at v1.2.
 export function createThreeBackend(options={}){
@@ -91,6 +92,8 @@ export function createThreeBackend(options={}){
  // (src/visual/cinematic-post.js), Cinematic only; GPU Standard never creates the composer.
  const cine=options.renderProfile==='cinematic-v1',postFx={dof:cine&&options.post==='dof-v1',ao:cine&&options.occlusion==='gtao-v1'};
  const post=postFx.dof||postFx.ao?createPostPipeline(THREE,renderer,scene,camera,postFx):null;
+ // GPU-09 sci3d-v1: 3D science and maths visuals (src/visual/science3d-three.js), Cinematic only.
+ const science=cine?createScienceLayer(THREE,scene):null;
  let width=0,height=0;
  function render(state,W,H){
   if(width!==W||height!==H){renderer.setSize(W,H,false);width=W;height=H;}
@@ -123,9 +126,10 @@ export function createThreeBackend(options={}){
    mesh.matrix.makeBasis(...v);mesh.matrix.setPosition(...origin);mesh.matrixWorldNeedsUpdate=true;
   });
   for(;i<pool.length;i++)pool[i].visible=false;
+  if(state.scene3d&&!science)throw Error('scene3d (sci3d-v1) needs renderProfile cinematic-v1');science?.update(state.scene3d??null,state.progress);
   if(post)post.render(state,W,H);else renderer.render(scene,camera);return renderer.domElement;
  }
- function dispose(){post?.dispose();for(const s of texSets.values())for(const t of Object.values(s))t?.dispose();texSets.clear();for(const g of uvGeometries.values())g.dispose();uvGeometries.clear();for(const g of heroGeometries.values())g.dispose();heroGeometries.clear();for(const g of wallGeometries.values())g.dispose();wallGeometries.clear();texCache?.clear?.();
+ function dispose(){post?.dispose();science?.dispose();for(const s of texSets.values())for(const t of Object.values(s))t?.dispose();texSets.clear();for(const g of uvGeometries.values())g.dispose();uvGeometries.clear();for(const g of heroGeometries.values())g.dispose();heroGeometries.clear();for(const g of wallGeometries.values())g.dispose();wallGeometries.clear();texCache?.clear?.();
   for(const m of pbrMaterials.values())m.dispose();pbrMaterials.clear();roomTexture?.dispose();pmrem?.dispose();premium.dispose();roughnessMap.dispose();geometry.dispose();for(const g of foundryGeometry.values())g.dispose();floorGeo.dispose();floorMat.dispose();grid.geometry.dispose();grid.material.dispose();for(const m of materialCache.values())m.dispose();for(const g of craftedGeometry.values())g.dispose();for(const m of craftedMaterials.values())m.dispose();key.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();}
  // DUAL-07 audit repair: the actual WebGL adapter (unmasked when the browser allows it), never a guess.
  function adapter(){try{const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');

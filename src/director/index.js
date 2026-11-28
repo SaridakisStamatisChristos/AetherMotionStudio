@@ -15,6 +15,10 @@ import {singleShots,SINGLES} from '../core/singles.js';
 import {reelsProject} from '../core/reels.js';
 import {planAids,holdComposition} from './aids.js';
 import {placeVisuals,mergeShotsForVisuals} from './visuals.js';
+// GPU-09: the camera of a 3D science shot: centred on the visual (target 0, 1.2, 0) from 7.5 units, slightly above,
+// zoomed so its bounding sphere fills about 80 % of the 9:16 width (zoom within the camera limits 850–1350),
+// drifting slowly sideways (0.6 units over the shot).
+export function sciCamera(sci){const R=(sci.size??1.6)*1.05,d=Math.hypot(7.5,1.4),zoom=Math.max(850,Math.min(1350,Math.round(d*640*(9/16)/(1.25*R))));return {x:[[0,-.3],[1,.3]],y:[[0,2.6]],z:[[0,7.5]],zoom:[[0,zoom]]};}
 import {compileProjectMath} from './math-loader.js';
 import {resolveProjectMedia} from './media-loader.js';
 import {dialogueSpeech,stageDialogueAssets,dialogueShotFields,pointAtSetPiece,DIALOGUE_CAMERAS} from './dialogue.js';
@@ -94,7 +98,9 @@ export function compile(q,ir,selection,{mediaRoot}={}){
  if((q.titles??(q.dialogue||q.content?'none':'shots'))==='none')out={...out,shots:out.shots.map(s=>s.template==='cinematic-graph'?{...s,titles:'none'}:s)};
  // DUAL-01 opt-in content modes: one compose-v1 composition per planned shot from its own text (src/director/aids.js);
  // it replaces the IR lower-third overlay. Pieces of a shot split into singles keep the same aids, held steady.
- if(q.content){const planned=planAids(q,ir),authored=placeVisuals(q,ir),compositions=planned.compositions.map((c,k)=>authored.get(k)?.composition??c);out={...out,shots:out.shots.map(s=>{if(s.template!=='cinematic-graph')return s;const n=Number(/^shot-(\d+)/.exec(s.id)?.[1]),c=compositions[n-1];if(!c)throw Error('aids: no composition for '+s.id);const {overlays,...rest}=s;
+ if(q.content){const planned=planAids(q,ir),authored=placeVisuals(q,ir),compositions=planned.compositions.map((c,k)=>authored.get(k)?.composition??(authored.get(k)?.scene3d?null:c));out={...out,shots:out.shots.map(s=>{if(s.template!=='cinematic-graph')return s;const n=Number(/^shot-(\d+)/.exec(s.id)?.[1]),c=compositions[n-1],sci=authored.get(n-1)?.scene3d;if(!c&&!sci)throw Error('aids: no composition for '+s.id);const {overlays,...rest}=s;
+  // GPU-09: a 3D science visual is the shot's subject: no set piece or effect, a calm framing camera sized to it.
+  if(sci){rest.scene3d=sci;rest.assets=[];rest.effects=[];delete rest.cameraRig;rest.camera=sciCamera(sci);if(!c)return rest;}
   // DUAL-02 typography-v1: the composition is the picture; no 3D asset, effect or framed subject.
   if(q.content==='typography-v1'){rest.assets=[];rest.effects=[];rest.cameraRig={preset:s.cameraRig?.preset??'establishing'};}
   return {...rest,composition:s.titleHold?holdComposition(c):c};})};}

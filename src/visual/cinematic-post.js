@@ -25,6 +25,8 @@ export function dofParams(state,P=DOF_V1){
  for(const a of state.assets??[]){const o=a?.pose?.origin;if(!finite(o))continue;const k=Number.isFinite(a.pose.scale)?Math.max(.2,Math.min(4,a.pose.scale)):1;
   // a subject's body spans about one scale unit up from its origin; take its centre depth with a scaled margin
   const d=dot(sub([o[0],o[1]+.9*k,o[2]],c.position),fw);if(d<=.05)continue;near=Math.min(near,d-P.margin*k);far=Math.max(far,d+P.margin*k);}
+ // GPU-09: a 3D science visual is a subject too (its bounding sphere stays sharp)
+ const b=state.scene3dBounds;if(b&&finite(b.center)&&Number.isFinite(b.radius)){const d=dot(sub(b.center,c.position),fw);if(d>.05){near=Math.min(near,d-b.radius);far=Math.max(far,d+b.radius);}}
  near=Math.max(.05,Math.min(near,len-P.minBand/2));far=Math.max(far,len+P.minBand/2);
  return {near,far,aperture:P.aperture,maxBlur:P.maxBlur};
 }

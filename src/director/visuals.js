@@ -5,20 +5,26 @@
 // plots, graphs, arrays and bullets, `cues: ["…", …]` (one per step). They are resolved to phrase indices of that
 // shot. The composition replaces the planner's aid for that shot. Authored content is authoritative; the planner
 // never changes it, and validation (layout, glyphs, maths checks) applies unchanged.
+import {validateScene3d} from '../core/science3d.js';
 const fail=(p,m)=>{throw Error(p+': '+m)};
 const norm=s=>String(s).trim().replace(/\s+/g,' ');
 export const MAX_VISUALS=24;
 export function validateVisualsRequest(v){
  if(!Array.isArray(v)||v.length<1||v.length>MAX_VISUALS)fail('request.visuals','1–'+MAX_VISUALS+' entries required');
- v.forEach((x,i)=>{const p='request.visuals['+i+']';if(!x||typeof x!=='object'||Array.isArray(x))fail(p,'object required');for(const k of Object.keys(x))if(!['at','composition'].includes(k))fail(p+'.'+k,'unknown field');
+ v.forEach((x,i)=>{const p='request.visuals['+i+']';if(!x||typeof x!=='object'||Array.isArray(x))fail(p,'object required');for(const k of Object.keys(x))if(!['at','through','composition','scene3d'].includes(k))fail(p+'.'+k,'unknown field');
   if(typeof x.at!=='string'||!x.at.trim()||x.at.length>300)fail(p+'.at','a sentence of the script (1–300 characters) required');
-  if(!x.composition||typeof x.composition!=='object'||x.composition.version!=='compose-v2')fail(p+'.composition','a compose-v2 composition required');});
+  // GPU-09: a visual may be a 3D science scene (scene3d, sci3d-v1) instead of, or as well as, a composition.
+  if(x.scene3d!==undefined)validateScene3d(x.scene3d,p+'.scene3d');
+  // GPU-09: through = the last sentence the visual stays for (its shot spans at … through).
+  if(x.through!==undefined&&(typeof x.through!=='string'||!x.through.trim()||x.through.length>300))fail(p+'.through','a later sentence of the script (1–300 characters) required');
+  if(x.composition===undefined&&x.scene3d===undefined)fail(p,'a composition or a scene3d required');
+  if(x.composition!==undefined&&(!x.composition||typeof x.composition!=='object'||x.composition.version!=='compose-v2'))fail(p+'.composition','a compose-v2 composition required');});
 }
 // A visual defines its shot: the narration phrases holding any sentence the visual names (`at` and every cue) become
 // one shot of their own, so authors never need to know where the planner would cut. Planner shots are split at
 // phrase boundaries or merged as needed; phrases no visual claims keep their planner grouping. Two visuals that need
 // the same phrase are refused. Returns a new IR (the input is not modified).
-const sentencesOf=v=>[v.at,...(Array.isArray(v.composition?.items)?v.composition.items.flatMap(x=>[x?.cue,...(Array.isArray(x?.cues)?x.cues:[])]):[])].filter(s=>typeof s==='string'&&s.trim());
+const sentencesOf=v=>[v.at,v.through,...(Array.isArray(v.composition?.items)?v.composition.items.flatMap(x=>[x?.cue,...(Array.isArray(x?.cues)?x.cues:[])]):[])].filter(s=>typeof s==='string'&&s.trim());
 export function mergeShotsForVisuals(q,ir){
  if(!q.visuals)return ir;
  // every narration phrase in order, with the planner shot it came from
@@ -46,10 +52,10 @@ export function placeVisuals(q,ir){
   if(hits.length>1)fail(p+'.at','"'+at.slice(0,60)+'" occurs in more than one shot; quote a longer, unique part');
   const k=hits[0];if(out.has(k))fail(p+'.at','shot '+(k+1)+' already has a visual (from request.visuals['+out.get(k).index+']); one visual per shot');
   const shot=ir.shots[k],phraseOf=(cue,q2)=>{if(typeof cue!=='string'||!cue.trim())fail(q2,'a sentence of this shot required');const j=shot.narration.findIndex(t=>norm(t).includes(norm(cue)));if(j<0)fail(q2,'"'+norm(cue).slice(0,60)+'" is not spoken in shot '+(k+1)+' (its sentences: '+shot.narration.map(t=>'"'+norm(t).slice(0,40)+'"').join(', ')+')');return j;};
-  const items=(Array.isArray(v.composition.items)?v.composition.items:[]).map((x,j)=>{if(!x||typeof x!=='object')return x;const {cue,cues,...rest}=x,q2=p+'.composition.items['+j+']';
+  const items=(Array.isArray(v.composition?.items)?v.composition.items:[]).map((x,j)=>{if(!x||typeof x!=='object')return x;const {cue,cues,...rest}=x,q2=p+'.composition.items['+j+']';
    if(cue!==undefined){if(rest.phrase!==undefined||rest.start!==undefined)fail(q2+'.cue','use cue, phrase or start, not several');rest.phrase=phraseOf(cue,q2+'.cue');}
    if(cues!==undefined){if(!Array.isArray(cues))fail(q2+'.cues','a list of sentences required');if(rest.phrases!==undefined)fail(q2+'.cues','use cues or phrases, not both');rest.phrases=cues.map((c,n)=>phraseOf(c,q2+'.cues['+n+']'));}
    return rest;});
-  out.set(k,{index:i,composition:{...v.composition,items}});});
+  out.set(k,{index:i,...(v.composition?{composition:{...v.composition,items}}:{}),...(v.scene3d?{scene3d:v.scene3d}:{})});});
  return out;
 }
