@@ -9,7 +9,7 @@ import {compileProjectMath} from '../src/director/math-loader.js';
 import {resolveProjectMedia} from '../src/director/media-loader.js';
 import {assertNegotiated} from '../src/core/render-profiles.js';
 export function parseProduction(args,{read=p=>readFileSync(resolve(p),'utf8'),newId=()=> 'film-'+randomBytes(6).toString('hex')}={}){
- const o={},flags=new Set(['repair']),values=new Set(['request','topic','project','pair','script','script-file','seconds','backend','profile','voice','language','id','seed','import','format','compare']);
+ const o={},flags=new Set(['repair']),values=new Set(['request','topic','project','pair','script','script-file','seconds','backend','profile','voice','language','id','seed','import','format','compare','quality']);
  const queue=[...args];while(queue.length){
   const raw=queue.shift();if(!raw.startsWith('--'))throw Error('Expected --option');const k=raw.slice(2);
   if(Object.hasOwn(o,k))throw Error('Duplicate option: '+k);
@@ -45,7 +45,11 @@ export function parseProduction(args,{read=p=>readFileSync(resolve(p),'utf8'),ne
 // GPU-01: outputs of one production. --compare standard renders a Cinematic film twice from one shared preparation:
 // GPU Standard (the same film without its profile fields) and the Cinematic film itself. Any other use is refused.
 function profilePlan(o,renderProfile,backends,id,profile){
- if(o.compare===undefined)return {backends,variants:backends.map(()=>({standard:false})),ids:backends.map(b=>productionId(id,b,profile,renderProfile??null)),compare:null};
+ // GPU-10: --quality draft (a Cinematic film rendered without the expensive looks; output ids end in -draft) or full.
+ if(o.quality!==undefined){if(!['draft','full'].includes(o.quality))throw Error('--quality accepts draft or full');
+  if(o.quality==='draft'){if(renderProfile===undefined)throw Error('--quality draft is for Cinematic films (renderProfile); other films have nothing to leave out');if(o.compare!==undefined)throw Error('--quality draft cannot be combined with --compare standard');
+   return {backends,variants:backends.map(()=>({standard:false})),ids:backends.map(b=>productionId(id,b,profile,renderProfile)+'-draft'),compare:null,quality:'draft'};}}
+ if(o.compare===undefined)return {backends,variants:backends.map(()=>({standard:false})),ids:backends.map(b=>productionId(id,b,profile,renderProfile??null)),compare:null,...(o.quality?{quality:o.quality}:{})};
  if(o.compare!=='standard')throw Error('--compare accepts only standard');
  if(renderProfile===undefined)throw Error('--compare standard needs a Cinematic film (renderProfile); a GPU Standard film has nothing to compare with');
  if(backends.length!==1||backends[0]!=='three')throw Error('--compare standard renders two Three.js outputs; use --backend three');
