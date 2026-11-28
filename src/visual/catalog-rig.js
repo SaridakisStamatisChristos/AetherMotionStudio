@@ -15,7 +15,15 @@ export function localArm(family,args,s,pose){
   const u=Math.min(1,Math.max(0,(-pitch-1.2)/1.6)),e=(reach-1)*u*u*(3-2*u),sh=[shoulder[0],shoulder[1]+h*.06*e,shoulder[2]];
   return {shoulder:sh,hand:add(rz(rx(rest.map((v,i)=>(v-shoulder[i])*(1+e)),pitch),spread),sh)};
  }
- return {shoulder,hand:pitch||spread?add(rz(rx(rest.map((v,i)=>v-shoulder[i]),pitch),spread),shoulder):rest};
+ const hand=pitch||spread?add(rz(rx(rest.map((v,i)=>v-shoulder[i]),pitch),spread),shoulder):rest;
+ // GPU-08 follow-up conversational gesture (pose.gesture / gestureLeft 0..1, src/core/body.js): the hand moves toward a
+ // point in front of the chest (form 0 open and outward, form 1 explaining, nearer the centre and a little higher);
+ // the hero skeleton bends the elbow. Absent or 0 = unchanged.
+ const g=s===1?(pose.gesture??0):(pose.gestureLeft??0);
+ if(!(g>0))return {shoulder,hand};
+ const f=(s===1?pose.gestureForm:pose.gestureFormLeft)?1:0,k=Math.min(1,g);
+ const target=family==='robot'?[s*w*(.6-.12*f),h*(.44+.04*f),.34]:[s*w*(.44-.14*f),h*(.53+.05*f),.36];
+ return {shoulder,hand:hand.map((v,i)=>v+(target[i]-v)*k)};
 }
 export function catalogHandAnchor(id,pose,s=1){
  const q=recipeSpec(id);if(!q||!hasHands(id))throw Error('unsupported hand anchor');

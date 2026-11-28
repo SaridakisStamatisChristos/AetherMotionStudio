@@ -25,14 +25,15 @@ test('weightAt: bounded, calm, holds and moves, differs per character, determini
  assert.notDeepEqual(Array.from({length:300},(_,f)=>weightAt('host',f)),Array.from({length:300},(_,f)=>weightAt('guest',f)));
  assert.equal(weightAt('host',777),weightAt('host',777));
 });
-test('contract: bodyLanguage.weight boolean; Director dialogue turns it on; negatives',async()=>{
+// GPU-08 follow-up (owner 2026-11-28: "they lean and lean … better move the hands"): the Director no longer adds it.
+test('contract: bodyLanguage.weight boolean; opt-in only (Director dialogue leaves it off); negatives',async()=>{
  const p=await directed('talk04-dialogue');validateProject(p);
- assert.ok(p.shots.filter(s=>s.speakerAssets).every(s=>s.bodyLanguage.weight===true));
+ assert.ok(p.shots.filter(s=>s.speakerAssets).every(s=>s.bodyLanguage.weight===undefined));
  for(const bad of [1,'yes',null]){const x=structuredClone(p);x.shots.find(s=>s.bodyLanguage).bodyLanguage.weight=bad;assert.throws(()=>validateProject(x),/boolean/);}
  const x=structuredClone(p);x.shots.find(s=>s.bodyLanguage).bodyLanguage={weight:true};validateProject(x);
 });
 test('bodyAt/applyBody: standing speakers get pose.hip; walkers and animals do not; checks stay clean',async()=>{
- const p=await directed('talk04-dialogue'),t=est(p),i=p.shots.findIndex(s=>s.speakerAssets),ids=Object.values(p.shots[i].speakerAssets);
+ const p=await directed('talk04-dialogue');for(const s of p.shots)if(s.bodyLanguage)s.bodyLanguage.weight=true;const t=est(p),i=p.shots.findIndex(s=>s.speakerAssets),ids=Object.values(p.shots[i].speakerAssets);
  const f=t.shots[i].startFrame+40,b=bodyAt(p,t,f,i);for(const id of ids)assert.equal(b[id].hip,weightAt(id,f));
  const st={assets:ids.map(id=>({id,pose:{}}))};applyBody(st,b);for(const a of st.assets)assert.equal(a.pose.hip,weightAt(a.id,f));
  const walk=structuredClone(p),a=walk.shots[i].assets.find(x=>x.id===ids[0]);a.tracks.x=[[0,a.tracks.x?.[0]?.[1]??0],[1,(a.tracks.x?.[0]?.[1]??0)+1]];

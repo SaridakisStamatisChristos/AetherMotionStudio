@@ -25,7 +25,14 @@ const fail=(p,m)=>{throw Error(p+': '+m)};
 // peak ≈ 2.5°/s: calm, below every motion limit.
 export const WEIGHT=Object.freeze({amp:.022,holdMin:180,holdSpread:90,move:45});
 export const BODY=Object.freeze({beatFrames:18,beatMinPhrase:45,minGap:20,peakMin:600,peakRadius:5,beatPitch:.35,nodFrames:30,nodLead:10,nodMinGap:240,listenNod:.07,swayAmp:.015,swayPeriod:150,blinkFrames:[.55,.15,.1,.35,.8]});
-const KEYS=['beats','nods','blinks','sway','weight','breathing','gaze','expressions'];
+const KEYS=['beats','nods','blinks','sway','weight','breathing','gaze','expressions','gestures'];
+// GPU-08 follow-up (owner 2026-11-28: "they lean and lean … they move their body while talking. better move the
+// hands"): opt-in conversational hand gestures. While a character speaks, its line is cut into chunks of
+// GESTURE.chunk frames; each chunk (≥ GESTURE.min frames) gets one gesture of the next hand (alternating): the hand
+// rises in front of the chest (elbow bends through the hero IK) in `rise` frames, holds, and settles in `settle`
+// frames. Two forms (open/explain) chosen per gesture by hash. Listeners keep their hands still. Replaces beats for
+// the characters that gesture. Deterministic, bounded 0..1 per arm.
+export const GESTURE=Object.freeze({chunk:66,min:30,lead:4,rise:14,settle:18,gap:8,amp:[.8,1]});
 // GPU-06 opt-in keys (drawn by hero detail 4; other builders ignore the pose keys), all calm and deterministic:
 // - breathing: chest rise and fall, period BREATH.period frames, per-character phase;
 // - gaze: the eyes look toward the character the body faces (dialogue focusPlan), a quick saccade at each change;
@@ -84,7 +91,13 @@ export function bodyPlan(project,t,index){
   const next=ts.segments[k+1],replies=next!==undefined&&s.speakerAssets[next.speaker??'default']===addressee;
   const start=e-BODY.nodLead;if(addressee&&addressee!==who&&!replies&&(lastNod[addressee]===undefined||start-lastNod[addressee]>=BODY.nodMinGap)){nods.push({id:addressee,frame:start});lastNod[addressee]=start;}
  }
- const plan={beats,nods};byShot.set(index,plan);
+ const gestures=[];
+ if(s.bodyLanguage?.gestures){const count={};
+  for(const g of ts.segments){const who=s.speakerAssets[g.speaker??'default'];if(who===undefined||!beatEligible(s,who))continue;
+   const a=Math.ceil(g.startSample/1600),e=Math.floor(g.endSample/1600);
+   for(let f=a+GESTURE.lead;e-f>=GESTURE.min;f+=GESTURE.chunk){const k=count[who]=(count[who]??((hash(who)+index)%2))+1,h=hash(who+'/g'+index+'/'+f);
+    gestures.push({id:who,frame:f,end:Math.min(f+GESTURE.chunk-GESTURE.gap,e)-GESTURE.settle,arm:k%2?'right':'left',form:h%2,amp:GESTURE.amp[0]+(GESTURE.amp[1]-GESTURE.amp[0])*((h>>>3)%100)/99});}}}
+ const plan={beats,nods,gestures};byShot.set(index,plan);
  if(s.bodyLanguage?.alternateArms){
   // beats of each character before this shot (earlier alternating shots), so the sides keep alternating across cuts
   const seen={};for(let j=0;j<index;j++){const sj=project.shots[j];if(!sj?.bodyLanguage?.alternateArms||!sj.speakerAssets)continue;for(const x of bodyPlan(project,t,j).beats)seen[x.id]=(seen[x.id]??0)+1;}
@@ -98,7 +111,9 @@ export function bodyAt(project,t,frame,index){
  for(const [sp,id] of Object.entries(s.speakerAssets)){
   const o={};
   // Started beats and nods always finish (no cut when the speaker changes).
-  if(bl.beats)for(const x of plan.beats){if(x.id!==id)continue;const a=bump((frame-x.frame)/BODY.beatFrames);if(a>0){if(x.arm==='left')o.beatLeft=-BODY.beatPitch*a;else o.beat=-BODY.beatPitch*a;}}
+  if(bl.gestures)for(const x of plan.gestures){if(x.id!==id)continue;const g=gestureAt(x,frame);if(g<=0)continue;
+   const k=x.arm==='left'?'gestureLeft':'gesture';if(g>(o[k]??0)){o[k]=g;o[k==='gesture'?'gestureForm':'gestureFormLeft']=x.form;}}
+  if(bl.beats&&!bl.gestures)for(const x of plan.beats){if(x.id!==id)continue;const a=bump((frame-x.frame)/BODY.beatFrames);if(a>0){if(x.arm==='left')o.beatLeft=-BODY.beatPitch*a;else o.beat=-BODY.beatPitch*a;}}
   if(bl.nods)for(const x of plan.nods){if(x.id!==id)continue;const u=bump((frame-x.frame)/BODY.nodFrames);if(u>0)o.nod=Math.max(o.nod??0,BODY.listenNod*u);}
   // Sway on every bound character (continuous across speaker changes).
   if(bl.sway)o.tilt=BODY.swayAmp*Math.sin(2*Math.PI*frame/BODY.swayPeriod+(hash(id)%628)/100);
@@ -111,6 +126,12 @@ export function bodyAt(project,t,frame,index){
   out[id]=o;
  }
  return out;
+}
+// Gesture weight of one planned gesture at a frame: smooth rise, hold, smooth settle (0 outside), times its amplitude.
+export function gestureAt(x,frame){
+ const u=frame-x.frame;if(u<=0)return 0;
+ const up=smooth(Math.min(1,u/GESTURE.rise)),down=frame<=x.end?1:1-smooth(Math.min(1,(frame-x.end)/GESTURE.settle));
+ return Math.round(x.amp*Math.min(up,down)*1000)/1000;
 }
 // GPU-06: gaze and expression keys of one bound character at the frame (absolute timeline frame).
 const focusCache=new WeakMap();
@@ -147,7 +168,7 @@ export function applyBody(state,body){
   if(o.nod!==undefined||o.tilt!==undefined){pose.nod=o.nod??0;pose.tilt=o.tilt??0;}
   if(o.blink!==undefined)pose.blink=o.blink;
   if(o.hip!==undefined)pose.hip=o.hip;
-  for(const k of ['breath','gaze','brow','smile'])if(o[k]!==undefined)pose[k]=o[k];
+  for(const k of ['breath','gaze','brow','smile','gesture','gestureLeft','gestureForm','gestureFormLeft'])if(o[k]!==undefined)pose[k]=o[k];
   if(o.beat!==undefined)pose.armPitch=Math.max(-2.8,Math.min(1,(pose.armPitch??0)+o.beat));
   if(o.beatLeft!==undefined)pose.leftArmPitch=Math.max(-2.8,Math.min(1,(pose.leftArmPitch??0)+o.beatLeft));
   a.pose=pose;}
