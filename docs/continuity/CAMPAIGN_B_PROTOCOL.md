@@ -34,7 +34,7 @@ The owner asked for a budget that is not tied to one laptop. So every limit is *
 - **Never silent:** a film over budget is reported, never quietly cut down. The owner decides: keep it, make the feature optional, or revise the budget.
 - **Lower concurrency** (fewer parallel tabs) is the only allowed way to fit RAM. It is chosen explicitly, declared in the report and measured.
 - **Machines that cannot be measured:** no `nvidia-smi` (AMD, Intel, Apple) or software GL means GPU memory is unknown. That gives an "unverified device" warning, not a refusal, and the report says so.
-- **RP-06 configured by the owner (2026-11-28, GPU-10):** stop and ask; limits as above; adjustable (Studio Advanced view, AETHER_GPU_SHARE, AETHER_RAM_KEEP_GB); render anyway with AETHER_BUDGET=override; unmeasurable GPU memory → warning, RAM still checked. Estimate table src/core/render-budget.js (budget-v1), calibrated on the GPU-10 runs (Standard ×8 1508 MiB; Cinematic depth of field ×8 4358, ×4 2345; + soft shadows ×8 4937 MiB; RAM 2.5 / 3.6 / 3.7 GB; wall time 0.98 × and 1.25 × Standard).
+- **RP-06 configured by the owner (2026-11-28, GPU-10):** stop and ask; limits as above; adjustable (Studio Advanced view, AETHER_GPU_SHARE, AETHER_RAM_KEEP_GB); render anyway with AETHER_BUDGET=override; unmeasurable GPU memory → warning, RAM still checked. Estimate table src/core/render-budget.js (budget-v1; **budget-v2 since GPU-10 step 3**: RAM + 0.85 GB per minute of film, see "GPU-10 benchmark"), calibrated on the GPU-10 runs (Standard ×8 1508 MiB; Cinematic depth of field ×8 4358, ×4 2345; + soft shadows ×8 4937 MiB; RAM 2.5 / 3.6 / 3.7 GB; wall time 0.98 × and 1.25 × Standard).
 - **Enforcement:** the automatic preflight estimate and the RP-06 check (device memory and free RAM before rendering) are GPU-10 work. **GPU-10 must first ask the owner to configure it** (owner 2026-11-27; see CAMPAIGN_B.md GPU-10). Until then, budgets are checked from perf-bench measurements at each milestone.
 
 ## Reference workloads and the GPU Standard baseline (GPU-00)
@@ -91,3 +91,23 @@ The owner asked for a budget that is not tied to one laptop. So every limit is *
 ## GPU-03 measurements (pbr-v1 + env-light-v1 + proc-texture-v1 vs GPU Standard)
 - gpu03-portrait-r1 (1800 frames; `--compare standard`; commit d998721, sourceDirty false; vulkan; concurrency 8). These runs had already started when the owner limited benchmarks to milestones. GPU Standard: wall 79.7/74.6/73.3 s (median 74.6), 24.9 fps, peak GPU 1492–1516 MiB, RAM growth 2.52/2.94/2.89 GB; Cinematic: wall 77.8/77.6/93.6 s (median 77.8), 23.8 fps, peak GPU 1963–1979 MiB, RAM growth 2.01/2.51/3.68 GB.
 - Glitch and stale scans are clean on all 6 films (portrait, product, environment; both sides). GPU Standard stills are byte-identical to main.
+
+## GPU-10 benchmark (milestone ×3, 2026-11-29)
+- **Scope (owner 2026-11-29):** graphics card only (software GL keeps the GPU-10 step 2 measurements: Draft 8.9 min for the 44 s film, full Cinematic ≈ 45 min estimated from clips); **no LODs** (geometry is not the cost; depth of field and soft shadows are).
+- One prepared film gpu10-bench (gpu08-classroom request, `--compare standard`, 1324 frames, 44.1 s; production PASS, QUALITY errors 0 on both sides); variants from the same preparation with `perf-bench --variant occlusion|draft`. Long film gpu10-long (same request, longer original script, 3168 frames, 105.6 s; production PASS).
+- Commit 0c80552 plus the bench-variant change (render code unchanged; committed as e35e5f5). vulkan → "ANGLE (NVIDIA, Vulkan 1.3.289, NVIDIA GeForce RTX 4060 Laptop GPU)", driver 566.07, three 0.180.0, concurrency 8, software encode. Machine as GPU-00 (Ryzen 9 7845HX, 15.2 GB RAM).
+
+| Tier | Frames | Wall time, median (range) | fps median (range) | Peak GPU memory, median (max) | RAM growth, median (max) | budget-v1 estimate GPU / RAM | budget-v2 RAM | Hashes, glitch, QUALITY errors |
+|---|---|---|---|---|---|---|---|---|
+| GPU Standard | 1324 | 44.3 s (43.4–46.2) | 29.9 (28.6–30.5) | 1508 MiB (1508) | 2.81 GB (3.00) | 1694 MiB / 2.73 GB | 3.42 GB | 1, clean ×3, 0 |
+| GPU Cinematic | 1324 | 46.0 s (45.5–46.3) | 28.8 (28.6–29.1) | 4350 MiB (4366) | 4.05 GB (4.20) | 4862 MiB / 3.96 GB | 4.65 GB | 1, clean ×3, 0 |
+| Cinematic + soft shadows | 1324 | 56.5 s (54.7–58.4) | 23.4 (22.7–24.2) | 4937 MiB (4947) | 4.13 GB (4.16) | 5522 MiB / 3.96 GB | 4.65 GB | 3, clean ×3, 0 |
+| Draft (on the graphics card) | 1324 | 46.1 s (45.7–46.3) | 28.8 (28.6–29.0) | 1829 MiB (1837) | 3.82 GB (3.92) | 2222 MiB / 3.96 GB | 4.65 GB | 1, clean ×3, 0 |
+| Long Cinematic, 3 jobs in one browser | 3168 | 108.7 s (108.2–110.3) | 29.1 (28.7–29.3) | 4656 MiB (4656) | 4.99 GB (5.13) | 4862 MiB / 3.96 GB | 5.61 GB | 1, clean ×3, 0 |
+
+- **Against the budget:** the GPU memory estimate stays above every run (4 % on the long film, 11–21 % otherwise). **The budget-v1 RAM estimate was below the measured growth** for Standard, Cinematic, soft shadows and the long film (by 0.3–1.2 GB). Owner 2026-11-29 "Re-measure, count length" → **budget-v2**: + 0.85 GB per minute of film; it covers every run (9–19 % above). Effect on this laptop (6.3 GB free): 30–60 s films pass at 8 tabs; a 106 s Cinematic film stops and is offered 7 tabs or Render anyway.
+- **Wall time:** Cinematic 1.04 × Standard; + soft shadows 1.28 ×; Draft on a graphics card costs the same as Cinematic (its saving is on software GL).
+- **Leak check:** 3 long jobs in one browser (`--reuse-browser`): peak GPU memory 4646 / 4656 / 4656 MiB, RAM at rest 8.39 / 8.39 / 8.35 GB, wall time 110.3 / 108.7 / 108.2 s. Nothing climbs across jobs.
+- **Byte stability:** this time vulkan gave one film hash over 3 runs for Standard, Cinematic and Draft and matched the production render (soft shadows: 3 hashes). It is still not claimed as byte-stable (DUAL-04 saw differences).
+- Unverified devices: AMD and Intel GPUs (no memory probe, the RP-06 warning path), macOS, cards below 8 GB (covered only by the tested estimate).
+- **Evidence (git-ignored, local, deleted after the merge):** `out/bench/gpu10-{std,cine,ao,draft,leak}-vk/results.json`.

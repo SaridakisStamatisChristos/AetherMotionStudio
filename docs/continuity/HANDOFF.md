@@ -1,4 +1,27 @@
-# Forward-only handoff: fresh session at GPU-10 step 3 (2026-11-28)
+# Forward-only handoff: GPU-10 step 3 TESTED + MEASURED, PR open (2026-11-29)
+
+**Start here ("fod continue").** Main is **0c80552** (docs PR #86 merged on the owner's word). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the GPU-10 step 3 PR** on `feature/gpu-10-bench` (from main 0c80552). Not merged.
+
+**Owner choices (2026-11-29, UI, options explained):** merge PR #86; **no LODs** for now (geometry is not the cost); benchmark **on the graphics card only** (software GL keeps the step 2 numbers); the RAM estimate fix **"Re-measure, count length"**.
+
+**Built:**
+- `perf-bench --variant occlusion|draft` (scripts/perf-options.mjs `benchScene`, scripts/perf-bench.mjs): soft shadows and Draft measured from the same prepared Cinematic film; declared in results.json; no pixel comparison against the source film (standalone glitch scan), which removes the old false "glitch" on soft-shadow runs.
+- **budget-v2** (src/core/render-budget.js): the RP-06 RAM estimate + 0.85 GB per minute of film; GPU costs unchanged; `estimateRender/checkBudget/budgetGate` take `seconds` (renderNative: the timeline; produce: the requested length, before speech, an upper bound); an unknown length assumes 60 s and says so (`lengthAssumed`).
+
+**Measured (×3, vulkan RTX 4060 Laptop, 8 tabs; full table in CAMPAIGN_B_PROTOCOL.md "GPU-10 benchmark"):** Standard 44.3 s, Cinematic 46.0 s, + soft shadows 56.5 s, Draft 46.1 s (44 s film); long 106 s Cinematic 108.7 s. Peak GPU memory 1508 / 4350 / 4937 / 1829 / 4656 MiB, always below the estimate. RAM growth max 3.00 / 4.20 / 4.16 / 3.92 / 5.13 GB: budget-v1 was below four of them, budget-v2 covers all (9–19 %). Leak check (3 long jobs in one browser): GPU memory 4646/4656/4656 MiB, RAM at rest 8.39/8.39/8.35 GB: flat. All 15 runs: frame_glitch clean, QUALITY errors 0. Productions gpu10-bench and gpu10-long PASS.
+
+**Tests:** `npm test` 663 (662 pass, 0 fail, 1 Windows skip; new: bench variants, budget-v2 RAM). Digests unchanged (graph 3d33fbaee198acad, geometry 14dec244d171dc56, detail2 e3f80439a292f21a, director f5b5104977219fdf). Render code unchanged (only the budget gate and the bench), so no Standard stills comparison was needed.
+
+**Changed:** src/core/render-budget.js, scripts/render-budget.mjs, scripts/native-render.mjs, scripts/produce.mjs, scripts/perf-bench.mjs, scripts/perf-options.mjs, tests/gpu10-budget.test.js, tests/perf-options.test.js; docs CAMPAIGN_B_PROTOCOL.md, CAMPAIGN_B.md, CURRENT_STATE.md, HANDOFF.md, CLAUDE.md, AGENTS.md, NEXT_UNITS.md, START_CLAUDE.md.
+
+**Unresolved risks:** RAM is measured system-wide (noisy); the per-minute term is fitted from two film lengths; AMD/Intel GPUs and macOS remain unverified (warning path).
+
+**Next action for "fod continue":**
+1. If the GPU-10 step 3 PR is open: report it, confirm its CI test job, wait for the merge word.
+2. After the merge: delete all renders (out/gpu10-*, out/bench/gpu10-*, public/audio gpu10-*; keep out/speech-cache, public/media, fixture JSON).
+3. GPU-11 (Studio and Director integration): read CAMPAIGN_B.md "GPU-11" and the directive section; ask the owner first about the Simple-view layout and the 3D-visual menu (options explained).
+
+**Previous checkpoint, heading as written:** Forward-only handoff: fresh session at GPU-10 step 3 (2026-11-28)
 
 **Start here ("fod continue").** Main is **cea8de4** (PR #85 merged). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **No pull request is open** (the old drafts #2–#12 were closed on the owner's word on 2026-11-28; their branches are kept). This record is on `chore/fresh-session-gpu10` (docs only, no CI by design); if its PR is still open, ask the owner to merge it first.
 
