@@ -72,6 +72,8 @@ An unsupported pairing (a Cinematic feature on CPU or Standard, or 3D visuals wi
 
 **Cinematic suite:** the GPU-01…GPU-11 films (each recorded in [CAMPAIGN_B.md](continuity/CAMPAIGN_B.md)), the GPU-11 exit renders on all three profiles, and the GPU-12 showcase (9 renders, all PASS, QUALITY errors 0, frame_glitch clean).
 
+**Clean setup:** a fresh clone of the release branch, `npm ci` from the lock file (265 packages, 11 s, from the local npm cache), then `npm test`: 684 tests, 0 fail, 1 Windows skip. Python setup was not rebuilt; the existing venv was used, and models are verified by SHA-256 at every production.
+
 **Inventory:** [INVENTORY_2_0.md](INVENTORY_2_0.md). One new dependency in Campaign B (Rhubarb Lip Sync, approved). The licence notes the owner should know about are Remotion's licence terms and the GPL speech helpers (phonemizer, espeak-ng); both were unchanged since v1.2.
 
 **Import and security:** GLB import hardening (GPU-04, 22 hostile-case tests) and the Studio server tests run in `npm test`.

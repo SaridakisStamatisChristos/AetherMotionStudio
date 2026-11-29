@@ -1,4 +1,32 @@
-# Forward-only handoff: GPU-12 step 1 RENDERED, PR open (2026-11-29)
+# Forward-only handoff: GPU-12 step 2 QUALIFIED, PR open (2026-11-29)
+
+**Start here ("fod continue").** Main is **caa69d7** (GPU-12 step 1 PR #92 merged on "merge and continue"). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the GPU-12 step 2 PR** on `feature/gpu-12-release`. Not merged; **no v2.0 tag**.
+
+**Built:**
+- docs/RELEASE_2_0.md: user guide, profile capability matrix, quality presets, benchmarks and replay, qualification, shared changes, known limitations, open owner decisions.
+- docs/INVENTORY_2_0.md: npm, Python, tools, models, fonts, media; licences as declared.
+- README link.
+
+**Evidence:**
+- `npm test` 684 (0 fail, 1 Windows skip); Python 77 OK; digests unchanged.
+- Clean clone: `npm ci` (265 packages) + `npm test` 684 (0 fail).
+- Regression films (software GL, concurrency 2): reg-narrator07 and reg-harbour06 PASS, shared hashes exact; harbour speech/timeline/captions equal DUAL-06.
+- CPU film hashes differ from v1.2 by approved changes:
+  - harbour: rhubarb mouths only (plan identical; same-scene stills byte-identical with the v1.2 worktree);
+  - narrator: FIX-NR.
+- New harbour CPU hash 257af7721bc17895, the same over two runs.
+- An attempted v1.2-speech re-render was not comparable (explicit speech changed the length fitting): discarded, not evidence.
+
+**Licence notes for the owner (no change since v1.2):** Remotion's own licence (free for individuals and companies of up to 3 employees); GPL speech helpers phonemizer and espeak-ng at run time.
+
+**Renders on disk:** out/gpu12-* showcase films (final, kept); out/gpu12-reg-* regression films, out/gpu12-psnr (delete after the merge).
+
+**Next action for "fod continue":**
+1. Report the PR, confirm CI, wait for the merge word.
+2. After the merge: delete out/gpu12-reg-*, out/gpu12-psnr and their logs, and public/audio gpu12-reg-*.
+3. Ask the owner whether to tag `v2.0-gpu-cinematic` on the merged commit (never without the word). Campaign B is then complete.
+
+**Previous checkpoint, heading as written:** Forward-only handoff: GPU-12 step 1 RENDERED, PR open (2026-11-29)
 
 **Start here ("fod continue").** Main is **7682da1** (PR #90 → 168dc9d, then GPU-11 step 3 PR #91 merged on "merge and continue"; GPU-11 complete; its renders deleted). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the GPU-12 step 1 PR** on `feature/gpu-12-showcase`. Not merged.
 
