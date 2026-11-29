@@ -1,4 +1,38 @@
-# Forward-only handoff: GPU-11 step 2 TESTED + RENDERED, PR open (2026-11-29)
+# Forward-only handoff: GPU-11 step 3 TESTED + RENDERED, PR open (2026-11-29)
+
+**Start here ("fod continue").** Main is **0228e1e** (GPU-11 step 2 PR #89 merged). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open:** the GPU-11 step 3 PR on `feature/gpu-11-shots` (from main 0228e1e), and docs PR #90 (`chore/fresh-session-gpu11`, fresh-session record; ask the owner to merge it; then merge main into this branch and keep both records). Not merged.
+
+**Built (owner plan "Cinematic films only"):**
+- New Cinematic capability `shot-variety-v1` (src/core/render-profiles.js), selected by `cinematic.shots: 'variety-v1'`, **added to CINEMATIC_DEFAULTS** (Director requests with renderProfile get it; projects and explicit blocks without it are unchanged; without the Cinematic profile it is RP-03).
+- src/director/shot-variety.js `shotVariety` (last pass of compile) over group/single-framed graph shots without own camera tracks:
+  - first shot: wide opening (establishing, padding 0.2; fallback pull-back);
+  - a question between two speakers: over-the-shoulder (camera lower and closer on the listener's side, else the asker's);
+  - otherwise push-in and gentle side angles (sides alternate); a side or over-the-shoulder angle that fails falls back to a push-in;
+  - `measureShot` at 9 points: characters whole in the 9:16 safe area (Reels area with delivery), no head covered by a nearer character, no new set piece or tall room prop behind a head;
+  - solo shots (`-single`) and authored cameras kept; report {shots, kept} with reasons.
+- Studio Advanced tick "Varied camera shots" (GPU Cinematic only, on by default; off sends the block without `shots`; remembered).
+
+**Evidence:**
+- `npm test` 682 (681 pass, 0 fail, 1 Windows skip). New tests/gpu11-shots.test.js (5 tests incl. negatives: RP-03, covered head, frame edge, prop behind a head, tiny safe area keeps everything). Updated exact default/capability lists in gpu00, gpu01, gpu11-studio, studio-settings, studio01 (the GPU-00 parity test now compares everything but the shot cameras).
+- Digests unchanged (graph 3d33fbaee198acad, geometry 14dec244d171dc56, detail2 e3f80439a292f21a, director f5b5104977219fdf). GPU Standard swangle stills byte-identical main vs branch (3 frames).
+- Clicked through in a headless browser (temporary Studio, port 4193): 9/9 checks.
+- Still review (vulkan, agent inspection): "Why we dream" film, before/after sheets: wide → push-in → over-the-shoulder → side → over-the-shoulder → push-in, everyone whole.
+- **GPU-11 exit renders** (request out/tmp-sv/exit-*.json, "How bees talk", 25.2 s, 756 frames each), all PASS, QUALITY errors 0, frame_glitch clean:
+  - CPU Classic `gpu11-exit-cpu-cpu-polished`;
+  - GPU Standard `gpu11-exit-three-polished` (with a first Cinematic from `--compare standard`, shared hashes exact; that Cinematic predates the push-in fallback);
+  - GPU Cinematic `gpu11-exit-cin2-cinematicv1-polished` (final planner: pull-back wide, solo, push-in, push-in; the forest's trees put a prop behind a head at every side angle, so both question shots fell back to push-ins).
+  - vulkan, WebGL renderer ANGLE Vulkan NVIDIA GeForce RTX 4060 Laptop.
+
+**Changed:** src/director/shot-variety.js (new), src/director/index.js, src/core/render-profiles.js, src/studio/director-form.js, studio/app.js, studio/index.html, tests/gpu11-shots.test.js (new), tests (default lists); docs.
+
+**Unresolved risks:** rooms with tall props on both sides (forest, hall) get few angles (push-ins instead); the head/prop check uses box bounds (conservative); narrator films get the same pass (wide/push/side), no over-the-shoulder.
+
+**Next action for "fod continue":**
+1. Report the PR, confirm CI, wait for the merge word (and #90).
+2. After the merge: delete renders (out/gpu11-exit-*, out/tmp-sv, out/gpu11-exit-*.log, public/audio gpu11-*).
+3. GPU-11 is then complete; GPU-12 (showcase and v2.0 qualification): read CAMPAIGN_B.md "GPU-12" and ask the owner about the showcase films first (options explained).
+
+**Previous checkpoint, heading as written:** Forward-only handoff: GPU-11 step 2 TESTED + RENDERED, PR open (2026-11-29)
 
 **Start here ("fod continue").** Main is **12eac1a** (GPU-11 step 1 PR #88 merged on "merge and continue"). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the GPU-11 step 2 PR** on `feature/gpu-11-visuals` (from main 12eac1a). Not merged.
 

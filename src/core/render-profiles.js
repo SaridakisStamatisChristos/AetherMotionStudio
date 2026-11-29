@@ -26,15 +26,17 @@ export const CAPABILITIES=Object.freeze({shared:Object.freeze({since:'v1.2',prof
  // GPU-08: ambient occlusion / contact shading (three's GTAOPass), selected by film.cinematic.occlusion.
  'post-ao-v1':Object.freeze({since:'GPU-08',profiles:Object.freeze(['cinematic-v1'])}),
  // GPU-09: 3D science and maths visuals (src/core/science3d.js), derived from any shot carrying scene3d.
- 'sci3d-v1':Object.freeze({since:'GPU-09',profiles:Object.freeze(['cinematic-v1'])})});
+ 'sci3d-v1':Object.freeze({since:'GPU-09',profiles:Object.freeze(['cinematic-v1'])}),
+ // GPU-11: varied calm camera shots planned by the Director (src/director/shot-variety.js), selected by film.cinematic.shots.
+ 'shot-variety-v1':Object.freeze({since:'GPU-11',profiles:Object.freeze(['cinematic-v1'])})});
 // GPU-02 light preset ids. 'auto-v1' picks a preset per shot from the shot's environment (laboratory, midnight, amber).
 export const LIGHT_PRESET_IDS=Object.freeze(['auto-v1','neutral-studio-v1','warm-interior-v1','forest-daylight-v1','night-v1','scientific-dark-v1']);
 // GPU-01: the film-level Cinematic feature block (versioned, every key optional). It only selects capabilities; the
 // profile itself is renderProfile. Absent = no Cinematic feature (cinematic-v1 then draws GPU Standard pixels).
 export const CINEMATIC_VERSION=1;
-export const CINEMATIC_FEATURES=Object.freeze({materials:Object.freeze({'pbr-v1':'pbr-v1'}),lights:Object.freeze(Object.fromEntries(LIGHT_PRESET_IDS.map(id=>[id,'env-light-v1']))),textures:Object.freeze({'proc-v1':'proc-texture-v1'}),characters:Object.freeze({'soft-v1':'hero-char-v1'}),post:Object.freeze({'dof-v1':'post-dof-v1'}),occlusion:Object.freeze({'gtao-v1':'post-ao-v1'})});
+export const CINEMATIC_FEATURES=Object.freeze({materials:Object.freeze({'pbr-v1':'pbr-v1'}),lights:Object.freeze(Object.fromEntries(LIGHT_PRESET_IDS.map(id=>[id,'env-light-v1']))),textures:Object.freeze({'proc-v1':'proc-texture-v1'}),characters:Object.freeze({'soft-v1':'hero-char-v1'}),post:Object.freeze({'dof-v1':'post-dof-v1'}),occlusion:Object.freeze({'gtao-v1':'post-ao-v1'}),shots:Object.freeze({'variety-v1':'shot-variety-v1'})});
 // What a Director request with renderProfile gets when it brings no cinematic block of its own (every accepted feature).
-export const CINEMATIC_DEFAULTS=Object.freeze({version:CINEMATIC_VERSION,materials:'pbr-v1',lights:'auto-v1',textures:'proc-v1',characters:'soft-v1',post:'dof-v1'});
+export const CINEMATIC_DEFAULTS=Object.freeze({version:CINEMATIC_VERSION,materials:'pbr-v1',lights:'auto-v1',textures:'proc-v1',characters:'soft-v1',post:'dof-v1',shots:'variety-v1'});
 export function validateCinematic(x,path='film.cinematic'){
  if(!x||typeof x!=='object'||Array.isArray(x))throw Error(path+': object required');
  for(const k of Object.keys(x))if(k!=='version'&&!Object.hasOwn(CINEMATIC_FEATURES,k))throw Error(path+'.'+k+': unknown field');

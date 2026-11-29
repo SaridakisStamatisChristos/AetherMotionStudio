@@ -24,7 +24,7 @@ test('interview cast: the form gives the same request as the forest script examp
  // Defaults the form starts with: interview cast, Three, polished, 60 s, Reels off.
  // speakerNames: the owner's checkbox "Speaker names in captions"; titles: "Titles on top". Both off by default since the
  // owner's 2026-11-26 choice (roles "Off by default", titles "No titles at all").
- const {content,format,theme,captionStyle,soundtrack,music,font,softShadows,lights,materials,textures,depthOfField,...earlier}=STUDIO_DEFAULTS; // softShadows: GPU-08 (Advanced view, default off); look controls: GPU-11 (Advanced view, Cinematic defaults)
+ const {content,format,theme,captionStyle,soundtrack,music,font,softShadows,lights,materials,textures,depthOfField,shots,...earlier}=STUDIO_DEFAULTS; // softShadows: GPU-08 (Advanced view, default off); look controls: GPU-11 (Advanced view, Cinematic defaults)
  assert.deepEqual(earlier,{cast:'interview',backend:'three',profile:'polished',seconds:60,reels:false,speakerNames:false,titles:false});
  // DUAL-07 choices default to the earlier films: no content mode, vertical, dark theme and captions, normal sound
  assert.deepEqual({content,format,theme,captionStyle,soundtrack,music,font},{content:'none',format:'vertical-v1',theme:'aether-v1',captionStyle:'box-v1',soundtrack:'mix',music:'soft',font:'auto'});

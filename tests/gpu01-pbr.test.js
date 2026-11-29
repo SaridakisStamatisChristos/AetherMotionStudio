@@ -78,7 +78,7 @@ test('cinematic block: versioned, closed, validated; capabilities derived from i
   if(re)assert.throws(()=>validateCinematic(x),re,JSON.stringify(x));
  assert.deepEqual(requiredCapabilities({cinematic:{version:1,materials:'pbr-v1'}}),['shared','pbr-v1']);
  assert.deepEqual(requiredCapabilities({cinematic:{version:1}}),['shared']);
- assert.deepEqual(CAPABILITIES['pbr-v1'].profiles,['cinematic-v1']);assert.deepEqual(CINEMATIC_DEFAULTS,{version:1,materials:'pbr-v1',lights:'auto-v1',textures:'proc-v1',characters:'soft-v1',post:'dof-v1'});
+ assert.deepEqual(CAPABILITIES['pbr-v1'].profiles,['cinematic-v1']);assert.deepEqual(CINEMATIC_DEFAULTS,{version:1,materials:'pbr-v1',lights:'auto-v1',textures:'proc-v1',characters:'soft-v1',post:'dof-v1',shots:'variety-v1'});
 });
 
 test('negotiation: pbr-v1 without the Cinematic profile is RP-03, never ignored or stripped',()=>{
@@ -101,7 +101,7 @@ test('renderer options: GPU Standard gets {} (v1.2 renderer), Cinematic gets exa
 });
 
 test('Director request: Cinematic defaults only with renderProfile; an explicit block is kept; misuse refused',()=>{
- assert.deepEqual(request({...release,backend:'three',renderProfile:'cinematic-v1'}).cinematic,{version:1,materials:'pbr-v1',lights:'auto-v1',textures:'proc-v1',characters:'soft-v1',post:'dof-v1'});
+ assert.deepEqual(request({...release,backend:'three',renderProfile:'cinematic-v1'}).cinematic,{version:1,materials:'pbr-v1',lights:'auto-v1',textures:'proc-v1',characters:'soft-v1',post:'dof-v1',shots:'variety-v1'});
  assert.deepEqual(request({...release,backend:'three',renderProfile:'cinematic-v1',cinematic:{version:1}}).cinematic,{version:1});
  assert.equal(Object.hasOwn(request({...release,backend:'three'}),'cinematic'),false);
  assert.throws(()=>request({...release,backend:'three',cinematic:{version:1,materials:'pbr-v1'}}),/RP-03/);
