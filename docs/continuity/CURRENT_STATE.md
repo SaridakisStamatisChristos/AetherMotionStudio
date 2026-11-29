@@ -121,7 +121,10 @@ Previous header, kept: (fresh-session checkpoint: **main e706f2a**. Campaign B *
   - Release notes, user guide, capability matrix, quality presets, benchmarks and replay, known limitations: docs/RELEASE_2_0.md. Inventory: docs/INVENTORY_2_0.md.
   - Campaign A regression: reg-narrator07 and reg-harbour06 PASS, shared speech/timeline/captions equal DUAL-06. The CPU films are not byte-identical to v1.2 files **by approved changes** (harbour: the GPU-06 default rhubarb mouths only, Director plan identical, same-scene CPU stills byte-identical to v1.2 code; narrator: FIX-NR). **New CPU byte baseline: harbour 257af7721bc17895, reproducible over two runs.**
   - Python 77 OK; clean clone `npm ci` + `npm test` 684 (0 fail).
-- **Next:** owner merge word; then the tag `v2.0-gpu-cinematic` on the merged commit only on the owner's word. Campaign B then complete.
+- GPU-12 step 2 merged (PR #93 → 56a1d94); regression renders deleted; showcase films kept (out/gpu12-*).
+- **Campaign B COMPLETE and tagged** (owner 2026-11-29 "Tag it now"): `v2.0-gpu-cinematic` → 56a1d94 (annotated, pushed). `v1.2-dual-backend-final` → 2cb82ef untouched. Never move, delete or rewrite either tag.
+- Still open for the owner: artistic acceptance of the showcase films and an audio review by ear (docs/continuity/GPU12_SHOWCASE.md); the findings listed there are candidates for later units.
+- **Next:** no authorized unit. "fod continue" does bootstrap and baseline only, then asks the owner for the next campaign or unit.
 - **Risk (GPU-08):** depth of field on the software GL route (swangle, no GPU) is too slow for Remotion's 30 s first-frame limit; RP-05 already warns that Cinematic on software GL is slow. Candidate for GPU-10 quality tiers (e.g. a Draft tier without post effects).
 - **Next:** GPU-08 merge on the owner's word (and the AO keep/drop answer); then GPU-09 (scientific and non-character modes).
 - Previous line, kept: **Next: GPU-08** (camera and post-processing): ask the owner first which effects matter and whether `three/examples` post-processing may be used.

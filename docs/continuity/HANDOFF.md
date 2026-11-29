@@ -1,4 +1,22 @@
-# Forward-only handoff: GPU-12 step 2 QUALIFIED, PR open (2026-11-29)
+# Forward-only handoff: Campaign B complete, tagged v2.0-gpu-cinematic (2026-11-29)
+
+**Start here ("fod continue").** Main is **56a1d94** (GPU-12 step 2 PR #93 merged on "merge"). Tags: `v2.0-gpu-cinematic` → 56a1d94 (annotated, pushed on the owner's "Tag it now"); `v1.2-dual-backend-final` → 2cb82ef, untouched. Never move, delete or rewrite either tag. This record is on `chore/campaign-b-complete` (docs only, no CI by design); if its PR is still open, ask the owner to merge it.
+
+**Disk:** out/gpu12-* (showcase films, final, kept), speech-cache, bench, the polish fixtures; public/audio is empty.
+
+**Open for the owner:**
+- artistic acceptance and an audio review by ear of the showcase films (docs/continuity/GPU12_SHOWCASE.md);
+- findings that could become later units:
+  - the mixed-mode aid card repeats the spoken sentence;
+  - props picked from the script's words (an astronaut in the workshop);
+  - fade-in from dark at shot starts;
+  - network 3D labels close together;
+  - fewer angles in rooms with tall props on both sides;
+  - long speech films last as long as their speech.
+
+**Next action for "fod continue":** bootstrap and baseline only (no authorized unit). Then ask the owner which campaign or unit comes next, with the options explained.
+
+**Previous checkpoint, heading as written:** Forward-only handoff: GPU-12 step 2 QUALIFIED, PR open (2026-11-29)
 
 **Start here ("fod continue").** Main is **caa69d7** (GPU-12 step 1 PR #92 merged on "merge and continue"). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the GPU-12 step 2 PR** on `feature/gpu-12-release`. Not merged; **no v2.0 tag**.
 
