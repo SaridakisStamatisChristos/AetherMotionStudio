@@ -11,7 +11,7 @@ const mine={cast:'trio',seconds:45,backend:'cpu',softShadows:true,tier:'draft',g
  // DUAL-07 choices (non-default values, so the round trip proves they are kept)
  content:'mixed-v1',format:'square-v1',theme:'paper-v1',captionStyle:'contrast-v1',soundtrack:'silent',music:'off',font:'merriweather',
  // GPU-11 Cinematic look (Advanced view)
- lights:'night-v1',materials:false,textures:false,depthOfField:false};
+ lights:'night-v1',materials:false,textures:false,depthOfField:false,shots:false};
 
 test('the choices come back exactly as they were kept',()=>{
  assert.deepEqual(readSettings(writeSettings(mine,voices),voices),mine);
@@ -29,7 +29,7 @@ test('topic and script are never kept',()=>{
 test('negative: damaged, foreign or hostile stored text falls back to the defaults, field by field',()=>{
  for(const text of ['','{','null','[]','"x"','42','{"version":2,"settings":{"cast":"trio"}}','{"settings":{"cast":"trio"}}','x'.repeat(5000)])
   assert.deepEqual(readSettings(text,voices),SETTINGS_DEFAULTS,text.slice(0,40));
- const bad={cast:'constructor',seconds:9999,backend:'gpu',profile:'ultra',voice:'evil_voice',staging:'yes',reels:1,speakerNames:null,titles:'on',advanced:'true',lights:'disco-v1',materials:'off',textures:0,depthOfField:null};
+ const bad={cast:'constructor',seconds:9999,backend:'gpu',profile:'ultra',voice:'evil_voice',staging:'yes',reels:1,speakerNames:null,titles:'on',advanced:'true',lights:'disco-v1',materials:'off',textures:0,depthOfField:null,shots:'yes'};
  assert.deepEqual(readSettings(JSON.stringify({version:1,settings:bad}),voices),SETTINGS_DEFAULTS);
  for(const seconds of [5,301,60.5,'60',NaN,-1])assert.equal(checkedSettings({seconds},voices).seconds,60,String(seconds));
  // one bad field does not throw away the good ones

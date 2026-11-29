@@ -15,6 +15,7 @@ import {singleShots,SINGLES} from '../core/singles.js';
 import {reelsProject} from '../core/reels.js';
 import {planAids,holdComposition} from './aids.js';
 import {placeVisuals,mergeShotsForVisuals} from './visuals.js';
+import {shotVariety} from './shot-variety.js';
 // GPU-09: the camera of a 3D science shot: centred on the visual (target 0, 1.2, 0) from 7.5 units, slightly above,
 // zoomed so its bounding sphere fills about 80 % of the 9:16 width (zoom within the camera limits 850–1350),
 // drifting slowly sideways (0.6 units over the shot).
@@ -120,6 +121,9 @@ export function compile(q,ir,selection,{mediaRoot}={}){
  // GPU-09 owner repair ("in start there are some other random stuff; moon and planets come after the third stage"):
  // in a film with 3D visuals every content shot shows one (spreadScience), never a catalog set piece.
  if(q.visuals?.some(v=>v.scene3d))out={...out,shots:spreadScience(out.shots)};
+ // GPU-11 step 3: Cinematic films with cinematic.shots 'variety-v1' (the Cinematic default) get varied calm shots
+ // (src/director/shot-variety.js); every other film is returned unchanged.
+ out=shotVariety(out).project;
  // DUAL-06: opt-in output format (absent = vertical-v1, unchanged).
  if(q.format)out={...out,format:q.format};
  // DUAL-03: equations are compiled to outlines here (Node, MathJax) before the final validation.

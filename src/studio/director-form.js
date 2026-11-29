@@ -22,8 +22,8 @@ export const STUDIO_BACKENDS=Object.freeze({three:'GPU Standard · Three.js (Web
 // GPU-11 (owner 2026-11-29 "Lights + look switches"): Advanced-view Cinematic look controls. Defaults = the Director's
 // Cinematic defaults, so a form left at them sends exactly the request it sent before.
 export const STUDIO_LIGHTS=Object.freeze({'auto-v1':'Automatic (matches the room)','neutral-studio-v1':'Neutral studio','warm-interior-v1':'Warm interior','forest-daylight-v1':'Forest daylight','night-v1':'Night','scientific-dark-v1':'Scientific dark'});
-export const STUDIO_LOOKS=Object.freeze({materials:'Realistic materials',textures:'Surface textures',depthOfField:'Depth of field (soft background blur)'});
-export const STUDIO_DEFAULTS=Object.freeze({cast:'interview',backend:'three',softShadows:false,lights:'auto-v1',materials:true,textures:true,depthOfField:true,profile:'polished',seconds:60,reels:false,speakerNames:false,titles:false,content:'none',format:'vertical-v1',theme:'aether-v1',captionStyle:'box-v1',soundtrack:'mix',music:'soft',font:'auto'});
+export const STUDIO_LOOKS=Object.freeze({materials:'Realistic materials',textures:'Surface textures',depthOfField:'Depth of field (soft background blur)',shots:'Varied camera shots (wide opening, push-ins, side and over-the-shoulder angles)'});
+export const STUDIO_DEFAULTS=Object.freeze({cast:'interview',backend:'three',softShadows:false,lights:'auto-v1',materials:true,textures:true,depthOfField:true,shots:true,profile:'polished',seconds:60,reels:false,speakerNames:false,titles:false,content:'none',format:'vertical-v1',theme:'aether-v1',captionStyle:'box-v1',soundtrack:'mix',music:'soft',font:'auto'});
 // DUAL-07 choices (labels shown in the Studio; IDs are the validated Director capabilities). Defaults = earlier films.
 export const STUDIO_CONTENT=Object.freeze({none:'Characters only (classic)','mixed-v1':'Characters + visual aids','explainer-v1':'Explainer (no characters)','typography-v1':'Typography (no characters)'});
 export const STUDIO_FORMATS=Object.freeze({'vertical-v1':'Vertical 9:16 (1080×1920)','landscape-v1':'Landscape 16:9 (1920×1080)','square-v1':'Square 1:1 (1080×1080)'});
@@ -129,7 +129,7 @@ export function cinematicLook(form){
  if(lights===D.lights&&!off.length&&form.softShadows!==true)return null;
  if(form.backend!=='cinematic')bad('Lighting and look switches need the backend "'+STUDIO_BACKENDS.cinematic+'": choose it, or reset them');
  const c={...CINEMATIC_DEFAULTS,lights};
- for(const [k,key] of [['materials','materials'],['textures','textures'],['depthOfField','post']])if(form[k]===false)delete c[key];
+ for(const [k,key] of [['materials','materials'],['textures','textures'],['depthOfField','post'],['shots','shots']])if(form[k]===false)delete c[key];
  if(form.softShadows===true)c.occlusion='gtao-v1';
  return c;
 }
@@ -145,7 +145,7 @@ export function formProblems(form){
  if(f.format!=='vertical-v1'&&f.reels===true)add('reels','Instagram Reels is vertical only.',[{label:'Untick Reels',set:{reels:false}},{label:'Keep Vertical',set:{format:'vertical-v1'}}]);
  if((f.theme!=='aether-v1'||f.font!=='auto')&&f.content==='none')add('theme','Theme and font style the visual aids; this film has none.',[{label:'Reset theme and font',set:{theme:'aether-v1',font:'auto'}},{label:'Use '+STUDIO_CONTENT['mixed-v1'],set:{content:'mixed-v1'}}]);
  if(!cine&&f.softShadows===true)add('softShadows','Soft contact shadows are GPU Cinematic only.',[{label:'Switch to GPU Cinematic',set:{backend:'cinematic'}},{label:'Untick Soft contact shadows',set:{softShadows:false}}]);
- if(!cine&&(f.lights!==STUDIO_DEFAULTS.lights||Object.keys(STUDIO_LOOKS).some(k=>f[k]===false)))add('lights','Lighting and look switches are GPU Cinematic only.',[{label:'Switch to GPU Cinematic',set:{backend:'cinematic'}},{label:'Reset the look',set:{lights:STUDIO_DEFAULTS.lights,materials:true,textures:true,depthOfField:true}}]);
+ if(!cine&&(f.lights!==STUDIO_DEFAULTS.lights||Object.keys(STUDIO_LOOKS).some(k=>f[k]===false)))add('lights','Lighting and look switches are GPU Cinematic only.',[{label:'Switch to GPU Cinematic',set:{backend:'cinematic'}},{label:'Reset the look',set:{lights:STUDIO_DEFAULTS.lights,materials:true,textures:true,depthOfField:true,shots:true}}]);
  const raw=typeof f.visuals==='string'?f.visuals.trim():'';
  if(raw){
   let v=null;try{v=JSON.parse(raw);}catch{add('visuals','The Visuals box is not valid JSON.');}

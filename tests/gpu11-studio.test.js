@@ -17,10 +17,12 @@ test('look controls at their defaults send exactly the earlier request',()=>{
 
 test('lighting and look switches reach the request and pass the Director schema',()=>{
  assert.deepEqual(Object.keys(STUDIO_LIGHTS),[...LIGHT_PRESET_IDS],'every preset offered, none invented');
- assert.deepEqual(Object.keys(STUDIO_LOOKS),['materials','textures','depthOfField']);
+ assert.deepEqual(Object.keys(STUDIO_LOOKS),['materials','textures','depthOfField','shots']);
  const night=directorRequest({...base,lights:'night-v1'});assert.equal(night.cinematic.lights,'night-v1');assert.equal(night.cinematic.post,'dof-v1');
  const plain=directorRequest({...base,materials:false,textures:false,depthOfField:false,softShadows:true});
- assert.deepEqual(plain.cinematic,{version:CINEMATIC_DEFAULTS.version,lights:'auto-v1',characters:'soft-v1',occlusion:'gtao-v1'});
+ assert.deepEqual(plain.cinematic,{version:CINEMATIC_DEFAULTS.version,lights:'auto-v1',characters:'soft-v1',shots:'variety-v1',occlusion:'gtao-v1'});
+ // GPU-11 step 3: "Varied camera shots" unticked drops cinematic.shots (the earlier calm cameras)
+ assert.deepEqual(directorRequest({...base,shots:false}).cinematic,{version:CINEMATIC_DEFAULTS.version,materials:'pbr-v1',lights:'auto-v1',textures:'proc-v1',characters:'soft-v1',post:'dof-v1'});
  for(const q of [night,plain,directorRequest({...base,lights:'scientific-dark-v1',depthOfField:false})])assert.doesNotThrow(()=>request(q),JSON.stringify(q.cinematic));
 });
 
