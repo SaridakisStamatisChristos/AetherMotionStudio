@@ -1,4 +1,32 @@
-# Forward-only handoff: GPU-11 step 3 TESTED + RENDERED, PR open (2026-11-29)
+# Forward-only handoff: GPU-12 step 1 RENDERED, PR open (2026-11-29)
+
+**Start here ("fod continue").** Main is **7682da1** (PR #90 → 168dc9d, then GPU-11 step 3 PR #91 merged on "merge and continue"; GPU-11 complete; its renders deleted). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the GPU-12 step 1 PR** on `feature/gpu-12-showcase`. Not merged.
+
+**Owner choices (2026-11-29):** scripts drafted by the agent and "Approved as written"; landscape for the explainer and the product film; long film "just do one run"; Standard twins for the dialogue and the **product** film (the explainer's 3D visuals are Cinematic only).
+
+**Built:** examples/gpu12-{sunset,workshop,tides,printer,long}.request.json (workshop: sets topic-v4, night lights, titles none); tests/gpu12-showcase.test.js; docs/continuity/GPU12_SHOWCASE.md (films, evidence, rubric with agent notes, findings).
+
+**Evidence:**
+- `npm test` 684 (683 pass, 0 fail, 1 Windows skip); digests unchanged.
+- 9 renders, all PASS, QUALITY errors 0, frame_glitch clean.
+- vulkan RTX 4060, AETHER_CONCURRENCY=1: RP-06 stopped 2 tabs at 3.1 GB of free RAM.
+- Twins: shared hashes exact.
+- Render times: 130–223 s per film; long film 403 s for 104 s.
+
+**Findings for the owner:**
+- the mixed-mode aid card repeats the spoken sentence;
+- an astronaut prop in the workshop's last shot;
+- the long film is 104 s, not 3 min (speech length);
+- one caption reads slightly fast (18.8 characters per second) in the long film.
+
+**Renders on disk (keep until the owner has reviewed them):** out/gpu12-*.
+
+**Next action for "fod continue":**
+1. Report the PR, confirm CI, ask for the owner's review of the films and the merge word.
+2. After the merge: keep or delete renders as the owner says ("the final will be what we keep").
+3. GPU-12 step 2: Campaign A regression gates and the Cinematic suite, dependency, asset and licence inventory, import/security checks, clean setup, user guide, capability matrix, quality presets, benchmark/replay docs, known limitations, release notes; proposed tag `v2.0-gpu-cinematic` only on the owner's word.
+
+**Previous checkpoint, heading as written:** Forward-only handoff: GPU-11 step 3 TESTED + RENDERED, PR open (2026-11-29)
 
 **Start here ("fod continue").** Main is **0228e1e** (GPU-11 step 2 PR #89 merged). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open:** the GPU-11 step 3 PR on `feature/gpu-11-shots` (from main 0228e1e; main merged in after #90). Docs PR #90 merged on "merge and continue" → main 168dc9d. Not merged yet.
 

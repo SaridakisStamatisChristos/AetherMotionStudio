@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "seconds": 60,
+  "language": "en-us",
+  "backend": "three",
+  "profile": "polished",
+  "audience": "curious beginners",
+  "renderProfile": "cinematic-v1",
+  "id": "gpu12-tides",
+  "topic": "How the Moon makes tides",
+  "tone": "friendly",
+  "style": "cinematic explainer",
+  "voice": "af_bella",
+  "seed": 23,
+  "content": "explainer-v1",
+  "script": "Twice a day the sea rises and falls. These are the tides, and the Moon causes them. The Moon pulls on the whole Earth, but it pulls hardest on the side facing it. The ocean there bulges toward the Moon. On the far side, the ocean is pulled least, so it bulges too. As the Earth turns, each coast passes through both bulges. That is why most places have two high tides a day. When the Sun and Moon line up, tides are highest.",
+  "visuals": [
+    {
+      "at": "The Moon pulls on the whole Earth, but it pulls hardest on the side facing it.",
+      "through": "That is why most places have two high tides a day.",
+      "scene3d": {
+        "version": "sci3d-v1",
+        "kind": "orbit",
+        "preset": "earth-moon",
+        "turns": 1,
+        "size": 1.6
+      }
+    },
+    {
+      "at": "When the Sun and Moon line up, tides are highest.",
+      "scene3d": {
+        "version": "sci3d-v1",
+        "kind": "bars",
+        "unit": "x Moon",
+        "size": 2.2,
+        "values": [
+          {
+            "label": "Moon",
+            "value": 1
+          },
+          {
+            "label": "Sun",
+            "value": 0.46
+          },
+          {
+            "label": "Both in line",
+            "value": 1.46
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "seconds": 60,
+  "language": "en-gb",
+  "backend": "three",
+  "profile": "polished",
+  "audience": "curious beginners",
+  "renderProfile": "cinematic-v1",
+  "id": "gpu12-workshop",
+  "topic": "The workshop at night",
+  "tone": "calm",
+  "style": "cinematic story",
+  "voice": "bm_george",
+  "seed": 22,
+  "cinematic": {
+    "version": 1,
+    "materials": "pbr-v1",
+    "lights": "night-v1",
+    "textures": "proc-v1",
+    "characters": "soft-v1",
+    "post": "dof-v1",
+    "shots": "variety-v1"
+  },
+  "script": "At night the workshop is quiet. The tools rest on the bench where they were left. A small robot wakes up when the lights go low. It checks the printer, the toolbox and the lamp, one by one. Every night it does the same round, slowly and carefully. Nothing is broken today. The robot sets the last tool straight and looks out of the window. Tomorrow the people will come back and build something new. Until then, the workshop waits in the dark.",
+  "sets": "topic-v4",
+  "titles": "none"
+}
