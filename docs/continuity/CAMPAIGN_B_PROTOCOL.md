@@ -111,3 +111,23 @@ The owner asked for a budget that is not tied to one laptop. So every limit is *
 - **Byte stability:** this time vulkan gave one film hash over 3 runs for Standard, Cinematic and Draft and matched the production render (soft shadows: 3 hashes). It is still not claimed as byte-stable (DUAL-04 saw differences).
 - Unverified devices: AMD and Intel GPUs (no memory probe, the RP-06 warning path), macOS, cards below 8 GB (covered only by the tested estimate).
 - **Evidence (git-ignored, local, deleted after the merge):** `out/bench/gpu10-{std,cine,ao,draft,leak}-vk/results.json`.
+
+## Memory audit (2026-11-29, before merging GPU-11 step 2; owner: "check if we have any memory leakage anywhere from rendering")
+- **Trigger:** the laptop restarted uncleanly (Kernel-Power 41, bugcheck 0, no crash dump, no resource-exhaustion event 2004, no GPU driver error) about 3–4 minutes after a 1-tab evidence render had finished. The cause is not established (power, heat or a sleep/wake freeze are possible); nothing in the logs points at memory.
+- **Three backend, frame by frame** (headless Chrome on vulkan, every frame drawn with createThreeBackend + drawFilm, a temporary read-only info() hook, since removed):
+
+| Film | Frames | GPU geometries | Textures | JS heap |
+|---|---|---|---|---|
+| gpu08-classroom (Cinematic dialogue) | 1800 | 98 → 275 by frame 720, then flat | 16 → 21, flat | 38 MB flat |
+| same, 120 s script | 3600 | 275 from frame 720 to 3600 | 21 | 33 MB flat |
+| gpu11-picker (3D visuals) | 900 | 16 → 18 | 9 → 12 | flat |
+| gen01-interview on GPU Standard | 1800 | 55 → 93 in steps as new shots appear | 2 | flat |
+
+  Five create / draw / dispose cycles in one page: JS heap unchanged (38/38/38/38/38 MB). **No leak in our renderer:** its caches fill to the film's distinct shapes and stop. The 4000-entry caps never come into play.
+- **Native render, per process** (long film 105.6 s, 3168 frames, 1 tab):
+  - headless Chrome private memory climbs for the whole render (GPU process 271 → 1572 MB, page renderer 100 → 694 MB);
+  - ffmpeg 1.47 GB flat; node ≈ 400 MB after bundling; Kokoro speech python ≈ 2 GB only during speech preparation;
+  - everything is returned when the render ends (free RAM 2.8 → 7.1 GB).
+
+  The same 3600 frames drawn in a page **without Remotion's frame capture** keep Chrome flat (GPU process ≈ 450–510 MB, renderer ≈ 190–240 MB). So the length-dependent growth is in the Remotion render path (per-frame capture in Chrome), not in our code. It is per job, released at the end, and it is what budget-v2's per-minute RAM term covers. Attribution to a specific Chrome/Remotion mechanism is not verified.
+- **Open (not done):** reducing that growth inside Remotion (for example splitting very long films into chunks) is a possible later unit; only on the owner's word.
