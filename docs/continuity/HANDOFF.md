@@ -1,4 +1,79 @@
-# Forward-only handoff: GPU-10 step 2 (Draft quality) TESTED + RENDERED, PR open (2026-11-28)
+# Forward-only handoff: fresh session at GPU-10 step 3 (2026-11-28)
+
+**Start here ("fod continue").** Main is **cea8de4** (PR #85 merged). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **No pull request is open** (the old drafts #2–#12 were closed on the owner's word on 2026-11-28; their branches are kept). This record is on `chore/fresh-session-gpu10` (docs only, no CI by design); if its PR is still open, ask the owner to merge it first.
+
+**Campaign B so far (all merged on the owner's word):**
+
+| Unit | PR → main | What it gave |
+|---|---|---|
+| GPU-00 | #67 → dac8f8d | ADR-001 Accepted; `renderProfile: 'cinematic-v1'`; preflight RP-01…RP-06 |
+| GPU-01 | #68 → 936d0cb | `cinematic.materials: 'pbr-v1'`; `--compare standard` |
+| FIX-RS | #70 → 3a59a65 | no stale frames; bloom blur in JS |
+| GPU-02 | #71 → 9f2d909 | `cinematic.lights` (auto-v1 + 5 presets) |
+| GPU-03 | #72 → 9d26a5b | `cinematic.textures: 'proc-v1'` |
+| FIX-NR | #73 → 6d21a35 | no caption boxes; narrator framing |
+| GPU-04 | #74 → e706f2a | GLB import verified and hardened |
+| GPU-05 | #76 → 586d938 | `cinematic.characters: 'soft-v1'`; hero detail 4 |
+| GPU-06 | #77 → 07c6992, #78 → 7193dfb | Rhubarb measured mouths (standard dependency); puppet skeleton, breathing, gaze, expressions |
+| GPU-07 | #79 → 924b23f | `topic-v4` rooms; sparing solo shots |
+| GPU-08 | #81 → 8755858 | real depth of field `cinematic.post: 'dof-v1'` (Cinematic default); opt-in soft shadows `cinematic.occlusion: 'gtao-v1'` (kept by the owner); no idle body lean in Director dialogue films; hand gestures `bodyLanguage.gestures` in hero films |
+| GPU-08 switch | #82 → 05bd640 | Studio: GPU Cinematic in the backend list; "Soft contact shadows" tick (Advanced, off by default) |
+| GPU-09 | #83 → 87483ea | 3D science and maths visuals `scene3d` (`sci3d-v1`: orbits, molecules, surfaces, bars, networks); Director `visuals[].scene3d` + `through`; every shot of a 3D-visual film shows one, continuous across cuts |
+| GPU-10 step 1 | #84 → c95f74b | RP-06 pre-render budget check (owner-configured, below) |
+| GPU-10 step 2 | #85 → cea8de4 | Draft quality for computers without a graphics card |
+| docs | #75, #80 | fresh-session records |
+
+**What a Director film gets today:**
+- With `renderProfile: 'cinematic-v1'` and no cinematic block: `{version:1, materials:'pbr-v1', lights:'auto-v1', textures:'proc-v1', characters:'soft-v1', post:'dof-v1'}`; humans and robots at hero detail 4; body language with breathing, gaze, expressions and gestures; `topic-v4` rooms for dialogue.
+- Every dialogue film (all backends): sparing solo shots, alternating arm beats, no idle weight shift (`bodyLanguage.weight` still available to authored shots).
+- Explainer/typography films with `visuals[].scene3d` (Cinematic only): 3D visuals in every content shot.
+- GPU Standard and CPU Classic are unchanged by every Cinematic unit (digests; swangle stills byte-identical). Deliberate shared changes: FIX-RS bloom, FIX-NR Director plans, measured mouths by default, sparing solo shots, no idle lean.
+
+**Rendering rules now in force (GPU-10):**
+- **RP-06 budget (owner 2026-11-28, all recommended):** stop and ask before rendering; GPU memory ≤ 75 % of the device, RAM growth ≤ free RAM − 1 GB; wall time measured, never blocking; adjustable in the Studio Advanced view and by `AETHER_GPU_SHARE`, `AETHER_RAM_KEEP_GB`; `AETHER_BUDGET=override` renders anyway; an unmeasurable GPU warns and RAM is still checked. Estimate table: src/core/render-budget.js (budget-v1; ≈ 500 MiB GPU memory per Cinematic tab; depth of field dominates).
+- **Quality tiers (owner: "Keep story, simpler shading", "Suggest + manual"):** `AETHER_QUALITY=draft|full`, `produce.mjs --quality draft` (ids end in `-draft`), Studio "Quality: Full / Draft". Draft leaves out materials, textures, lights, depth of field and soft shadows; on software GL a Cinematic film with no tier chosen stops (RP-05) with both time estimates. Measured: 44 s film as Draft on swangle 8.9 min (full Cinematic ≈ 45 min).
+
+**Baseline (verified on main cea8de4, 2026-11-28):** `npm test` 661 (660 pass, 0 fail, 1 Windows skip); Python 77 OK; digests with `--exclude talk04,talk05,gen01,gen09,gen12,fixa,dual,gpu`: graph 3d33fbaee198acad, geometry 14dec244d171dc56, detail2 e3f80439a292f21a, director f5b5104977219fdf; fonts up to date; GPU RTX 4060 Laptop 8 GB, driver 566.07. Disk: out/ holds only speech-cache, polish02/03-fixtures and an empty bench folder; public/audio is empty.
+
+**Owner decisions this session (2026-11-28, binding):**
+- GPU-08: real depth of field only, with three's own post tools (`three/examples`, part of the installed 'three'); default on for Cinematic; soft shadows kept as an opt-in switch, Advanced view only, off in Simple; GPU Cinematic added to the Studio backend list.
+- Body motion: "they lean and lean … better move the hands" → no idle lean, conversational hand gestures.
+- GPU-09: all four subjects (orbits, molecules, surfaces, data/networks); suggested film topics; "random stuff" before the first visual removed (every shot shows a 3D visual).
+- GPU-10: the budget configuration and the Draft choices above.
+- Old draft PRs #2–#12: closed ("first close all old drafts").
+
+**Standing owner rules (also in CLAUDE.md):** fast implementations; perf-bench ×3 only at GPU-10/GPU-12 or on request; after every merge delete all renders (keep out/speech-cache, public/media, fixture JSON); no caption boxes in Director films; explain every option in plain words before asking (UI choices); proposals must suit other machines; every fix generalizes to every film; calm motion, characters large and never cut by the frame; code branches `feature/…`; merge only on the owner's word after the PR CI test job passes; no tags without the owner's word.
+
+**Next action for "fod continue": GPU-10 step 3 (finish GPU-10).**
+1. Bootstrap (CLAUDE.md), `git switch main && git pull`, branch `feature/gpu-10-bench` from main.
+2. Read CAMPAIGN_B.md "GPU-10", directive §GPU-10, CAMPAIGN_B_PROTOCOL.md "Budget", and the seams: src/core/render-budget.js, src/core/render-quality.js, scripts/render-budget.mjs, scripts/perf-bench.mjs (its glitch check compares against the source film: a feature difference shows as "glitch"; confirm with standalone frame_glitch), the existing LOD code (src/core/graph.js LOD_PROFILE / planLOD, Foundry) .
+3. **Ask the owner first (UI choice, options explained):** whether measured LODs are wanted now (simpler shapes for small or distant objects; declared, never silent; measured GPU costs show depth of field, not geometry, dominates), and the benchmark scope (full Cinematic on software GL takes ≈ 45 min per run, so ×3 there may be skipped with the owner's word).
+4. **Benchmark table (perf-bench ×3, milestone rule):** one prepared film (`--compare standard` on gpu08-classroom), then Standard, Cinematic, Cinematic + soft shadows and Draft on vulkan; Standard and Draft on swangle; median and range of wall time, fps, peak GPU memory, RAM growth; device and WebGL renderer recorded. Check the RP-06 estimate stays above every measurement.
+5. **Leak and long workload:** repeated jobs in one process (perf-bench `--reuse-browser`, ≥ 3 runs; GPU memory and RAM must not climb) and one long film (90–120 s).
+6. Record the table in CAMPAIGN_B_PROTOCOL.md, checkpoint GPU-10 (CURRENT_STATE, HANDOFF, CAMPAIGN_B row and ledger), PR, merge only on the owner's word, delete renders.
+
+**After GPU-10:**
+- **GPU-11** (Studio and Director integration): Simple view Classic / Standard / Cinematic, style, content, quality; Advanced controls for materials, lights, camera, assets; a menu for 3D visuals (today only via the Visuals JSON box); performance and capability warnings before rendering; more varied Director shots. Exit: browser click-through and real renders on all three profiles.
+- **GPU-12** (final showcase and v2.0): ≥ 4 original films (dialogue, environment story, science/maths, product/technical), vertical and landscape; rubric scoring with the owner's artistic decision; Campaign A regression gates, licence inventory, clean setup; proposed tag `v2.0-gpu-cinematic` only on the owner's word.
+
+**Open items (small):**
+- topic-v4 rooms on CPU Classic (only by explicit request.sets) are not render-checked.
+- 3D network visual: labels sit close together (food-web shot).
+- Shot starts fade in from dark over 10 frames (existing in every film; can be softened on request).
+- The RAM rule can stop renders when many programs are open (an agent evidence render was stopped once; it took the offered 6 tabs). The person can choose Render anyway or loosen the limit.
+- CAMPAIGN_B.md and earlier checkpoints describe some merged units as "PR open" at the time they were written; the table above is the current state.
+
+**Tooling lessons from this session (also in CLAUDE.md):**
+- Detached renders: inside `Start-Process powershell.exe -ArgumentList '-NoProfile','-Command',$cmd` double quotes are stripped, so `$env:AETHER_GL="vulkan"` silently becomes swangle (a "WARNING RP-05" at the top of the log shows it). Write `$env:AETHER_GL=''vulkan''`.
+- Agent evidence renders go through RP-06 like any render: if it stops, take the offered `AETHER_CONCURRENCY` and say so in the report.
+- A foreground command over 600 s is moved to the background by the session: wait for its notification, never start a second copy.
+- GPU Standard byte identity: render swangle stills from the props of a fresh Standard Director film (e.g. examples/gen01-interview.request.json with `--backend three`) on the branch and on main (stash), compare hashes.
+- Commit messages and PR bodies: write them to a scratchpad file and use `git commit -F` / `gh pr create --body-file`.
+- The session refused a force-push; when a branch must catch up with main, merge main into it instead of rebasing.
+
+**Render session (PowerShell):** `$env:PYTHON=(Resolve-Path .venv/Scripts/python.exe).Path; $env:AETHER_FFMPEG=(Resolve-Path .venv/Lib/site-packages/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe).Path; $env:AETHER_FFPROBE=(Resolve-Path node_modules/@remotion/compositor-win32-x64-msvc/ffprobe.exe).Path; $env:AETHER_GL="vulkan"; $env:AETHER_CONCURRENCY="8"` (in a detached -Command string use doubled single quotes). Run long renders detached.
+
+**Previous checkpoint, heading as written:** GPU-10 step 2 (Draft quality) TESTED + RENDERED, PR open (2026-11-28)
 
 - **GPU-10 step 2 (Draft quality): TESTED + RENDERED, PR open.** `feature/gpu-10-draft` from main c95f74b (step 1 merged as PR #84 on "merge and yeah i would love a draft that will allow computers without graphic card to run it"; renders deleted). Owner chose **"Keep story, simpler shading"** and **"Suggest + manual"**. **Measured first (software GL swangle, 60-frame clips, 8 tabs, reference laptop):** GPU Standard 31 s, rounded characters only 35 s, realistic materials only 48 s, all Cinematic looks without depth of field 70 s, full Cinematic 129 s (bundling ≈ 12 s included): materials and depth of field are the cost, characters are cheap. **Built:** quality tier as a render setting, never a change to the film (src/core/render-quality.js: tiers full/draft, draft-v1 leaves out materials, textures, lights, post, occlusion; characters, rooms, 3D visuals, captions and sound stay); AETHER_QUALITY, `produce.mjs --quality draft` (outputs end in `-draft`; refused without renderProfile or with --compare), Studio "Quality: Full / Draft (no graphics card needed)" for GPU Cinematic in both views (remembered), job field `tier`; **on software GL a Cinematic film with no tier chosen stops before speech (RP-05 software-gl-stop)** with both time estimates and the choices Render as Draft / Render full Cinematic anyway (Studio buttons); render-timing.json records `quality {tier, version, dropped}`. **Bug found and fixed during evidence:** the first Draft render drew the full film because the render props were written before the Draft step (084ec43: quality, budget, then props; a test pins the order). Tests 661 JS (660 pass, 0 fail; 5 new in tests/gpu10-draft.test.js), digests unchanged. Film **gpu10-draft-sw** (gpu08-classroom request, `--quality draft`, **AETHER_GL=swangle: SwiftShader, no graphics card used**, 084ec43, sourceDirty false): 1324 frames in **8.9 min** (full Cinematic in software ≈ 45 min, from the clips), PASS, CHECKS 0, QUALITY errors 0, frame_glitch clean; agent stills: same classroom, rounded characters and gestures, simpler shading. Not done yet in GPU-10: measured LODs, the ×3 benchmark table for every tier, leak and long-workload stress runs.
 - **Changed:** `src/core/render-quality.js` (new), `scripts/render-budget.mjs` (qualityGate, RenderQualityError), `scripts/native-render.mjs`, `scripts/produce.mjs`, `scripts/production-options.mjs` (--quality), `scripts/studio-server.mjs` (tier, draft stop), `studio/app.js`, `studio/index.html`, `src/studio/settings.js`, tests `tests/gpu10-draft.test.js` (new), `tests/studio-settings.test.js`.
