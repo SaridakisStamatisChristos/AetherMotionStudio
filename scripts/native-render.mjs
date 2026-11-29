@@ -21,7 +21,7 @@ export function renderNative({root,out,scene,timeline,quality=false,python=proce
  // GPU-10: the quality tier and the budget come first: the props Remotion renders are the tier's scene (a Draft must
  // never render the full film).
  const tier=qualityGate({scene,env,frames:timeline?.durationFrames??900});scene=tier.scene;
- const budget=budgetGate({scene,env});
+ const budget=budgetGate({scene,env,seconds:(timeline?.durationFrames??900)/(timeline?.fps??30)});
  writeFileSync(propsPath,JSON.stringify({scene,timeline}));
  const pkg=JSON.parse(readFileSync(join(root,'node_modules/@remotion/cli/package.json'),'utf8'));
  const bin=typeof pkg.bin==='string'?pkg.bin:pkg.bin.remotion;

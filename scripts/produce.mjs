@@ -67,7 +67,7 @@ try{
   if(o.sources.pair){copyFileSync(resolve(o.sources.pair),join(production,'authored-pair.json'));manifest.inputHashes['authored-pair.json']=sha(join(production,'authored-pair.json'));}
   const planned=validateProject({...structuredClone(o.project),id:prepareId});
   write(join(production,'planned-project.json'),planned);
-  for(const [i,backend] of o.backends.entries()){const v=o.variants?.[i]?.standard?standardVariant(planned):planned,s0={...v,shots:v.shots.map(s=>s.template==='cinematic-graph'?{...s,backend}:s)};const t=qualityGate({scene:s0,env,frames:manifest.targetFrames,log:()=>{}});budgetGate({scene:t.scene,env});}
+  for(const [i,backend] of o.backends.entries()){const v=o.variants?.[i]?.standard?standardVariant(planned):planned,s0={...v,shots:v.shots.map(s=>s.template==='cinematic-graph'?{...s,backend}:s)};const t=qualityGate({scene:s0,env,frames:manifest.targetFrames,log:()=>{}});budgetGate({scene:t.scene,env,seconds:manifest.targetFrames/(s0.fps??30)});}
   manifest.directorMode=null;manifest.status='preparing';manifest.preparationInvocations++;update();
   runChecked(root,process.execPath,['scripts/cli.mjs','prepare',join(production,'planned-project.json')],env);
  }else{
@@ -76,7 +76,7 @@ try{
   writeFileSync(join(production,'prompt.txt'),plan.prompt);
   // GPU-10 RP-06: check every planned output before speech preparation (a comparison never renders one side and then
   // stops on the other). renderNative checks again right before each render.
-  for(const [i,backend] of o.backends.entries()){const v=o.variants?.[i]?.standard?standardVariant(plan.project):plan.project,s0={...v,shots:v.shots.map(s=>s.template==='cinematic-graph'?{...s,backend}:s)};const t=qualityGate({scene:s0,env,frames:manifest.targetFrames,log:()=>{}});budgetGate({scene:t.scene,env});}
+  for(const [i,backend] of o.backends.entries()){const v=o.variants?.[i]?.standard?standardVariant(plan.project):plan.project,s0={...v,shots:v.shots.map(s=>s.template==='cinematic-graph'?{...s,backend}:s)};const t=qualityGate({scene:s0,env,frames:manifest.targetFrames,log:()=>{}});budgetGate({scene:t.scene,env,seconds:manifest.targetFrames/(s0.fps??30)});}
   manifest.directorMode=plan.manifest.mode;manifest.provider=plan.manifest.provider;manifest.status='preparing';manifest.preparationInvocations++;update();
   runChecked(root,process.execPath,['scripts/cli.mjs','prepare',join(production,'planned-project.json'),'--director-budget'],env);
  }

@@ -20,6 +20,23 @@ test('estimate: conservative against the GPU-10 measurements, grows with tabs, f
  for(const c of [0,17,2.5,'8'])assert.throws(()=>estimateRender(std,{concurrency:c,usesGpu:true}),/concurrency/);
 });
 
+test('budget-v2 RAM: above every GPU-10 ×3 benchmark run and grows with the film length',()=>{
+ const draft=film({characters:'soft-v1'}),r=(s,sec,c=8)=>estimateRender(s,{concurrency:c,usesGpu:true,seconds:sec}).ramGB;
+ // max RAM growth over 3 runs (RTX 4060 Laptop, vulkan, 8 tabs): 44.1 s film and a 105.6 s Cinematic film
+ for(const [name,s,sec,measured] of [['standard',std,44.1,3.00],['cinematic',cin,44.1,4.20],['soft shadows',ao,44.1,4.16],['draft',draft,44.1,3.92],['long cinematic',cin,105.6,5.13]]){
+  const e=r(s,sec);assert.ok(e>=measured&&e<=measured*1.25,name+': estimate '+e+' vs measured '+measured);}
+ assert.ok(r(cin,120)>r(cin,60)&&r(cin,60)>r(cin,30),'longer films need more RAM');
+ const unknown=estimateRender(cin,{concurrency:8,usesGpu:true});assert.equal(unknown.lengthAssumed,true);assert.equal(unknown.seconds,60);assert.equal(unknown.ramGB,r(cin,60));
+ assert.equal(estimateRender(cin,{concurrency:8,usesGpu:true,seconds:44.1}).lengthAssumed,false);
+ for(const sec of [0,-5,NaN,Infinity,'60',86401])assert.throws(()=>estimateRender(cin,{concurrency:8,usesGpu:true,seconds:sec}),/seconds/,String(sec));
+ // This laptop with 6.3 GB free: a 44 s Cinematic film goes straight through; a 106 s one stops and is offered fewer tabs.
+ const laptop={gpuTotalMiB:8188,freeRamGB:6.34};
+ assert.equal(checkBudget(cin,{concurrency:8,usesGpu:true,seconds:44.1},laptop).ok,true);
+ const long=checkBudget(cin,{concurrency:8,usesGpu:true,seconds:105.6},laptop);assert.equal(long.ok,false);assert.ok(long.fitsConcurrency>=1&&long.fitsConcurrency<8);
+ assert.ok(checkBudget(cin,{concurrency:long.fitsConcurrency,usesGpu:true,seconds:105.6},laptop).ok,'the offered tab count fits the same length');
+ assert.equal(budgetGate({scene:cin,env:env(),device:laptop,seconds:44.1,log:()=>{}}).estimate.seconds,44.1,'the gate passes the length through');
+});
+
 test('decision: fits on the 8 GB card; stops with choices on a 4 GB card; names the largest tab count that fits',()=>{
  const ok=checkBudget(ao,{concurrency:8,usesGpu:true},big);assert.equal(ok.ok,true);assert.deepEqual(ok.diagnostics,[]);
  assert.equal(ok.allowed.gpuMiB,Math.floor(8188*.75));

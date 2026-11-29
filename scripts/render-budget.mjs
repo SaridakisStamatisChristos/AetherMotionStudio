@@ -32,11 +32,12 @@ export function qualityGate({scene,env=process.env,frames,threads=os.cpus().leng
 }
 export const usesThree=scene=>scene?.version===2&&scene.shots.some(s=>s.template==='cinematic-graph'&&s.backend==='three');
 // device may be injected (tests); returns the report with decision 'within' | 'override'; throws RenderBudgetError.
-export function budgetGate({scene,env=process.env,device=null,log=m=>console.warn(m)}){
+// seconds: the film's length (budget-v2 RAM grows with it).
+export function budgetGate({scene,env=process.env,device=null,seconds,log=m=>console.warn(m)}){
  const {concurrency,gl}=renderSettings(env),usesGpu=usesThree(scene)&&!SOFTWARE_GL.includes(gl);
  const b=env.AETHER_BUDGET;if(b!==undefined&&b!==''&&b!=='override')throw Error('AETHER_BUDGET must be override or unset');
  const limits=budgetLimits({gpuSharePct:env.AETHER_GPU_SHARE,ramKeepGB:env.AETHER_RAM_KEEP_GB});
- const report=checkBudget(scene,{concurrency,usesGpu},device??probeDevice(env,{usesGpu}),limits);
+ const report=checkBudget(scene,{concurrency,usesGpu,seconds},device??probeDevice(env,{usesGpu}),limits);
  for(const d of report.diagnostics.filter(x=>x.severity==='warning'))log('WARNING RP-06: '+d.message);
  if(report.ok)return {...report,decision:'within'};
  if(b==='override'){log('WARNING RP-06: over budget, rendering anyway on request: '+report.diagnostics.find(x=>x.severity==='error').message);return {...report,decision:'override'};}
