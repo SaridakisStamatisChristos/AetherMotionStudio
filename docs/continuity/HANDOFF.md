@@ -1,4 +1,20 @@
-# Forward-only handoff: Campaign B complete, tagged v2.0-gpu-cinematic (2026-11-29)
+# Forward-only handoff: aids-v2 (no repeated sentence in aids) TESTED, PR open (2026-11-29)
+
+**Start here ("fod continue").** Main is **b7a2884** (docs PR #94 merged). Tags `v2.0-gpu-cinematic` → 56a1d94 and `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the aids-v2 PR** on `feature/aids-no-repeat`; the owner already said "after that merge", so merge once CI passes.
+
+**Owner request (2026-11-29, after watching the 3D printer showcase):** "only in 3d printer. the upper captions maybe cut them. after that merge."
+
+**Built:**
+- src/director/aids.js: `repeatsNarration` (a card, kinetic line, label or title of 4+ words found word for word in the spoken lines).
+- planAids filters such aids outside typography and drops the generic outline label fallback; a shot with nothing left gets no composition.
+- src/director/index.js: a content shot without a composition keeps no overlays and no card.
+- tests/aids-no-repeat.test.js (new, with negatives); composition and gpu09 tests updated from "an aid on every shot" to the new rule, now asserting that no aid repeats narration.
+
+**Evidence:** `npm test` 686 (685 pass, 0 fail, 1 Windows skip); digests unchanged. The printer showcase films (vertical + Standard twin + landscape) were re-rendered and replace the old ones.
+
+**Next action for "fod continue":** merge if not yet merged (owner's word given), delete scratch logs, then bootstrap only and ask the owner for the next unit.
+
+**Previous checkpoint, heading as written:** Forward-only handoff: Campaign B complete, tagged v2.0-gpu-cinematic (2026-11-29)
 
 **Start here ("fod continue").** Main is **56a1d94** (GPU-12 step 2 PR #93 merged on "merge"). Tags: `v2.0-gpu-cinematic` → 56a1d94 (annotated, pushed on the owner's "Tag it now"); `v1.2-dual-backend-final` → 2cb82ef, untouched. Never move, delete or rewrite either tag. This record is on `chore/campaign-b-complete` (docs only, no CI by design); if its PR is still open, ask the owner to merge it.
 

@@ -8,7 +8,7 @@ import {validateProject} from '../src/core/timeline.js';
 import {REELS} from '../src/core/reels-layout.js';
 import {direct} from '../src/director/index.js';
 import {request} from '../src/director/schema.js';
-import {findFlow,findList,planAids,EXPLAINER_FALLBACK} from '../src/director/aids.js';
+import {findFlow,findList,planAids,EXPLAINER_FALLBACK,repeatsNarration} from '../src/director/aids.js';
 import {aidsCheck,captionBox} from '../src/quality/aids.js';
 import {isCatalogCharacter} from '../src/quality/crowding.js';
 import {digest} from '../src/director/catalog.js';
@@ -91,26 +91,30 @@ test('aids planner extracts flows and lists verbatim and refuses ambiguous ones'
  assert.equal(findFlow('No flow here.'),null);
 });
 
-test('explainer-v1: no characters, aids on every shot from the shot text, clean top, no overlays',async()=>{
+test('explainer-v1: no characters, aids from the shot text (never a repeated sentence), clean top, no overlays',async()=>{
  const r=await direct({...base,content:'explainer-v1'}),p=r.project;
  assert.equal(p.shots.flatMap(s=>s.assets).filter(a=>isCatalogCharacter(a.asset)).length,0);
- assert.ok(p.shots.every(s=>s.composition&&s.titles==='none'&&!s.overlays));
+ assert.ok(p.shots.every(s=>s.titles==='none'&&!s.overlays));
+ // aids-v2 (owner 2026-11-29 "the upper captions maybe cut them"): no aid repeats a spoken sentence; shots with nothing
+ // else to show have no composition
+ assert.ok(p.shots.some(s=>s.composition));for(const s of p.shots)if(s.composition)assert.equal(repeatsNarration(s.composition,s.narration),false,s.id);
  const words=(SCRIPT+' '+r.ir.title+' '+r.ir.shots.map(s=>s.heading+' '+s.subheading).join(' ')).toLowerCase();
- for(const s of p.shots)for(const x of s.composition.items)for(const t of [x.text,x.body].filter(Boolean))assert.ok(words.includes(t.toLowerCase()),'invented text: '+t);
+ for(const s of p.shots.filter(s=>s.composition))for(const x of s.composition.items)for(const t of [x.text,x.body].filter(Boolean))assert.ok(words.includes(t.toLowerCase()),'invented text: '+t);
  assert.equal(r.manifest.aids.mode,'explainer-v1');assert.equal(r.manifest.aids.kinds.length,r.ir.shots.length);
- assert.ok(p.shots.some(s=>s.composition.items.some(x=>x.type==='arrow')),'the carbon → sugar flow is drawn');
+ assert.ok(p.shots.some(s=>s.composition?.items.some(x=>x.type==='arrow')),'the carbon → sugar flow is drawn');
  // deterministic
  assert.equal(digest((await direct({...base,content:'explainer-v1'})).project),digest(p));
 });
 
 test('mixed-v1 keeps the cast; dialogue singles hold their aids steady',async()=>{
  const n=(await direct({...base,content:'mixed-v1'})).project;
- assert.ok(n.shots.every(s=>s.assets.some(a=>a.asset==='retro-robot')&&s.composition));
+ assert.ok(n.shots.every(s=>s.assets.some(a=>a.asset==='retro-robot')));assert.ok(n.shots.some(s=>s.composition));
+ for(const s of n.shots)if(s.composition)assert.equal(repeatsNarration(s.composition,s.narration),false,s.id);
  const d=(await direct({...forest,id:'dual-test-d',content:'mixed-v1'})).project,plain=(await direct({...forest,id:'dual-test-d'})).project;
  assert.equal(d.shots.length,plain.shots.length);
  assert.deepEqual(d.shots.map(s=>s.assets.map(a=>a.asset)),plain.shots.map(s=>s.assets.map(a=>a.asset)));
  const held=d.shots.filter(s=>s.titleHold);assert.ok(held.length>0);
- for(const s of held)assert.ok(s.composition.items.every(x=>x.reveal==='none'&&x.start===undefined));
+ for(const s of held.filter(s=>s.composition))assert.ok(s.composition.items.every(x=>x.reveal==='none'&&x.start===undefined));
  // without request.content nothing changes
  assert.ok(plain.shots.every(s=>!s.composition));
 });
@@ -169,6 +173,6 @@ test('list starts never turn a pronoun or auxiliary verb into an item; row label
  assert.deepEqual(findList('In spring the volunteers planted crops such as tomatoes, beans and squash.'),['Tomatoes','Beans','Squash']);
  assert.deepEqual(findList('The water is stored for decades, in rivers, lakes and glaciers.'),['Rivers','Lakes','Glaciers']);
  const {project}=await direct({...forest,id:'dual-test-row',content:'mixed-v1'});
- for(const s of project.shots){const L=layoutComposition(s.composition),labels=L.items.filter(x=>x.type==='label'&&x.id!=='heading');
+ for(const s of project.shots.filter(s=>s.composition)){const L=layoutComposition(s.composition),labels=L.items.filter(x=>x.type==='label'&&x.id!=='heading');
   if(labels.length>1)assert.equal(new Set(labels.map(x=>x.text.size)).size,1,s.id+' '+labels.map(x=>x.text.size));}
 });

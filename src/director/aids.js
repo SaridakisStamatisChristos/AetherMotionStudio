@@ -51,6 +51,13 @@ function row(texts,total){const need=texts.map(t=>textWidth(t,30)+2*TEXT.label.p
  let w=need.map(n=>Math.max(min,total*n/sum));const over=w.reduce((a,b)=>a+b,0)-total;if(over>0){const big=w.map(v=>v-min),s=big.reduce((a,b)=>a+b,0)||1;w=w.map((v,i)=>v-over*big[i]/s);}return w;}
 // The offline planner's generic outline roles (src/director/offline.js `roles`).
 const GENERIC=new Set(['introduction','context','key idea','how it works','connections','implications','summary']);
+// aids-v2: words of a text, normalized (case and punctuation ignored).
+const wordsOf=t=>String(t??'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(Boolean);
+// Does a composition quote the narration? A card body or text of 4+ words that appears word for word in the spoken lines.
+export function repeatsNarration(c,narration){
+ const spoken=' '+wordsOf(narration.join(' ')).join(' ')+' ';
+ return c.items.some(x=>['card','kinetic','label','title'].includes(x.type)&&[x.body,x.text].some(t=>{const w=wordsOf(t);return w.length>=4&&spoken.includes(' '+w.join(' ')+' ');}));
+}
 const keySentence=(narration,max)=>narration.flatMap(sentences).find(x=>!x.endsWith('?')&&x.length<=max&&x.split(/\s+/).length>=4)??null;
 // The planner never invents data or formulas. Charts (DUAL-04) and maths (DUAL-03) exist as authored visuals
 // (request.visuals); images arrive in DUAL-05. The note says which.
@@ -113,8 +120,16 @@ export function planAids(q,ir){
   if(key)tries.push(['card',{...base,items:[{id:'card',type:'card',box:[.03,.03,.94,.94],...(generic?{}:{text:s.heading}),body:key}]}]);
   if(!generic)tries.push(['card',{...base,items:[{id:'card',type:'card',box:[.03,.03,.94,.94],text:s.heading,body:s.subheading}]}]);
   const first=s.narration.flatMap(sentences)[0];if(first&&first.length<=TEXT.body.max)tries.push(['card',{...base,items:[{id:'card',type:'card',box:[.03,.03,.94,.94],body:first}]}]);
-  tries.push(['label',{...base,items:[{id:'card',type:'label',box:[.05,.2,.9,.5],text:s.heading.slice(0,TEXT.label.max).trim()}]}]);
-  const found=tries.find(([,c])=>fits(c));if(!found)throw Error('aids: shot-'+(i+1)+' has no text that fits a visual aid');const [kind,c]=found;compositions.push(c);kinds.push(kind);
+  // aids-v2: a generic outline role alone ("Context", "Key idea") says nothing; outside typography it is not shown.
+  if(typo||!generic)tries.push(['label',{...base,items:[{id:'card',type:'label',box:[.05,.2,.9,.5],text:s.heading.slice(0,TEXT.label.max).trim()}]}]);
+  // Owner 2026-11-29 (3D printer showcase: "the upper captions maybe cut them"; FIX-NR: "we dont need extra caption box
+  // at all"): with captions on screen, an aid that only repeats a spoken sentence is a second caption box and is never
+  // shown (aids-v2). Typography films keep it: there the large text is the picture. A shot left without an aid has
+  // none (the characters or the set piece are the picture).
+  const usable=typo?tries:tries.filter(([,c])=>!repeatsNarration(c,s.narration));
+  const found=usable.find(([,c])=>fits(c));if(!found&&typo)throw Error('aids: shot-'+(i+1)+' has no text that fits a visual aid');
+  if(!found){compositions.push(null);kinds.push('none');return;}
+  const [kind,c]=found;compositions.push(c);kinds.push(kind);
  });
  return {version:1,mode:q.content,compositions,diagnostics,kinds};
 }
