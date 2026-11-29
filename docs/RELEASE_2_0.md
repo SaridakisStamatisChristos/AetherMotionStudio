@@ -1,6 +1,6 @@
 # AetherMotion Studio v2.0: GPU Cinematic (Campaign B)
 
-Status: **release candidate** (GPU-12 step 2). The proposed tag is `v2.0-gpu-cinematic`; **the owner tags the exact accepted commit**. No automatic publication, and no claim of commercial readiness.
+Status: **released as tag `v2.0-gpu-cinematic` → 56a1d94** (owner 2026-11-29, "Tag it now"). Artistic acceptance of the showcase films is still the owner's. No automatic publication, and no claim of commercial readiness.
 
 v2.0 keeps everything in v1.2 and adds an opt-in third render profile, **GPU Cinematic**, on the same Three.js renderer. It adds realistic materials and light, soft rounded characters with measured mouths, real rooms, depth of field, 3D science visuals and varied calm camera shots.
 
