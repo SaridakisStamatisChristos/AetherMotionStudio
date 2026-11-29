@@ -1,4 +1,38 @@
-# Forward-only handoff: GPU-11 step 2 TESTED + RENDERED, PR open (2026-11-29)
+# Forward-only handoff: fresh session at GPU-11 step 3 (2026-11-29)
+
+**Start here ("fod continue").** Main is **0228e1e** (PR #89 merged). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. This record is on `chore/fresh-session-gpu11` (docs only, no CI by design); **if its PR is still open, ask the owner to merge it first.** Disk: out/ holds only speech-cache, polish02/03-fixtures and an empty bench folder; public/audio is empty.
+
+**Merged this session (2026-11-29, each on the owner's word, CI test job green):**
+
+| Unit | PR → main | What it gave |
+|---|---|---|
+| docs | #86 → 0c80552 | fresh-session record for GPU-10 step 3 |
+| GPU-10 step 3 | #87 → ae6ac9c | `perf-bench --variant occlusion\|draft`; ×3 benchmark table (CAMPAIGN_B_PROTOCOL.md "GPU-10 benchmark"); **budget-v2** RAM + 0.85 GB per minute of film; no LODs (owner) |
+| GPU-11 step 1 | #88 → 12eac1a | Advanced-view Cinematic look controls (Lighting menu with 6 presets; Realistic materials, Surface textures, Depth of field ticks; defaults send the earlier request); warnings while choosing (`formProblems`, one-click fixes, Generate off until fixed) |
+| GPU-11 step 2 | #89 → 0228e1e | "5 · 3D visuals" picker (src/studio/visual-picker.js); one visual per shot (`visualOverlap`); repair: the Studio preview uses the film's render profile (`threeOptions`) |
+
+**GPU-11 owner plan (2026-11-29, UI choices, all recommended):**
+1. Look controls: "Lights + look switches". Done (step 1).
+2. Warnings: "Warn while choosing". Done (step 1).
+3. 3D visuals: "Simple picker". Done (step 2).
+4. **Shot variety: "Cinematic films only" (step 3, next).** Calm push-ins, gentle side angles, a wide opening shot, over-the-shoulder for questions; characters never cut by the frame edge; a versioned planner, so Classic and Standard films and the digests stay unchanged.
+5. **GPU-11 exit:** browser click-through and real renders on all three profiles (CPU Classic, GPU Standard, GPU Cinematic).
+
+**Memory audit (owner request after the laptop restarted uncleanly):** no leak in our renderer. GPU object counts plateau at the film's distinct shapes; the JS heap is flat; dispose frees everything. Chrome's memory grows with film length only inside Remotion's render path and is returned at the end of each job; budget-v2 covers it. Full record: CAMPAIGN_B_PROTOCOL.md "Memory audit". The restart itself has no memory evidence (Kernel-Power 41, bugcheck 0, no dump, no event 2004).
+
+**Baseline (verified on the step 2 branch before the merge):** `npm test` 677 (676 pass, 0 fail, 1 Windows skip); digests with `--exclude talk04,talk05,gen01,gen09,gen12,fixa,dual,gpu`: graph 3d33fbaee198acad, geometry 14dec244d171dc56, detail2 e3f80439a292f21a, director f5b5104977219fdf. GPU RTX 4060 Laptop 8 GB, driver 566.07. Free RAM is often only 2.5–4 GB with the owner's programs open, so RP-06 offers 1–2 tabs for Cinematic evidence renders.
+
+**Next action for "fod continue": GPU-11 step 3.**
+1. Bootstrap (CLAUDE.md), `git switch main && git pull`, then branch `feature/gpu-11-shots` from main.
+2. Read CAMPAIGN_B.md "GPU-11", directive §GPU-11 and the shot seams: src/director (the planner, sparing solo shots from GPU-07, `sciCamera`, `narratorRig`), src/core/cinematography.js, the camera rigs. Find how Director dialogue shots pick framings today.
+3. Build a versioned Cinematic shot plan (for example `shots: 'variety-v1'`, used only when `renderProfile: 'cinematic-v1'`). Calm camera moves, wide opening, over-the-shoulder on questions, both speakers in most shots, never cut at the frame edge (existing visibility checks).
+4. Prove Classic and Standard are unchanged: digests, plus GPU Standard swangle stills byte-identical between main and the branch.
+5. Evidence: tests, including negatives; one Cinematic dialogue film plus stills reviewed for framing; GPU-11 exit renders on all three profiles (short films; take the offered tabs); clicked through in a headless browser.
+6. Checkpoint, PR, merge on the owner's word, delete renders. Then GPU-12.
+
+**Open items (small):** network 3D labels sit close together; topic-v4 rooms on CPU Classic are not render-checked; shot starts fade in from dark over 10 frames; long-film Chrome growth inside Remotion (chunking would be a separate unit, only on the owner's word).
+
+**Previous checkpoint, heading as written:** Forward-only handoff: GPU-11 step 2 TESTED + RENDERED, PR open (2026-11-29)
 
 **Start here ("fod continue").** Main is **12eac1a** (GPU-11 step 1 PR #88 merged on "merge and continue"). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the GPU-11 step 2 PR** on `feature/gpu-11-visuals` (from main 12eac1a). Not merged.
 
