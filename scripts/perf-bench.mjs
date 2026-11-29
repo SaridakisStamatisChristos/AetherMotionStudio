@@ -9,26 +9,28 @@ import {createHash} from 'node:crypto';
 import os from 'node:os';
 import {createRequire} from 'node:module';
 import {validateProject,validateTimeline} from '../src/core/timeline.js';
-import {parseBench,stats} from './perf-options.mjs';
+import {parseBench,stats,benchScene} from './perf-options.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const require=createRequire(join(root,'package.json'));
 const {bundle}=require('@remotion/bundler'),{openBrowser,selectComposition,renderMedia}=require('@remotion/renderer');
 const o=parseBench(process.argv.slice(2));
 const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex'),read=p=>JSON.parse(readFileSync(p,'utf8'));
 const src=resolve(o.source),inv=read(join(src,'shared-inputs.json'));
-const scene=validateProject(read(join(src,'scene.json'))),timeline=validateTimeline(scene,read(join(src,'timeline.json')));
+const variant=benchScene(validateProject(read(join(src,'scene.json'))),o.variant);
+const scene=validateProject(variant.scene),timeline=validateTimeline(scene,read(join(src,'timeline.json')));
 const backend=scene.shots.every(s=>s.backend==='three')?'three':scene.shots.every(s=>s.backend==='cpu')?'cpu':null;
 if(!backend)throw Error('Source must be a single-backend matched output');
 // Identical prepared inputs: every shared file and the soundtrack Remotion reads must match the inventory.
 const soundtrack=join(root,'public','audio',scene.id+'.wav');
 for(const [n,h] of Object.entries(inv.sharedHashes))if(sha(join(src,n))!==h)throw Error('Prepared input changed: '+n);
 if(sha(soundtrack)!==inv.sharedHashes['mix.wav'])throw Error('Soundtrack differs from shared mix');
-const referenceFilm=existsSync(join(src,'film.mp4'))?sha(join(src,'film.mp4')):null;
+// A variant draws a different picture, so the source film is no pixel reference for it (standalone glitch scan).
+const referenceFilm=!variant.variant&&existsSync(join(src,'film.mp4'))?sha(join(src,'film.mp4')):null;
 const benchDir=join(root,'out','bench',o.id);if(existsSync(benchDir))throw Error('Bench output exists; choose a new --id: '+benchDir);mkdirSync(benchDir,{recursive:true});
 const env={...process.env},venv=join(root,'.venv',process.platform==='win32'?'Scripts/python.exe':'bin/python');
 const python=env.PYTHON||(existsSync(venv)?venv:'python');
 const gl=backend==='three'?o.gl:null; // CPU path never receives --gl, matching native-render.mjs
-const result={version:1,id:o.id,source:o.source,backend,frames:timeline.durationFrames,settings:{concurrency:o.concurrency,gl,hardwareAcceleration:o.hardwareAcceleration,reuseBrowser:o.reuseBrowser,serialEncode:o.serialEncode,runs:o.runs,warmup:o.warmup},
+const result={version:1,id:o.id,source:o.source,variant:variant.variant,dropped:variant.dropped,backend,frames:timeline.durationFrames,settings:{concurrency:o.concurrency,gl,hardwareAcceleration:o.hardwareAcceleration,reuseBrowser:o.reuseBrowser,serialEncode:o.serialEncode,runs:o.runs,warmup:o.warmup},
  sharedHashes:inv.sharedHashes,referenceFilm,sourceCommit:spawnSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).stdout.trim(),
  machine:{platform:process.platform,cpu:os.cpus()[0]?.model,threads:os.cpus().length,ramGB:+(os.totalmem()/2**30).toFixed(1),node:process.version},runs:[]};
 const save=()=>writeFileSync(join(benchDir,'results.json'),JSON.stringify(result,null,2)+'\n');save();
@@ -61,6 +63,7 @@ let stop=false;
 for(let i=0;i<o.warmup+o.runs&&!stop;i++){
  const warm=i<o.warmup,dir=join(benchDir,(warm?'warmup-':'run-')+String(i+1-(warm?0:o.warmup)).padStart(2,'0'));mkdirSync(dir);
  for(const n of ['scene.json','timeline.json','voice-report.json','kokoro-narration.wav','quality-preflight.json',...Object.keys(inv.sharedHashes)])if(existsSync(join(src,n))&&!existsSync(join(dir,n)))copyFileSync(join(src,n),join(dir,n));
+ if(variant.variant)writeFileSync(join(dir,'scene.json'),JSON.stringify(scene,null,2)+'\n');
  const row={name:dir.split(/[\\/]/).at(-1),warmup:warm,status:'running'};result.runs.push(row);save();
  const ramBase=(os.totalmem()-os.freemem())/2**30,smp=sampler(),t0=performance.now();let browser=shared;
  try{
