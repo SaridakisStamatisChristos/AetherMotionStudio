@@ -2,7 +2,7 @@
 // Director request (the server validates it again with src/director/schema.js `request`); `scriptHelp` gives the live
 // word count and the owner script rules (docs/SCRIPT_FORMAT.md). Browser-safe: no Node or director imports.
 import {requestSpeech} from './production.js';
-import {CINEMATIC_DEFAULTS} from '../core/render-profiles.js';
+import {CINEMATIC_DEFAULTS,LIGHT_PRESET_IDS} from '../core/render-profiles.js';
 const bad=m=>{throw Error(m)};
 // Casts offered by the form. `interview` is the same cast and voices as examples/gen01-interview.request.json (and the
 // owner's forest script example); `trio` is the TALK-04 three-person cast the form offered before (round-robin turns);
@@ -19,7 +19,11 @@ export const STUDIO_CASTS=Object.freeze({
 // can be off by default"): backend 'cinematic' = GPU Cinematic (Three.js with renderProfile cinematic-v1 and the
 // Director's Cinematic defaults); softShadows (Advanced view only, default off) adds ambient occlusion (gtao-v1).
 export const STUDIO_BACKENDS=Object.freeze({three:'GPU Standard · Three.js (WebGL)',cinematic:'GPU Cinematic · Three.js (WebGL), depth of field',cpu:'CPU Classic · CPU Canvas'});
-export const STUDIO_DEFAULTS=Object.freeze({cast:'interview',backend:'three',softShadows:false,profile:'polished',seconds:60,reels:false,speakerNames:false,titles:false,content:'none',format:'vertical-v1',theme:'aether-v1',captionStyle:'box-v1',soundtrack:'mix',music:'soft',font:'auto'});
+// GPU-11 (owner 2026-11-29 "Lights + look switches"): Advanced-view Cinematic look controls. Defaults = the Director's
+// Cinematic defaults, so a form left at them sends exactly the request it sent before.
+export const STUDIO_LIGHTS=Object.freeze({'auto-v1':'Automatic (matches the room)','neutral-studio-v1':'Neutral studio','warm-interior-v1':'Warm interior','forest-daylight-v1':'Forest daylight','night-v1':'Night','scientific-dark-v1':'Scientific dark'});
+export const STUDIO_LOOKS=Object.freeze({materials:'Realistic materials',textures:'Surface textures',depthOfField:'Depth of field (soft background blur)'});
+export const STUDIO_DEFAULTS=Object.freeze({cast:'interview',backend:'three',softShadows:false,lights:'auto-v1',materials:true,textures:true,depthOfField:true,profile:'polished',seconds:60,reels:false,speakerNames:false,titles:false,content:'none',format:'vertical-v1',theme:'aether-v1',captionStyle:'box-v1',soundtrack:'mix',music:'soft',font:'auto'});
 // DUAL-07 choices (labels shown in the Studio; IDs are the validated Director capabilities). Defaults = earlier films.
 export const STUDIO_CONTENT=Object.freeze({none:'Characters only (classic)','mixed-v1':'Characters + visual aids','explainer-v1':'Explainer (no characters)','typography-v1':'Typography (no characters)'});
 export const STUDIO_FORMATS=Object.freeze({'vertical-v1':'Vertical 9:16 (1080×1920)','landscape-v1':'Landscape 16:9 (1920×1080)','square-v1':'Square 1:1 (1080×1080)'});
@@ -51,9 +55,9 @@ export function directorRequest(form){
  if(typeof form.id!=='string'||!form.id)bad('Request ID required');
  if(![true,false,undefined].includes(form.softShadows))bad('Soft contact shadows must be on or off');
  if(form.softShadows===true&&form.backend!=='cinematic')bad('Soft contact shadows need the backend "'+STUDIO_BACKENDS.cinematic+'": choose it, or untick Soft contact shadows');
- const cast=STUDIO_CASTS[form.cast],cine=form.backend==='cinematic';
+ const cast=STUDIO_CASTS[form.cast],cine=form.backend==='cinematic',look=cinematicLook(form);
  const q={version:1,id:form.id,topic,seconds,...structuredClone(cast.fields),backend:cine?'three':form.backend,profile:form.profile};
- if(cine){q.renderProfile='cinematic-v1';if(form.softShadows===true)q.cinematic={...CINEMATIC_DEFAULTS,occlusion:'gtao-v1'};}
+ if(cine){q.renderProfile='cinematic-v1';if(look)q.cinematic=look;}
  if(cast.dialogue)q.dialogue=structuredClone(cast.dialogue);
  else{if(typeof form.voice!=='string'||!form.voice)bad('Choose a narrator voice');q.voice=form.voice;if(form.staging)q.staging='art-v1';}
  if(script)q.script=script;
@@ -83,7 +87,11 @@ export function directorRequest(form){
  const visuals=typeof form.visuals==='string'?form.visuals.trim():'';
  if(visuals){if(content==='none')bad('Visuals need a content mode: choose one first');if(!script)bad('Visuals attach to sentences of the script: add the script');
   let v;try{v=JSON.parse(visuals);}catch(e){bad('Visuals: not valid JSON ('+String(e.message).slice(0,120)+')');}
-  if(!Array.isArray(v))bad('Visuals: a JSON list [ {"at": "…", "composition": {…}} ] is required');q.visuals=v;}
+  if(!Array.isArray(v))bad('Visuals: a JSON list [ {"at": "…", "composition": {…}} ] is required');
+  // GPU-11: the Director's 3D-visual rule (src/director/schema.js), refused here already with the fix to make.
+  if(v.some(x=>x?.scene3d)){if(!cine)bad('3D visuals need the backend "'+STUDIO_BACKENDS.cinematic+'": choose it, or remove the 3D visuals');
+   if(!['explainer-v1','typography-v1'].includes(content))bad('3D visuals need the content "'+STUDIO_CONTENT['explainer-v1']+'" or "'+STUDIO_CONTENT['typography-v1']+'" (no characters): choose one, or remove the 3D visuals');}
+  q.visuals=v;}
  // speech defaults: names hidden for dialogue unless ticked; content modes fitted and mastered (same rule as produce.mjs)
  if((cast.dialogue&&form.speakerNames===false)||q.content)q.speech=requestSpeech(q,{speakerNames:form.speakerNames===true});
  // DUAL-07 audit repair (finding 1): a classic narrator film that asks for a caption style, a silent soundtrack or a music
@@ -91,6 +99,46 @@ export function directorRequest(form){
  // the render button always added), so its duration semantics do not change. Dialogue casts get theirs from the Director.
  else if(!cast.dialogue&&(q.captionStyle!==undefined||q.soundtrack!==undefined||q.music!==undefined))q.speech=requestSpeech(q);
  return q;
+}
+// GPU-11: the Cinematic look of the form, or null when every control is at its default (the Director then applies
+// CINEMATIC_DEFAULTS itself, exactly as before). Look controls away from their defaults need GPU Cinematic.
+export function cinematicLook(form){
+ const D=STUDIO_DEFAULTS,lights=form.lights??D.lights;
+ if(!Object.hasOwn(STUDIO_LIGHTS,lights)||!LIGHT_PRESET_IDS.includes(lights))bad('Unknown lighting: '+String(lights));
+ for(const k of Object.keys(STUDIO_LOOKS))if(![true,false,undefined].includes(form[k]))bad(STUDIO_LOOKS[k]+' must be on or off');
+ const off=Object.keys(STUDIO_LOOKS).filter(k=>form[k]===false);
+ if(lights===D.lights&&!off.length&&form.softShadows!==true)return null;
+ if(form.backend!=='cinematic')bad('Lighting and look switches need the backend "'+STUDIO_BACKENDS.cinematic+'": choose it, or reset them');
+ const c={...CINEMATIC_DEFAULTS,lights};
+ for(const [k,key] of [['materials','materials'],['textures','textures'],['depthOfField','post']])if(form[k]===false)delete c[key];
+ if(form.softShadows===true)c.occlusion='gtao-v1';
+ return c;
+}
+// GPU-11 (owner 2026-11-29 "Warn while choosing"): the combinations directorRequest refuses, as plain messages next to
+// the setting, each with one-click fixes ({label, set: {field: value}}). Empty = the form can be generated (a test keeps
+// this in step with directorRequest). Topic, script length and the ID are not checked here (the form shows those).
+export function formProblems(form){
+ const f={...STUDIO_DEFAULTS,...form},p=[],add=(field,message,fixes=[])=>p.push({field,message,fixes});
+ const dialogue=!!STUDIO_CASTS[f.cast]?.dialogue,cine=f.backend==='cinematic';
+ if(f.content!=='none'&&dialogue&&f.content!=='mixed-v1')add('content','"'+STUDIO_CONTENT[f.content]+'" has no characters, but the cast has speakers.',[{label:'Use the narrator',set:{cast:'narrator'}},{label:'Use '+STUDIO_CONTENT['mixed-v1'],set:{content:'mixed-v1'}}]);
+ if(f.content!=='none'&&f.titles===true)add('titles','Titles on top and visual aids use the same space.',[{label:'Untick Titles on top',set:{titles:false}}]);
+ if(f.format!=='vertical-v1'&&f.content==='none')add('format','Landscape and square need a content mode.',[{label:'Keep Vertical',set:{format:'vertical-v1'}},{label:'Use '+STUDIO_CONTENT['mixed-v1'],set:{content:'mixed-v1'}}]);
+ if(f.format!=='vertical-v1'&&f.reels===true)add('reels','Instagram Reels is vertical only.',[{label:'Untick Reels',set:{reels:false}},{label:'Keep Vertical',set:{format:'vertical-v1'}}]);
+ if((f.theme!=='aether-v1'||f.font!=='auto')&&f.content==='none')add('theme','Theme and font style the visual aids; this film has none.',[{label:'Reset theme and font',set:{theme:'aether-v1',font:'auto'}},{label:'Use '+STUDIO_CONTENT['mixed-v1'],set:{content:'mixed-v1'}}]);
+ if(!cine&&f.softShadows===true)add('softShadows','Soft contact shadows are GPU Cinematic only.',[{label:'Switch to GPU Cinematic',set:{backend:'cinematic'}},{label:'Untick Soft contact shadows',set:{softShadows:false}}]);
+ if(!cine&&(f.lights!==STUDIO_DEFAULTS.lights||Object.keys(STUDIO_LOOKS).some(k=>f[k]===false)))add('lights','Lighting and look switches are GPU Cinematic only.',[{label:'Switch to GPU Cinematic',set:{backend:'cinematic'}},{label:'Reset the look',set:{lights:STUDIO_DEFAULTS.lights,materials:true,textures:true,depthOfField:true}}]);
+ const raw=typeof f.visuals==='string'?f.visuals.trim():'';
+ if(raw){
+  let v=null;try{v=JSON.parse(raw);}catch{add('visuals','The Visuals box is not valid JSON.');}
+  if(v!==null&&!Array.isArray(v))add('visuals','The Visuals box needs a JSON list.');
+  if(f.content==='none')add('visuals','Visuals need a content mode.',[{label:'Use '+STUDIO_CONTENT[dialogue?'mixed-v1':'explainer-v1'],set:{content:dialogue?'mixed-v1':'explainer-v1'}}]);
+  if(!(typeof f.script==='string'&&f.script.trim()))add('visuals','Visuals attach to sentences of the script: add the script.');
+  if(Array.isArray(v)&&v.some(x=>x?.scene3d)){
+   if(!cine)add('backend','3D visuals need GPU Cinematic.',[{label:'Switch to GPU Cinematic',set:{backend:'cinematic'}}]);
+   if(!['explainer-v1','typography-v1'].includes(f.content))add('content','3D visuals need a film without characters (Explainer or Typography).',[{label:'Use the narrator and Explainer',set:{cast:'narrator',content:'explainer-v1'}}]);
+  }
+ }
+ return p;
 }
 // Live help under the Script box. Counts what will be spoken (the cleaned script), flags lines the Director would
 // split or reject, and gives length advice. Since Fix A, dialogue films (interview, trio) are as long as their speech
