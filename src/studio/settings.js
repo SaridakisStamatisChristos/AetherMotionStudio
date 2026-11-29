@@ -3,7 +3,7 @@
 // are kept in this browser's localStorage, never on the server. Topic and script are not kept (every film is new).
 // Every value is checked when read back; anything unknown, damaged or from another version falls back to
 // STUDIO_DEFAULTS field by field, so a stored value can never produce a request the form could not. Pure, browser-safe.
-import {STUDIO_CASTS,STUDIO_BACKENDS,STUDIO_DEFAULTS,STUDIO_CONTENT,STUDIO_FORMATS,STUDIO_THEMES,STUDIO_CAPTIONS,STUDIO_SOUND,STUDIO_MUSIC,STUDIO_FONTS} from './director-form.js';
+import {STUDIO_CASTS,STUDIO_BACKENDS,STUDIO_DEFAULTS,STUDIO_LIGHTS,STUDIO_LOOKS,STUDIO_CONTENT,STUDIO_FORMATS,STUDIO_THEMES,STUDIO_CAPTIONS,STUDIO_SOUND,STUDIO_MUSIC,STUDIO_FONTS} from './director-form.js';
 export const SETTINGS_KEY='aethermotion.studio.settings.v1';
 // GPU-10 render limits (Advanced view; owner: adjustable, defaults = the proposed budget 75 % GPU memory, 1 GB RAM free).
 export const SETTINGS_DEFAULTS=Object.freeze({...STUDIO_DEFAULTS,voice:null,staging:true,advanced:false,gpuSharePct:75,ramKeepGB:1,tier:'full'});
@@ -14,6 +14,9 @@ export function checkedSettings(x,voices=[]){
  if(typeof o.cast==='string'&&Object.hasOwn(STUDIO_CASTS,o.cast))s.cast=o.cast;
  if(typeof o.backend==='string'&&Object.hasOwn(STUDIO_BACKENDS,o.backend))s.backend=o.backend;
  if(isBool(o.softShadows))s.softShadows=o.softShadows;
+ // GPU-11 Cinematic look (Advanced view): lighting preset and the three look switches
+ if(typeof o.lights==='string'&&Object.hasOwn(STUDIO_LIGHTS,o.lights))s.lights=o.lights;
+ for(const k of Object.keys(STUDIO_LOOKS))if(isBool(o[k]))s[k]=o[k];
  if(['full','draft'].includes(o.tier))s.tier=o.tier;
  if(Number.isFinite(o.gpuSharePct)&&o.gpuSharePct>=10&&o.gpuSharePct<=95)s.gpuSharePct=o.gpuSharePct;
  if(Number.isFinite(o.ramKeepGB)&&o.ramKeepGB>=0&&o.ramKeepGB<=32)s.ramKeepGB=o.ramKeepGB;

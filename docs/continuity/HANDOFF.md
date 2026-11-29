@@ -1,4 +1,36 @@
-# Forward-only handoff: GPU-10 step 3 TESTED + MEASURED, PR open (2026-11-29)
+# Forward-only handoff: GPU-11 step 1 TESTED, PR open (2026-11-29)
+
+**Start here ("fod continue").** Main is **ae6ac9c** (GPU-10 step 3 PR #87 merged on "merge and continue"; renders deleted). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the GPU-11 step 1 PR** on `feature/gpu-11-studio` (from main ae6ac9c). Not merged.
+
+**Owner plan for GPU-11 (2026-11-29, UI choices, all recommended):**
+1. **Look controls:** "Lights + look switches": Advanced view, GPU Cinematic only. *(step 1, built)*
+2. **Warnings:** "Warn while choosing" with one-click fixes; Generate off until fixed. *(step 1, built)*
+3. **3D visuals:** "Simple picker" in Make a film: choose the kind, the sentence and a few plain fields; the Studio writes the JSON; the JSON box stays. *(step 2)*
+4. **Shot variety:** "Cinematic films only": calm push-ins, gentle side angles, a wide opening, over-the-shoulder questions, never cut at the frame edge; a versioned planner; Classic and Standard films unchanged. *(step 3)*
+5. **GPU-11 exit:** browser click-through and real renders on all three profiles.
+
+**Built in step 1:**
+- src/studio/director-form.js:
+  - `STUDIO_LIGHTS` (the 6 LIGHT_PRESET_IDS) and `STUDIO_LOOKS` (materials, textures, depthOfField);
+  - `cinematicLook`: null at the defaults, so the request is unchanged; otherwise `{...CINEMATIC_DEFAULTS, lights}` minus the switched-off looks, plus occlusion;
+  - `formProblems`: every refusal of directorRequest as {field, message, fixes};
+  - directorRequest now refuses 3D visuals outside Cinematic + Explainer/Typography, the same rule as the Director schema.
+- settings.js remembers the look.
+- studio: Lighting menu and 3 ticks (`adv cinematic-only`), the #formProblems box, Generate disabled while problems remain; the Simple view and other backends always send the defaults.
+
+**Evidence:**
+- `npm test` 669 (668 pass, 0 fail, 1 Windows skip; new tests/gpu11-studio.test.js, 6 tests, incl. a ≈ 27 000-form grid: formProblems empty ⇔ directorRequest accepts, and every fix removes its problem). Digests unchanged.
+- Clicked through in a headless browser on a temporary Studio (port 4191, scratch data): 19 checks (hidden in Simple, warnings and fixes, Night lighting and no depth of field reach the request and the offline plan, Standard sends no look, 3D-visual fix, broken JSON explained, remembered after reload).
+- Planned project: `cinematic {lights:'night-v1', no post}`.
+- No film rendered: the presets and switches were render-verified in GPU-02/GPU-08; GPU-11's exit renders all three profiles.
+
+**Changed:** src/studio/director-form.js, src/studio/settings.js, studio/app.js, studio/index.html, studio/style.css, tests/gpu11-studio.test.js (new), tests/studio-settings.test.js, tests/studio01.test.js; docs CURRENT_STATE, HANDOFF, CAMPAIGN_B, CLAUDE.md, AGENTS.md, NEXT_UNITS, START_CLAUDE.
+
+**Next action for "fod continue":**
+1. If the GPU-11 step 1 PR is open: report it, confirm CI, wait for the merge word.
+2. After the merge: GPU-11 step 2 (3D-visual picker) on `feature/gpu-11-visuals`, following the owner plan above.
+
+**Previous checkpoint, heading as written:** Forward-only handoff: GPU-10 step 3 TESTED + MEASURED, PR open (2026-11-29)
 
 **Start here ("fod continue").** Main is **0c80552** (docs PR #86 merged on the owner's word). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the GPU-10 step 3 PR** on `feature/gpu-10-bench` (from main 0c80552). Not merged.
 
