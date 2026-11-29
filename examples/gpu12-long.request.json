@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "seconds": 180,
+  "language": "en-us",
+  "backend": "three",
+  "profile": "polished",
+  "audience": "curious beginners",
+  "renderProfile": "cinematic-v1",
+  "id": "gpu12-long",
+  "topic": "How the Moon makes tides",
+  "tone": "friendly",
+  "style": "cinematic explainer",
+  "voice": "af_bella",
+  "seed": 25,
+  "content": "explainer-v1",
+  "script": "Twice a day the sea rises and falls. These are the tides, and the Moon causes them. The Moon pulls on the whole Earth, but it pulls hardest on the side facing it. The ocean there bulges toward the Moon. On the far side, the ocean is pulled least, so it bulges too. As the Earth turns, each coast passes through both bulges. That is why most places have two high tides a day. When the Sun and Moon line up, tides are highest. When the Sun and Moon pull at right angles, their pulls partly cancel. Then the tides are smallest, and we call them neap tides. The biggest tides of the month are called spring tides, but they have nothing to do with the season. They come every two weeks, at new Moon and at full Moon. The shape of the coast matters too. In an open ocean the water rises less than a metre. In a long narrow bay the water piles up much higher. In the Bay of Fundy in Canada, the sea can rise about sixteen metres between low and high tide. In the Mediterranean Sea, the difference is often less than half a metre. Tides also slow the Earth down, a tiny bit at a time. Each century the day grows longer by about two thousandths of a second. The same pull is slowly moving the Moon away from us, about four centimetres every year. Long ago the Moon was closer, and the tides were much higher. So every time the sea comes in, it is the Moon, the Sun and the shape of the land working together.",
+  "visuals": [
+    {
+      "at": "The Moon pulls on the whole Earth, but it pulls hardest on the side facing it.",
+      "through": "That is why most places have two high tides a day.",
+      "scene3d": {
+        "version": "sci3d-v1",
+        "kind": "orbit",
+        "preset": "earth-moon",
+        "turns": 1,
+        "size": 1.6
+      }
+    },
+    {
+      "at": "When the Sun and Moon line up, tides are highest.",
+      "scene3d": {
+        "version": "sci3d-v1",
+        "kind": "bars",
+        "unit": "x Moon",
+        "size": 2.2,
+        "values": [
+          {
+            "label": "Moon",
+            "value": 1
+          },
+          {
+            "label": "Sun",
+            "value": 0.46
+          },
+          {
+            "label": "Both in line",
+            "value": 1.46
+          }
+        ]
+      }
+    },
+    {
+      "at": "When the Sun and Moon pull at right angles, their pulls partly cancel.",
+      "through": "Then the tides are smallest, and we call them neap tides.",
+      "scene3d": {
+        "version": "sci3d-v1",
+        "kind": "bars",
+        "unit": "x Moon",
+        "size": 2.2,
+        "values": [
+          {
+            "label": "Moon",
+            "value": 1
+          },
+          {
+            "label": "Sun",
+            "value": 0.46
+          },
+          {
+            "label": "At right angles",
+            "value": 0.54
+          }
+        ]
+      }
+    },
+    {
+      "at": "They come every two weeks, at new Moon and at full Moon.",
+      "scene3d": {
+        "version": "sci3d-v1",
+        "kind": "orbit",
+        "preset": "earth-moon",
+        "turns": 1,
+        "size": 1.6
+      }
+    },
+    {
+      "at": "In an open ocean the water rises less than a metre.",
+      "through": "In the Mediterranean Sea, the difference is often less than half a metre.",
+      "scene3d": {
+        "version": "sci3d-v1",
+        "kind": "bars",
+        "unit": "metres",
+        "size": 2.2,
+        "values": [
+          {
+            "label": "Open ocean",
+            "value": 0.8
+          },
+          {
+            "label": "Bay of Fundy",
+            "value": 16
+          },
+          {
+            "label": "Mediterranean",
+            "value": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "at": "The same pull is slowly moving the Moon away from us, about four centimetres every year.",
+      "through": "Long ago the Moon was closer, and the tides were much higher.",
+      "scene3d": {
+        "version": "sci3d-v1",
+        "kind": "orbit",
+        "preset": "earth-moon",
+        "turns": 1,
+        "size": 1.6
+      }
+    }
+  ]
+}

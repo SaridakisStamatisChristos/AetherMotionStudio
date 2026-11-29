@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "seconds": 60,
+  "language": "en-us",
+  "backend": "three",
+  "profile": "polished",
+  "audience": "curious beginners",
+  "renderProfile": "cinematic-v1",
+  "id": "gpu12-sunset",
+  "topic": "Why is the sunset red?",
+  "tone": "warm",
+  "style": "interview",
+  "voice": "af_bella",
+  "seed": 21,
+  "dialogue": {
+    "style": "interview",
+    "speakers": [
+      {
+        "id": "host",
+        "name": "Student",
+        "voice": "af_bella",
+        "language": "en-us",
+        "character": "student"
+      },
+      {
+        "id": "guest",
+        "name": "Scientist",
+        "voice": "am_michael",
+        "language": "en-us",
+        "character": "scientist"
+      }
+    ]
+  },
+  "script": "Why does the sky turn red at sunset? It is the same sunlight as at noon, but it takes a longer path through the air. Why does a longer path change the colour? Air scatters blue light much more than red. Over a long path, most of the blue is scattered away. So the red light is what is left? Yes. The red and orange light still reach your eyes. Then why is the sky blue at noon? Because that scattered blue light comes to us from every direction."
+}

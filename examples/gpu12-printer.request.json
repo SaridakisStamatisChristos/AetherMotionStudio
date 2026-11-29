@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "seconds": 60,
+  "language": "en-us",
+  "backend": "three",
+  "profile": "polished",
+  "audience": "curious beginners",
+  "renderProfile": "cinematic-v1",
+  "id": "gpu12-printer",
+  "topic": "How a 3D printer builds a part",
+  "tone": "clear",
+  "style": "product explainer",
+  "voice": "am_michael",
+  "seed": 24,
+  "content": "mixed-v1",
+  "script": "A 3D printer builds a part one thin layer at a time. First, a computer slices the design into hundreds of flat layers. The printer heats a plastic thread until it melts. A nozzle moves across the bed and draws the first layer. The bed lowers a little, and the next layer goes on top. Each layer sticks to the one below it. After a few hours, the layers form a solid part. No mould is needed, so every part can be different."
+}

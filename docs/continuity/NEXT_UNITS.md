@@ -3,7 +3,7 @@
 ## Current: Campaign B — GPU-First Cinematic Expansion (directive supplied 2026-11-27)
 GPU-00 … GPU-12 in order. Requirements: [CAMPAIGN_B_DIRECTIVE.md](CAMPAIGN_B_DIRECTIVE.md). Status, FOD plan and owner decisions: [CAMPAIGN_B.md](CAMPAIGN_B.md), the single status authority; this file only indexes it.
 - Merged: GPU-00 (ADR-001 accepted), GPU-01 materials, FIX-RS, GPU-02 lighting, GPU-03 textures, FIX-NR, GPU-04 GLB, GPU-05 characters, GPU-06 mouths and skeleton, GPU-07 rooms (2026-11-27…28).
-- GPU-10 complete (PR #87). GPU-11 steps 1–2 merged (#88, #89); memory audit done; step 3 (Cinematic shot variety `variety-v1` + GPU-11 exit renders) PR open; then GPU-12. GPU-08, GPU-09 and GPU-10 steps 1–2 are merged (PRs #81–#85).
+- GPU-10 complete (PR #87). GPU-11 complete (#88, #89, #91). GPU-12 step 1 (showcase films) PR open; then step 2 (gates, docs, release). GPU-08, GPU-09 and GPU-10 steps 1–2 are merged (PRs #81–#85).
 - The earlier "GEN-16 Three cinematic profile" proposal is absorbed into Campaign B (GPU-01/02/08).
 
 ## Completed: Campaign A — Universal Dual-Backend Finalization (2026-11-26 … 27)
