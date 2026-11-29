@@ -14,6 +14,7 @@ import {webSha256} from '/src/core/media.js';
 import {formatOf} from '/src/core/formats.js';
 import {finishedSummary,reelsSummary,rendererLine} from '/src/studio/finished.js';
 import {SETTINGS_KEY,SETTINGS_DEFAULTS,readSettings,writeSettings} from '/src/studio/settings.js';
+import {PICKER_KINDS,scriptSentences,pickerVisual,addVisual,removeVisual,listVisuals} from '/src/studio/visual-picker.js';
 import {jobProgress,formatSeconds} from '/src/studio/progress.js';
 const languageOf=voice=>voice.startsWith('b')?'en-gb':'en-us';
 const $=id=>document.getElementById(id),state={project:null,revision:null,savedId:null,dirty:true,shot:0,frame:0,playing:false,preview:null,prepared:null,three:null,job:null,catalog:null,lastFrame:0,timer:null,drawEpoch:0};
@@ -89,7 +90,10 @@ async function paint(){
  const active=p.scene.version===2?p.scene.shots[p.timeline.shots.findIndex(s=>frame<s.endFrame)]:null;
  try{
   if(active?.backend==='three'&&!state.three){
-   const {createThreeBackend}=await import('/src/visual/three-backend.js');if(epoch!==state.drawEpoch)return;state.three=createThreeBackend();
+   const {createThreeBackend}=await import('/src/visual/three-backend.js');if(epoch!==state.drawEpoch)return;
+   // GPU-11 step 2 repair: the preview gets the film's render profile like the native render (src/index.jsx); with no
+   // options a Cinematic film previewed as GPU Standard and a film with 3D visuals failed to preview.
+   const {threeOptions}=await import('/src/core/render-profiles.js');if(epoch!==state.drawEpoch)return;state.three=createThreeBackend(threeOptions(p.scene));
    // DUAL-07 audit repair: name the preview's own WebGL adapter (it may differ from the native render's)
    const ad=state.three.adapter();state.previewGl=ad.renderer+(ad.source==='masked'?' (masked by the browser)':'');
   }
@@ -181,6 +185,21 @@ function showProblems(){const list=formProblems(directorForm()),box=$('formProbl
  for(const x of list){const row=document.createElement('p');row.dataset.field=x.field;row.textContent=x.message+' ';
   for(const f of x.fixes){const b=document.createElement('button');b.type='button';b.textContent=f.label;b.onclick=()=>{for(const [k,v] of Object.entries(f.set)){const el=$(FORM_FIELDS[k]);if(el.type==='checkbox')el.checked=v;else el.value=v;}cinematicOnly();scriptInfo();status('Fixed: '+f.label+'.');};row.append(b);}
   box.append(row);}}
+// GPU-11 step 2 (owner "Simple picker"): 3D visuals without JSON. The picker writes into the Visuals box (Advanced view)
+// and lists what the box holds in plain words; src/studio/visual-picker.js checks every visual with the Director's rule.
+function pickFields(){const k=PICKER_KINDS[$('pickKind').value],box=$('pickFields');box.replaceChildren();
+ for(const f of k.fields){const l=document.createElement('label');l.textContent=f.label;let el;
+  if(f.type==='select'){el=document.createElement('select');fill(el,Object.entries(f.options));}
+  else{el=document.createElement(f.type==='lines'?'textarea':'input');if(f.type==='lines')el.rows=4;el.placeholder=f.placeholder??'';}
+  el.id='pick_'+f.id;l.append(el);box.append(l);}}
+// "Stays until" offers only the chosen sentence and later ones, so the two can never be out of order.
+function pickSentences(){const s=scriptSentences($('script').value),cut=x=>[x,x.length>70?x.slice(0,69)+'…':x];
+ const at=$('pickAt'),keepAt=at.value;fill(at,s.length?s.map(cut):[['','(write the script first)']]);if(s.includes(keepAt))at.value=keepAt;
+ const th=$('pickThrough'),keep=th.value,later=s.slice(Math.max(0,s.indexOf(at.value))+1);fill(th,[['','(only this sentence)'],...later.map(cut)]);if(later.includes(keep))th.value=keep;}
+function visualList(){const box=$('visual3dList');box.replaceChildren();
+ for(const v of listVisuals($('directVisuals').value)){const row=document.createElement('p'),t=document.createElement('span'),b=document.createElement('button');
+  t.textContent=(v.index+1)+'. '+v.summary;b.type='button';b.textContent='Remove';b.dataset.remove=String(v.index);
+  b.onclick=action(()=>{$('directVisuals').value=removeVisual($('directVisuals').value,v.index);visualList();showProblems();status('Visual '+(v.index+1)+' removed.');});row.append(t,b);box.append(row);}}
 function directorForm(){return {id:'film-'+Date.now().toString(36),topic:$('topic').value,script:$('script').value,seconds:Number($('seconds').value),cast:$('directCast').value,backend:$('directBackend').value,softShadows:softShadows(),...lookFields(),profile:$('directProfile').value,voice:$('directVoice').value,staging:$('directStaging').checked,reels:$('directReels').checked,speakerNames:$('directNames').checked,titles:$('directTitles').checked,content:$('directContent').value,format:$('directFormat').value,theme:$('directTheme').value,captionStyle:$('directCaptions').value,soundtrack:$('directSound').value,music:$('directMusic').value,font:$('directFont').value,visuals:$('directVisuals').value};}
 // Owner: "give a list of advice … so whoever uses it could be able to choose": length choices under the count. "Use N s"
 // sets Seconds; "Keep" closes the choice for this script and length; "Shorten" is a hint (the script is the owner's).
@@ -191,9 +210,14 @@ function lengthChoices(h){const box=$('lengthChoices'),key=h.words+'/'+$('second
   b.onclick=()=>{if(c.id==='seconds'){$('seconds').value=String(c.seconds);keptLength=null;status('Seconds set to '+c.seconds+'.');}else{keptLength=key;status('Keeping '+$('seconds').value+' s.');}scriptInfo();};box.append(b);}}
 function scriptInfo(){rememberSettings();const cast=$('directCast').value,h=scriptHelp($('script').value,$('seconds').value,cast,$('directContent').value);$('scriptCount').textContent=h.summary;$('scriptCount').className=h.verdict==='ok'||h.verdict==='empty'?'muted':'warn';lengthChoices(h);$('scriptTurns').textContent=h.turns;const narrator=cast==='narrator';$('directVoice').disabled=$('directStaging').disabled=!narrator;for(const el of document.querySelectorAll('.narrator-only'))el.hidden=!narrator;
  try{$('scriptPrompt').value=scriptPrompt({topic:$('topic').value,seconds:Number($('seconds').value),cast,format:$('directFormat').value,content:$('directContent').value});}catch(e){$('scriptPrompt').value='Set the seconds (6–300) to get the prompt. '+e.message;}
- showProblems();}
+ pickSentences();visualList();showProblems();}
 fill($('directCast'),Object.entries(STUDIO_CASTS).map(([id,c])=>[id,c.label]));$('directCast').value=STUDIO_DEFAULTS.cast;
 fill($('directLights'),Object.entries(STUDIO_LIGHTS));$('directLights').value=STUDIO_DEFAULTS.lights;
+fill($('pickKind'),Object.entries(PICKER_KINDS).map(([k,x])=>[k,x.label]));pickFields();$('pickKind').onchange=pickFields;$('pickAt').onchange=pickSentences;
+$('pickAdd').onclick=action(()=>{const k=$('pickKind').value,fields=Object.fromEntries(PICKER_KINDS[k].fields.map(f=>[f.id,$('pick_'+f.id).value]));
+ const v=pickerVisual({kind:k,fields,at:$('pickAt').value,through:$('pickThrough').value,script:$('script').value});
+ $('directVisuals').value=addVisual($('directVisuals').value,v,$('script').value);visualList();showProblems();status('3D visual added: '+PICKER_KINDS[k].label+'.');});
+$('directVisuals').addEventListener('input',visualList);
 // DUAL-07 choices (labels from src/studio/director-form.js; remembered like the other choices)
 for(const [k,table] of [['content',STUDIO_CONTENT],['format',STUDIO_FORMATS],['theme',STUDIO_THEMES],['captionStyle',STUDIO_CAPTIONS],['soundtrack',STUDIO_SOUND],['music',STUDIO_MUSIC],['font',STUDIO_FONTS]]){const el=$({content:'directContent',format:'directFormat',theme:'directTheme',captionStyle:'directCaptions',soundtrack:'directSound',music:'directMusic',font:'directFont'}[k]);fill(el,Object.entries(table));el.value=STUDIO_DEFAULTS[k];el.onchange=k==='content'||k==='format'?scriptInfo:rememberSettings;}
 async function mediaLibrary(){const box=$('mediaLibrary');try{const r=await fetch('/api/media'),x=await r.json();if(!r.ok)throw Error(x.error??'HTTP '+r.status);box.replaceChildren(...(x.media.length?x.media.map(m=>Object.assign(document.createElement('div'),{textContent:m.id+' · '+m.format+' '+m.width+'×'+m.height+' · '+m.licence+(m.attribution?' · '+m.attribution:''),title:m.source})):[Object.assign(document.createElement('span'),{textContent:'No pictures yet.'})]));}catch(e){box.textContent='Picture library unavailable: '+e.message;}}

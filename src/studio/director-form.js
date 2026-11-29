@@ -91,6 +91,7 @@ export function directorRequest(form){
   // GPU-11: the Director's 3D-visual rule (src/director/schema.js), refused here already with the fix to make.
   if(v.some(x=>x?.scene3d)){if(!cine)bad('3D visuals need the backend "'+STUDIO_BACKENDS.cinematic+'": choose it, or remove the 3D visuals');
    if(!['explainer-v1','typography-v1'].includes(content))bad('3D visuals need the content "'+STUDIO_CONTENT['explainer-v1']+'" or "'+STUDIO_CONTENT['typography-v1']+'" (no characters): choose one, or remove the 3D visuals');}
+  const clash=visualOverlap(v,script);if(clash)bad(clash.message+' Choose other sentences, or remove visual '+(clash.index+1));
   q.visuals=v;}
  // speech defaults: names hidden for dialogue unless ticked; content modes fitted and mastered (same rule as produce.mjs)
  if((cast.dialogue&&form.speakerNames===false)||q.content)q.speech=requestSpeech(q,{speakerNames:form.speakerNames===true});
@@ -99,6 +100,24 @@ export function directorRequest(form){
  // the render button always added), so its duration semantics do not change. Dialogue casts get theirs from the Director.
  else if(!cast.dialogue&&(q.captionStyle!==undefined||q.soundtrack!==undefined||q.music!==undefined))q.speech=requestSpeech(q);
  return q;
+}
+// GPU-11 step 2: the sentences of a script as the Director reads them (one sentence per line; long lines split at . ? !).
+export function scriptSentences(script){
+ const t=typeof script==='string'&&script.trim()?cleanScript(script).script:'';
+ return t?t.split(/\n+/).flatMap(l=>l.split(/(?<=[.!?]["')\]]?)\s+/)).map(s=>s.trim()).filter(Boolean):[];
+}
+// One visual per shot (the Director's rule): visuals whose at … through name whole sentences must not share one, and
+// one visual spans at most 8. Returns null, or {index, other?, message} for the first clash. Visuals that quote part
+// of a sentence are left to the Director, which checks them by spoken phrase.
+export const MAX_VISUAL_SENTENCES=8;
+export function visualOverlap(visuals,script){
+ const S=scriptSentences(script),spans=[];
+ (Array.isArray(visuals)?visuals:[]).forEach((v,index)=>{const from=S.indexOf(v?.at);if(from<0)return;const to=v.through===undefined?from:S.indexOf(v.through);if(to<from)return;spans.push({index,from,to});});
+ for(const s of spans)if(s.to-s.from+1>MAX_VISUAL_SENTENCES)return {index:s.index,message:'Visual '+(s.index+1)+' stays for '+(s.to-s.from+1)+' sentences; at most '+MAX_VISUAL_SENTENCES+' fit one shot.'};
+ const sorted=[...spans].sort((a,b)=>a.from-b.from||a.index-b.index);
+ for(let k=1;k<sorted.length;k++)if(sorted[k].from<=sorted[k-1].to){const [a,b]=[sorted[k-1],sorted[k]].sort((x,y)=>x.index-y.index);
+  return {index:b.index,other:a.index,message:'Visuals '+(a.index+1)+' and '+(b.index+1)+' share the sentence "'+S[sorted[k].from].slice(0,60)+'"; one visual per shot.'};}
+ return null;
 }
 // GPU-11: the Cinematic look of the form, or null when every control is at its default (the Director then applies
 // CINEMATIC_DEFAULTS itself, exactly as before). Look controls away from their defaults need GPU Cinematic.
@@ -133,6 +152,8 @@ export function formProblems(form){
   if(v!==null&&!Array.isArray(v))add('visuals','The Visuals box needs a JSON list.');
   if(f.content==='none')add('visuals','Visuals need a content mode.',[{label:'Use '+STUDIO_CONTENT[dialogue?'mixed-v1':'explainer-v1'],set:{content:dialogue?'mixed-v1':'explainer-v1'}}]);
   if(!(typeof f.script==='string'&&f.script.trim()))add('visuals','Visuals attach to sentences of the script: add the script.');
+  const clash=Array.isArray(v)&&typeof f.script==='string'&&f.script.trim()?visualOverlap(v,f.script):null;
+  if(clash){const rest=v.filter((_,k)=>k!==clash.index);add('visuals',clash.message,[{label:'Remove visual '+(clash.index+1),set:{visuals:rest.length?JSON.stringify(rest,null,1):''}}]);}
   if(Array.isArray(v)&&v.some(x=>x?.scene3d)){
    if(!cine)add('backend','3D visuals need GPU Cinematic.',[{label:'Switch to GPU Cinematic',set:{backend:'cinematic'}}]);
    if(!['explainer-v1','typography-v1'].includes(f.content))add('content','3D visuals need a film without characters (Explainer or Typography).',[{label:'Use the narrator and Explainer',set:{cast:'narrator',content:'explainer-v1'}}]);

@@ -1,4 +1,30 @@
-# Forward-only handoff: GPU-11 step 1 TESTED, PR open (2026-11-29)
+# Forward-only handoff: GPU-11 step 2 TESTED + RENDERED, PR open (2026-11-29)
+
+**Start here ("fod continue").** Main is **12eac1a** (GPU-11 step 1 PR #88 merged on "merge and continue"). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the GPU-11 step 2 PR** on `feature/gpu-11-visuals` (from main 12eac1a). Not merged.
+
+**Built (owner "Simple picker"):**
+- **"5 · 3D visuals" in Make a film** (both views, shown for GPU Cinematic):
+  - kind (orbits, molecule, maths surface, 3D bars, network);
+  - "Appears at" and "Stays until" sentences of the script ("Stays until" offers only later sentences);
+  - plain fields: presets from the GPU-09 tables, bars as "name = value", networks as "A - B";
+  - "Add 3D visual" writes the Visuals list (the JSON box stays for experts); a plain-words list with Remove.
+- src/studio/visual-picker.js: PICKER_KINDS, pickerScene3d (validated by validateScene3d), pickerVisual, addVisual / removeVisual / listVisuals. A broken JSON box is never overwritten.
+- **One visual per shot:** src/studio/director-form.js `scriptSentences` and `visualOverlap` (shared sentences, ≤ 8 sentences per visual). Picker refuses; formProblems warns with "Remove visual N"; directorRequest refuses. Found in the click-through: the Director refused an overlapping pair only after Generate.
+- **Repair (found in the click-through, since GPU-09):** the Studio preview created the Three renderer without options, so Cinematic films previewed as Standard and any 3D-visual film failed ("scene3d needs renderProfile cinematic-v1"). Now `createThreeBackend(threeOptions(p.scene))`, as src/index.jsx.
+
+**Evidence:**
+- `npm test` 677 (676 pass, 0 fail, 1 Windows skip; new tests/gpu11-visuals.test.js: kinds, plain-word negatives, placement, list, overlap, end to end through directorRequest → request → direct() for all 5 kinds, page wiring). Digests unchanged.
+- Clicked through in a headless browser (temporary Studio, port 4192): 21 checks, including the overlap refusal, Remove, the JSON box in Advanced, the cast warning fix, Generate and the preview drawing the 3D-visual film.
+- **Film gpu11-picker** (request built by the picker: orbit, network, bars; narrator, Explainer, GPU Cinematic): 843 frames, 28.1 s, PASS, QUALITY errors 0, frame_glitch clean, vulkan RTX 4060. RP-06 stopped it at 8 and then 2 tabs (2.6 GB RAM free with the owner's programs open); rendered with the offered 1 tab. Agent stills: all three visuals drawn correctly (network labels close, known open item).
+
+**Changed:** src/studio/visual-picker.js (new), src/studio/director-form.js, studio/app.js, studio/index.html, studio/style.css, tests/gpu11-visuals.test.js (new); docs.
+
+**Next action for "fod continue":**
+1. If the GPU-11 step 2 PR is open: report it, confirm CI, wait for the merge word.
+2. After the merge: delete renders (out/gpu11-picker-*, out/gpu11-picker.log, public/audio gpu11-*).
+3. Then GPU-11 step 3 (Cinematic-only shot variety: calm push-ins, gentle side angles, wide opening, over-the-shoulder questions; versioned planner; Classic/Standard unchanged; GPU-11 exit renders on all three profiles).
+
+**Previous checkpoint, heading as written:** Forward-only handoff: GPU-11 step 1 TESTED, PR open (2026-11-29)
 
 **Start here ("fod continue").** Main is **ae6ac9c** (GPU-10 step 3 PR #87 merged on "merge and continue"; renders deleted). Tag `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the GPU-11 step 1 PR** on `feature/gpu-11-studio` (from main ae6ac9c). Not merged.
 
