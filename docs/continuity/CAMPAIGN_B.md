@@ -2,6 +2,8 @@
 
 **Successor checkpoint (2026-12-01):** Campaign B remains complete/tagged. Main 43573eb includes aids-v2 PR #95. Owner-authorized follow-up on `feature/lemo-opuscar-integration`: pinned optional LEMO toolkit, private local reference library, local Kokoro, first `lemo-bauhaus-v1` adaptation. Native pair lemo01-area-r3 succeeded (630 frames / 21 s each, one speech preparation, 0 errors/0 warnings, clean glitches). Shared 2D picture is explicitly declared; original 3D comparison gates preserved. See [contract and evidence](../integrations/LEMO_OPUSCAR.md). Owner review/merge pending; no new Campaign B milestone or automatic native CI.
 
+Successor review record: code 5896187, PR #96 open; test-only CI 46609544712 succeeded. Local: 699 JS pass + 1 Windows skip, 88 Python pass. No merge or further render authorized.
+
 **Requirements:** [CAMPAIGN_B_DIRECTIVE.md](CAMPAIGN_B_DIRECTIVE.md), stored verbatim (owner's master directive v1.0, dated 2026-11-26, received 2026-11-27; sha256 of the file as received 91772ac73a4c1bb85b1736e6124875bdf9c86d5c1a829a0a077b95b985218eb3, 19,073 bytes). This file holds only **status, decisions, the FOD plan and evidence pointers**. If the two disagree, the directive and the owner's latest word win; record the correction here.
 
 **Authorization (owner, 2026-11-27):** after Campaign A was merged and tagged, the owner supplied the directive: "this is the plan. i want you to update claude.md, agents md, and any relevant files and also make the plan with fod principles so i will start in a new session." The campaign may start at GPU-00 in a new session.

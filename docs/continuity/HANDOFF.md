@@ -2,6 +2,8 @@
 
 **Current:** `feature/lemo-opuscar-integration`, from clean main **43573eb** (aids-v2 PR #95 already merged, main CI 46281439917 green). Older merge instructions below are historical. Tags unchanged. Owner authorized the dependency and one style adaptation; no merge/tag/release.
 
+**Review checkpoint:** code **5896187**, [PR #96](https://github.com/SaridakisStamatisChristos/AetherMotionStudio/pull/96) open, unmerged. Test-only [CI 46609544712](https://github.com/SaridakisStamatisChristos/AetherMotionStudio/actions/runs/46609544712) succeeded on that code commit. This final checkpoint commit changes documentation only; no native re-render.
+
 **Completed:** pinned optional external source in lemo-lock.json; no full repo copy or upstream installer. Existing Three 0.180.0 and numpy/scipy/soundfile pins shared, no second browser or online narration. All 99 guides accessible in an ignored cache. Four code helpers/probes plus 14 reproducible sound effects; real opt-in Bauhaus Shapes composition and sound cues. See [LEMO_OPUSCAR.md](../integrations/LEMO_OPUSCAR.md) for schema, setup, source/licence records and exact evidence.
 
 **Video ready for owner review:** `out/lemo01-area-r3-{cpu,three}-original/film.mp4`, 1080x1920, exactly 21 s / 630 frames each. `out/lemo01-area-r3-production/production.json`: succeeded; one shared speech preparation, two native renders, identical measured timeline/audio/caption inputs, 0 errors / 0 warnings, clean frame_glitch scans. A flat style on the declared shared compose-v2 overlay, with native backend provenance; no GPU geometry/performance claim. Agent still inspection done; owner review pending.
