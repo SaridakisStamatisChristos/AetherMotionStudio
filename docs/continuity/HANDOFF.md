@@ -1,4 +1,22 @@
-# Forward-only handoff: aids-v2 (no repeated sentence in aids) TESTED, PR open (2026-11-29)
+# Forward-only handoff: LEMO toolkit + Bauhaus demo (2026-12-01)
+
+**Current:** `feature/lemo-opuscar-integration`, from clean main **43573eb** (aids-v2 PR #95 already merged, main CI 46281439917 green). Older merge instructions below are historical. Tags unchanged. Owner authorized the dependency and one style adaptation; no merge/tag/release.
+
+**Completed:** pinned optional external source in lemo-lock.json; no full repo copy or upstream installer. Existing Three 0.180.0 and numpy/scipy/soundfile pins shared, no second browser or online narration. All 99 guides accessible in an ignored cache. Four code helpers/probes plus 14 reproducible sound effects; real opt-in Bauhaus Shapes composition and sound cues. See [LEMO_OPUSCAR.md](../integrations/LEMO_OPUSCAR.md) for schema, setup, source/licence records and exact evidence.
+
+**Video ready for owner review:** `out/lemo01-area-r3-{cpu,three}-original/film.mp4`, 1080x1920, exactly 21 s / 630 frames each. `out/lemo01-area-r3-production/production.json`: succeeded; one shared speech preparation, two native renders, identical measured timeline/audio/caption inputs, 0 errors / 0 warnings, clean frame_glitch scans. A flat style on the declared shared compose-v2 overlay, with native backend provenance; no GPU geometry/performance claim. Agent still inspection done; owner review pending.
+
+**Recovered failures:** r1 RP-06 stop before preparation. Used one tab and reported process-local budget override. r2 both films valid but caption-reading warnings and legacy comparison incorrectly expected flat overlay pictures to differ. r3 uses readable captions and explicit narrowly guarded `--shared-2d` comparison. Original comparison assertions remain binding in legacy modes. Keep these records; do not re-render the pair for status updates.
+
+**Validation:** durable totals and hashes in [LEMO_OPUSCAR_EVIDENCE.json](../integrations/LEMO_OPUSCAR_EVIDENCE.json). Legacy digests unchanged; full native matrix not run. Automatic CI remains test-only. New negative cases cover source integrity/download bounds, safe cache paths, pin drift, quantity areas/scale, hidden-world refusal, SFX allowlists/no truncation and comparison mode separation.
+
+**Final local tests:** 700 JS (699 pass, 1 existing Windows skip), 88 Python pass, 28 Python syntax checks, nine-pair protocol plan, clean npm/pip checks and unchanged legacy digests. No full-matrix or benchmark claim.
+
+**Next:** PR/owner review; owner watches the linked videos. Do not merge without the owner's word. No further style, Studio-default or renderer changes inferred. Generated media remains ignored and is retained for review; apply the standing cleanup rule only after a merge.
+
+---
+
+# Historical handoff: aids-v2 (no repeated sentence in aids) TESTED, PR open (2026-11-29)
 
 **Start here ("fod continue").** Main is **b7a2884** (docs PR #94 merged). Tags `v2.0-gpu-cinematic` → 56a1d94 and `v1.2-dual-backend-final` → 2cb82ef, untouched. **Open: the aids-v2 PR** on `feature/aids-no-repeat`; the owner already said "after that merge", so merge once CI passes.
 

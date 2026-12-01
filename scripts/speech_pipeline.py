@@ -17,6 +17,9 @@ R=RATE
 
 def compile_speech(scene,out,root,model_dir,kokoro):
     c=scene['speech'];out=Path(out);requested=target=c['targetFrames'];shots=scene['shots'];fit=c.get('fit','none')
+    if any(x['type'].startswith('lemo-') for x in c['cues']):
+        import lemo_sfx
+        lemo_sfx.load_sfx(root)  # fail before synthesis when this optional pinned dependency is absent or altered
     # POLISH-03 opt-ins: speech.placement ('center' default | 'lead') and speech.mix.master ('mix-v2'): every phrase of
     # every speaker levelled to one RMS, loudness mastered, then the configured mix.peak still enforced.
     placement=c.get('placement','center');mastered=c['mix'].get('master')==audio_master.PROFILE
@@ -102,6 +105,11 @@ def compile_speech(scene,out,root,model_dir,kokoro):
     for x in c['cues']:
         s=by_id[x['shot']]
         a=s['startFrame']*SPF if x['anchor']=='shot-start' else s['segments'][x['phrase']]['startSample' if x['anchor']=='speech-start' else 'endSample']
+        if x['type'].startswith('lemo-'):
+            v,source=lemo_sfx.fitted_effect(x['type'][5:],int(s['endFrame']*SPF-a),root)
+            n=len(v);sfx[a:a+n]+=v*.12*x['gain']
+            cue_report.append({**x,'startSample':a,'endSample':a+n,'source':source})
+            continue
         duration={'tick':.12,'chime':.46,'whoosh':.32}[x['type']];n=min(int(duration*R),s['endFrame']*SPF-a)
         if n<=0:raise ValueError('audio cue has no samples')
         local=np.arange(n,dtype=np.float32)/R

@@ -16,6 +16,7 @@ import {layoutEquation,layoutPlot,layoutGraph,layoutArray} from './diagrams.js';
 import {layoutChart,layoutTimeline,layoutFlow,layoutCompare,parseCsv,chartNumber} from './charts.js';
 import {MEDIA_ID,MEDIA_FORMATS,validateSource} from './media.js';
 import {FORMATS,FORMAT_IDS,DEFAULT_FORMAT} from './formats.js';
+import {BAUHAUS,BAUHAUS_TYPES,BAUHAUS_TONES,validateQuantity} from './lemo-bauhaus.js';
 export const COMPOSE_VERSION='compose-v1',COMPOSE_V2='compose-v2',COMPOSE_VERSIONS=Object.freeze([COMPOSE_VERSION,COMPOSE_V2]);
 export const REGIONS=Object.freeze({
  // the clean top of a 9:16 frame: above characters' heads at the medium framings the Director uses
@@ -53,7 +54,8 @@ export const THEMES=Object.freeze({
   accent:Object.freeze({fill:'#000000',edge:'#5fe8ff',text:'#ffffff',sub:'#e8e8e8',mark:'#5fe8ff'}),
   warm:Object.freeze({fill:'#000000',edge:'#ffb347',text:'#ffffff',sub:'#e8e8e8',mark:'#ffb347'}),
   cool:Object.freeze({fill:'#000000',edge:'#b9c3ff',text:'#ffffff',sub:'#e8e8e8',mark:'#b9c3ff'})
- })
+ }),
+ [BAUHAUS]:BAUHAUS_TONES
 });
 // Font sizes (logical px) tried from largest to smallest; line height = 1.22 × size; inner padding per type.
 export const TEXT=Object.freeze({
@@ -223,15 +225,18 @@ export function layoutComposition(c,p='composition',opts={}){
  if(v2&&c.theme!==undefined&&!Object.hasOwn(THEMES,c.theme))fail(p+'.theme','one of '+Object.keys(THEMES).join(', ')+' required');
  if(v2&&c.font!==undefined&&!FONTS.includes(c.font))fail(p+'.font','one of '+FONTS.join(', ')+' required');
  const region=fmt===DEFAULT_FORMAT?REGIONS[c.region]:FORMATS[fmt].regions[c.region],ids=new Map(),out=[],tones=THEMES[c.theme??'aether-v1'];
+ const bauhaus=v2&&c.theme===BAUHAUS;
+ if(bauhaus&&c.region!=='full')fail(p+'.region','lemo-bauhaus-v1 requires full');
  const phraseOk=(k,qq)=>{if(!Number.isSafeInteger(k)||k<0||k>=(opts.phrases??64))fail(qq,'a narration phrase index of this shot (0–'+((opts.phrases??64)-1)+') required');};
  for(const [i,x] of c.items.entries()){
   const q=p+'.items['+i+']';
   if(!x||typeof x!=='object'||Array.isArray(x))fail(q,'object required');
+  if(bauhaus&&!BAUHAUS_TYPES.includes(x.type))fail(q+'.type','lemo-bauhaus-v1 supports '+BAUHAUS_TYPES.join(', '));
   const allowed={background:['tone'],title:['text','tone'],card:['text','body','tone'],label:['text','tone'],callout:['text','to','tone'],arrow:['from','to','tone'],shape:['shape','tone'],
    ...(v2?{quote:['text','cite','tone'],bullets:['lines','phrases','tone'],counter:['from','to','decimals','group','prefix','suffix','text','tone'],kinetic:['text','tone'],equation:['tex','compiled','check','tone'],plot:['x','y','equal','grid','axes','xLabel','yLabel','shapes','clip','phrases','tone'],graph:['nodes','edges','directed','steps','algorithm','phrases','tone'],array:['values','steps','algorithm','phrases','tone'],chart:['kind','categories','series','csv','x','y','unit','xUnit','yLabel','xLabel','valueLabels','highlight','annotations','steps','phrases','tone'],timeline:['events','phrases','tone'],flow:['nodes','direction','phrases','tone'],compare:['cards','phrases','tone'],image:['media','source','fit','crop','focus','move','alt','caption','plate','under','tone']}:{})}[x.type];
   if(!allowed)fail(q+'.type','one of '+(v2?TYPES_V2:TYPES).join(', ')+' required');
   const textual=!['background','arrow','shape','image'].includes(x.type);
-  const extra=v2?['phrase',...(textual?['font','weight','align','emphasis']:x.type==='image'?['font','weight']:[])]:[];
+  const extra=v2?['phrase',...(textual?['font','weight','align','emphasis']:x.type==='image'?['font','weight']:[]),...(bauhaus&&x.type==='shape'?['quantity']:[])]:[];
   for(const k of Object.keys(x))if(!['id','type','box','start','end','reveal',...allowed,...extra,...(v2?['formats']:[])].includes(k))fail(q+'.'+k,'unknown field for '+x.type);
   // DUAL-06 per-format reflow by the author: formats:{'landscape-v1':{box:[…]}, …} replaces the box in that format only.
   if(x.formats!==undefined){if(!x.formats||typeof x.formats!=='object'||Array.isArray(x.formats))fail(q+'.formats','{"<format>":{box:[x,y,w,h]}} required');for(const [k,o] of Object.entries(x.formats)){if(!FORMAT_IDS.includes(k))fail(q+'.formats.'+k,'unknown format ('+FORMAT_IDS.join(', ')+')');if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).length!==1||!Object.hasOwn(o,'box'))fail(q+'.formats.'+k,'{box:[x,y,w,h]} required');if(x.type==='arrow')fail(q+'.formats','arrows use from and to');}}
@@ -263,6 +268,8 @@ export function layoutComposition(c,p='composition',opts={}){
    if(x.decimals!==undefined&&(!Number.isSafeInteger(x.decimals)||x.decimals<0||x.decimals>3))fail(q+'.decimals','0–3 required');if(x.group!==undefined&&typeof x.group!=='boolean')fail(q+'.group','true or false required');
    for(const k of ['prefix','suffix'])if(x[k]!==undefined){bad(x[k],q+'.'+k);if(x[k].length>12)fail(q+'.'+k,'at most 12 characters');}}
   if(x.type==='shape'&&!SHAPES.includes(x.shape))fail(q+'.shape','one of '+SHAPES.join(', ')+' required');
+  if(bauhaus&&x.type==='shape'&&!['circle','rect'].includes(x.shape))fail(q+'.shape','lemo-bauhaus-v1 supports circle or rect');
+  if(x.quantity!==undefined)validateQuantity(x.quantity,q+'.quantity');
   const b=box?px(region,box):null;
   if(b&&x.type!=='background'&&(b.w<24||b.h<24))fail(q+'.box','at least 24×24 px');
   // fonts: compose-v1 is Arial Bold (no coverage check, as accepted in DUAL-01); compose-v2 checks every character
@@ -286,8 +293,14 @@ export function layoutComposition(c,p='composition',opts={}){
    const endOf=(v,k)=>{if(typeof v==='string'){const t=ids.get(v);if(!t||!t.box||t.type==='background')fail(q+'.'+k,'an earlier boxed item ID or [x,y] required');if(!windowsMeet(t,{start,end}))fail(q+'.'+k,'target is not on screen during the arrow');return {ref:v};}point(v,q+'.'+k);return {at:[region.x+v[0]*region.w,region.y+v[1]*region.h]};};
    item.from=endOf(x.from,'from');item.to=endOf(x.to,'to');if(x.from===x.to&&typeof x.from==='string')fail(q,'arrow needs two different ends');
   }
+  if(x.quantity!==undefined)item.quantity={...x.quantity};
+  if(bauhaus&&x.type==='shape')item.shape=x.shape;
   ids.set(x.id,item);out.push(item);
  }
+ if(bauhaus){const quantities=out.filter(x=>x.quantity);if(quantities.length>1){
+  const first=quantities[0],diameter=Math.min(first.box.w,first.box.h);
+  for(const x of quantities.slice(1))if(x.shape!==first.shape||x.quantity.reference!==first.quantity.reference||Math.abs(Math.min(x.box.w,x.box.h)-diameter)>1e-6)fail(p+'.items','Bauhaus quantities in one composition need a common reference, shape and equal scale boxes');
+ }}
  // arrows between boxes: edge to edge along the line between the box centres
  for(const a of out)if(a.type==='arrow'){
   const ref=e=>e.ref?ids.get(e.ref).box:null,A=ref(a.from),B=ref(a.to),pa=A?center(A):a.from.at,pb=B?center(B):a.to.at;

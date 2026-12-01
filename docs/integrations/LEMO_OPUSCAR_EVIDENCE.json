@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "date": "2026-12-01",
+  "base": "43573eb7d18e33b8e26b2e54c6df896aca78de4a",
+  "branch": "feature/lemo-opuscar-integration",
+  "state": "tested and rendered; owner review and merge pending",
+  "sourcePin": {
+    "repository": "SaridakisStamatisChristos/lemo-opuscar",
+    "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+    "upstreamVersion": "2.0.0",
+    "hostDependencies": {
+      "three": "0.180.0",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "soundfile": "0.14.0"
+    },
+    "coreFiles": 13,
+    "privateReferences": 200
+  },
+  "tests": {
+    "javascript": {
+      "total": 700,
+      "passed": 699,
+      "failed": 0,
+      "skipped": 1
+    },
+    "python": {
+      "total": 88,
+      "passed": 88
+    },
+    "syntaxFiles": 28,
+    "protocolPairs": 9
+  },
+  "native": {
+    "id": "lemo01-area-r3",
+    "status": "succeeded",
+    "frames": 630,
+    "seconds": 21,
+    "preparationInvocations": 1,
+    "renderInvocations": 2,
+    "comparisonMode": "shared-2d",
+    "maxSampledMeanAbsRgbDifference": 0.11574073880910873,
+    "sharedHashes": {
+      "timeline.json": "5bb270687413c228d8dc70b53203573d92e7db5f146f6112435d0263f477ac28",
+      "kokoro-narration.wav": "73713aed48e4417dc9c924f504a6f17edb214df37bd9520bc356d388700a9f50",
+      "mix.wav": "81a937adbbe24871b4785e6b7e637981f2ad9edd0acb02efad067e3797b7e383",
+      "voice-report.json": "ad626281ba04e60b0b4842479bf73058b1a635096073cb723ed44256625d9c58",
+      "speech-report.json": "b55d1ec1476c596c47f301734d5099e40f9af6f037600e3584d5f2a4ffec9bbd",
+      "captions.srt": "64f488a6281526f561c4c9cbddab58f1b0935ed0216a009c953130eca8d56382",
+      "captions.vtt": "bd9d81aa267c6d84b7f2a979803541e937c09c6b88adfaebbe8dc7b02dd8898c"
+    },
+    "outputs": [
+      {
+        "backend": "cpu",
+        "film": "out/lemo01-area-r3-cpu-original/film.mp4",
+        "filmSha256": "70b129ed5c98bcf52bfefdc9bec742a140f7f65c5d09fefe010d55ca98f1b1bc",
+        "frames": 630,
+        "qualityStatus": "pass-with-findings",
+        "errors": 0,
+        "warnings": 0,
+        "reviewCodes": [
+          "TYPOGRAPHY_SHOT",
+          "LOW_PROJECTED_MOTION",
+          "LOW_GEOMETRY_MOTION"
+        ],
+        "renderSeconds": 54.4013551,
+        "gl": null,
+        "adapter": null,
+        "concurrency": 1,
+        "budgetDecision": "within",
+        "glitchScan": "clean; 630 frames, no spikes or glitch frames",
+        "agentFrameInspection": [
+          3.5
+        ]
+      },
+      {
+        "backend": "three",
+        "film": "out/lemo01-area-r3-three-original/film.mp4",
+        "filmSha256": "0076ec5f1a1237d9d0fcd388345ab3c2bc43b2cbdef94ad727bfaa98c80c589b",
+        "frames": 630,
+        "qualityStatus": "pass-with-findings",
+        "errors": 0,
+        "warnings": 0,
+        "reviewCodes": [
+          "TYPOGRAPHY_SHOT",
+          "LOW_PROJECTED_MOTION",
+          "LOW_GEOMETRY_MOTION"
+        ],
+        "renderSeconds": 57.845954,
+        "gl": "vulkan",
+        "adapter": {
+          "gl": "vulkan",
+          "renderer": "ANGLE (NVIDIA, Vulkan 1.3.289 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0)), NVIDIA)",
+          "vendor": "Google Inc. (NVIDIA)",
+          "source": "unmasked"
+        },
+        "concurrency": 1,
+        "budgetDecision": "within",
+        "glitchScan": "clean; 630 frames, no spikes or glitch frames",
+        "agentFrameInspection": [
+          10.5,
+          17.5
+        ]
+      }
+    ]
+  },
+  "probes": [
+    {
+      "path": "out/lemo-visual-rtx-r3/report.json",
+      "sha256": "e05c46573547669f7e4e63952c6753abb95b90b836ce59b7ec3dcb58b5c9100f",
+      "status": "passed",
+      "renderer": "ANGLE (NVIDIA, Vulkan 1.3.289 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0)), NVIDIA)",
+      "panelsAdvanced": true,
+      "panelsRepeat": true
+    },
+    {
+      "path": "out/lemo-visual-software-r2/report.json",
+      "sha256": "e07cc9eb54bc83abf9b746e52040134d95b27294d8ca098446a54e8f66967816",
+      "status": "passed",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "panelsAdvanced": true,
+      "panelsRepeat": true
+    }
+  ],
+  "audio": {
+    "effectsTested": 14,
+    "sampleRate": 48000,
+    "narration": "existing local Kokoro ONNX; no online service",
+    "ownerListeningReview": "pending"
+  },
+  "legacyDigests": {
+    "graph": "3d33fbaee198acad",
+    "geometry": "14dec244d171dc56",
+    "detail2": "e3f80439a292f21a",
+    "director": "f5b5104977219fdf"
+  },
+  "sourceFilesSha256": {
+    "lemo-lock.json": "2f4866dc375b3c1d35d80eec83f88b7a9ac00b1050e4568298270312b715190e",
+    "package.json": "493a8fafeb319e632c46a2dc18c30c0cf2e5a636e042874944abc5defa4aae69",
+    "scripts/lemo-dependency.mjs": "28cf97ac5a6685fea4a7e6a496195ca6e9a182ba4118e45d2e776ee3d58915a9",
+    "scripts/lemo_sfx.py": "0726f41398d8799e07d72564caf8300e341c314f9266acb1d8a0ceadc9ba26fb",
+    "scripts/cli.mjs": "08766069c7172ca7b6219c9d059da28b4c2c483cdf3d6ce17a5765237272aba7",
+    "scripts/speech_pipeline.py": "12f597f2d9d2db2c4f8fcb74eb00739c18aac6ee5ea9af5e4e7780db79847722",
+    "scripts/compare_release.py": "58c051cc43b66aae5e592e7d9a705f11609225d1970463b5c815ad60a847b861",
+    "scripts/produce.mjs": "fcd606c05ee9b5befb8c7b519f9ad853c71f94b6b0b197dc60a717335e860266",
+    "src/core/composition.js": "fc68938e3a6ae166483862c1556ce740b6f55d3b55ee6fdbcd577f6036df763d",
+    "src/core/graph.js": "b5b3f04249c57b21cfd19b7a6924979160836680ce057e49180067fcdbdd2316",
+    "src/core/speech.js": "8f60dc6215a3b8d31a7bf6b8bbe202beaf5c0aa00435be2e6e49afe4f7c08be3",
+    "src/core/lemo-bauhaus.js": "206c273adc061b6e2eef14706b094fdbb2e897f0bbf3ce31649938f521651c71",
+    "src/visual/draw-composition.js": "a602391f08b9385c2f04a85469384abbfcf34744b127fdc9eaee4d0b3aaf3246",
+    "src/visual/draw-graph.js": "f28a9aaf336e02231953d202e430b53ddfa3ed418c6aa3004f182b9ad02d4af7",
+    "src/visual/lemo-bauhaus.js": "ed9a9da6ee3ae17657a65cfb9d2baf9bb0fe0ce1cd53043b95389f02cf343099",
+    "src/quality/composition.js": "1ed398367f330ef0cc0f49f405ee330a24a16e8ae01ccc5a9ecd117b54de7f9a",
+    "examples/lemo01-bauhaus-area.json": "2116da90a20e7c50aa6e2995423115ac6a99890d7a32bf7d56d6280c34083cfd"
+  },
+  "limitations": [
+    "Shared compose-v2 2D picture, not a GPU 3D fidelity or performance benchmark",
+    "Native full matrix not run",
+    "Intentional typography/low-motion review findings remain; owner aesthetic/listening review pending",
+    "Source was a dirty feature working tree during rendering; exact authored project and prepared input hashes retained",
+    "r1 budget stop and r2 failed legacy comparison/caption warnings preserved; final r3 succeeded"
+  ]
+}

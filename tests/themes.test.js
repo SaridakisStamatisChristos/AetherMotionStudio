@@ -13,7 +13,7 @@ const load=n=>JSON.parse(readFileSync(new URL('../examples/'+n,import.meta.url),
 test('1. contrast-v1 theme: every text, sub and mark colour at least 7:1 on its plate; six distinct chart colours',()=>{
  for(const [tone,t] of Object.entries(THEMES['contrast-v1']))for(const k of ['text','sub','mark'])assert.ok(contrast(t[k],t.fill)>=7,tone+'.'+k+' '+contrast(t[k],t.fill).toFixed(2));
  const c=SERIES_COLOURS['contrast-v1'];assert.equal(new Set(c).size,6);for(const x of c)assert.ok(contrast(x,THEMES['contrast-v1'].neutral.fill)>=3,x);
- assert.deepEqual(Object.keys(THEMES),['aether-v1','paper-v1','contrast-v1']);
+ assert.deepEqual(Object.keys(THEMES),['aether-v1','paper-v1','contrast-v1','lemo-bauhaus-v1']);
  // a composition in the new theme lays out like any other
  const L=layoutComposition({version:'compose-v2',region:'full',theme:'contrast-v1',font:'inter',items:[{id:'c',type:'card',box:[0,0,1,.3],text:'High contrast'}]});assert.equal(L.items[0].tone.fill,'#000000');
 });
