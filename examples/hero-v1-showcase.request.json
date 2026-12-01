@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "id": "hero-v1-showcase",
+  "topic": "Six original transparent hero artworks",
+  "seconds": 36,
+  "audience": "general audience",
+  "tone": "calm",
+  "style": "cinematic visual anthology",
+  "language": "en-us",
+  "voice": "am_michael",
+  "backend": "cpu",
+  "profile": "polished",
+  "seed": 7,
+  "content": "typography-v1",
+  "font": "inter",
+  "theme": "aether-v1",
+  "format": "landscape-v1",
+  "titles": "none",
+  "script": "A polished gold ring demonstrates the curved reflections of an imagined studio object. Three metallic rings surround a blue sphere in a stylized mechanical composition. A faceted green crystal catches the light on its angular surfaces. A cluster of spheres and rods provides an illustrative metaphor for molecular structure. A glowing cyan core is framed by overlapping rings of polished metal. A ringed planet concludes the collection with bands of warm color and delicate rings.",
+  "visuals": [
+    {
+      "at": "A polished gold ring demonstrates the curved reflections of an imagined studio object.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "background",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "cinema-quantum-ribbons-v1",
+            "alt": "An abstract background of luminous flowing ribbons.",
+            "fit": "cover",
+            "focus": [
+              0.55,
+              0.5
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.55,
+                "y": 0.5,
+                "zoom": 1.12
+              }
+            }
+          },
+          {
+            "id": "hero",
+            "type": "image",
+            "box": [
+              0.42,
+              0.03,
+              0.56,
+              0.94
+            ],
+            "media": "hero-aurum-torus-v1",
+            "alt": "A tilted polished gold torus with warm and cool studio reflections.",
+            "fit": "contain",
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "plate": false,
+            "under": false
+          }
+        ]
+      }
+    },
+    {
+      "at": "Three metallic rings surround a blue sphere in a stylized mechanical composition.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "background",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "cinema-silicon-city-v1",
+            "alt": "An illustrated microchip with luminous circuitry.",
+            "fit": "cover",
+            "focus": [
+              0.55,
+              0.5
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.55,
+                "y": 0.5,
+                "zoom": 1.12
+              }
+            }
+          },
+          {
+            "id": "hero",
+            "type": "image",
+            "box": [
+              0.42,
+              0.03,
+              0.56,
+              0.94
+            ],
+            "media": "hero-cobalt-gyroscope-v1",
+            "alt": "Three intersecting metallic rings surrounding a cobalt blue sphere.",
+            "fit": "contain",
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "plate": false,
+            "under": false
+          }
+        ]
+      }
+    },
+    {
+      "at": "A faceted green crystal catches the light on its angular surfaces.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "background",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "cinema-quantum-ribbons-v1",
+            "alt": "An abstract background of luminous flowing ribbons.",
+            "fit": "cover",
+            "focus": [
+              0.55,
+              0.5
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.55,
+                "y": 0.5,
+                "zoom": 1.12
+              }
+            }
+          },
+          {
+            "id": "hero",
+            "type": "image",
+            "box": [
+              0.42,
+              0.03,
+              0.56,
+              0.94
+            ],
+            "media": "hero-emerald-crystal-v1",
+            "alt": "A faceted emerald colored crystalline form with dramatic highlights.",
+            "fit": "contain",
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "plate": false,
+            "under": false
+          }
+        ]
+      }
+    },
+    {
+      "at": "A cluster of spheres and rods provides an illustrative metaphor for molecular structure.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "background",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "cinema-neural-constellation-v1",
+            "alt": "An abstract network of glowing connections.",
+            "fit": "cover",
+            "focus": [
+              0.55,
+              0.5
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.55,
+                "y": 0.5,
+                "zoom": 1.12
+              }
+            }
+          },
+          {
+            "id": "hero",
+            "type": "image",
+            "box": [
+              0.42,
+              0.03,
+              0.56,
+              0.94
+            ],
+            "media": "hero-molecular-cluster-v1",
+            "alt": "An illustrative cluster of colored spherical atoms joined by metallic rods; not a specific molecule.",
+            "fit": "contain",
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "plate": false,
+            "under": false
+          }
+        ]
+      }
+    },
+    {
+      "at": "A glowing cyan core is framed by overlapping rings of polished metal.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "background",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "cinema-silicon-city-v1",
+            "alt": "An illustrated microchip with luminous circuitry.",
+            "fit": "cover",
+            "focus": [
+              0.55,
+              0.5
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.55,
+                "y": 0.5,
+                "zoom": 1.12
+              }
+            }
+          },
+          {
+            "id": "hero",
+            "type": "image",
+            "box": [
+              0.42,
+              0.03,
+              0.56,
+              0.94
+            ],
+            "media": "hero-reactor-core-v1",
+            "alt": "A cyan luminous sphere inside a series of brushed metal and luminous rings.",
+            "fit": "contain",
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "plate": false,
+            "under": false
+          }
+        ]
+      }
+    },
+    {
+      "at": "A ringed planet concludes the collection with bands of warm color and delicate rings.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "background",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "cinema-neural-constellation-v1",
+            "alt": "An abstract network of glowing connections.",
+            "fit": "cover",
+            "focus": [
+              0.55,
+              0.5
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.5,
+                "y": 0.5,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.55,
+                "y": 0.5,
+                "zoom": 1.12
+              }
+            }
+          },
+          {
+            "id": "hero",
+            "type": "image",
+            "box": [
+              0.42,
+              0.03,
+              0.56,
+              0.94
+            ],
+            "media": "hero-ringed-world-v1",
+            "alt": "An illustrated banded gas giant with thin concentric rings, isolated on transparency.",
+            "fit": "contain",
+            "focus": [
+              0.5,
+              0.5
+            ],
+            "plate": false,
+            "under": false
+          }
+        ]
+      }
+    }
+  ]
+}

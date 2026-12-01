@@ -1,0 +1,114 @@
+{
+  "version": "hero-v1",
+  "assets": [
+    {
+      "id": "hero-aurum-torus-v1",
+      "title": "Aurum torus",
+      "category": "Design",
+      "alt": "A tilted polished gold torus with warm and cool studio reflections.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "file": "aurum-torus.png",
+      "width": 768,
+      "height": 768,
+      "bytes": 373458,
+      "gitBlobSha": "d1a3f91977a6d3cd54ec8e923d863eba83871cd4",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural 3D-style hero artwork, Hero v1."
+    },
+    {
+      "id": "hero-cobalt-gyroscope-v1",
+      "title": "Cobalt gyroscope",
+      "category": "Technology",
+      "alt": "Three intersecting metallic rings surrounding a cobalt blue sphere.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "file": "cobalt-gyroscope.png",
+      "width": 768,
+      "height": 768,
+      "bytes": 362146,
+      "gitBlobSha": "21a24f9249113e5488ca711b1e0ce10aeb056e91",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural 3D-style hero artwork, Hero v1."
+    },
+    {
+      "id": "hero-emerald-crystal-v1",
+      "title": "Emerald crystal",
+      "category": "Science",
+      "alt": "A faceted emerald colored crystalline form with dramatic highlights.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "file": "emerald-crystal.png",
+      "width": 768,
+      "height": 768,
+      "bytes": 224726,
+      "gitBlobSha": "76a6dba1450d19c11deb14d722843977d0f5a3c0",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural 3D-style hero artwork, Hero v1."
+    },
+    {
+      "id": "hero-molecular-cluster-v1",
+      "title": "Molecular cluster",
+      "category": "Science",
+      "alt": "An illustrative cluster of colored spherical atoms joined by metallic rods; not a specific molecule.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "file": "molecular-cluster.png",
+      "width": 768,
+      "height": 768,
+      "bytes": 221053,
+      "gitBlobSha": "7034ed97eba44a03e56c2184244312a0931023ce",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural 3D-style hero artwork, Hero v1."
+    },
+    {
+      "id": "hero-reactor-core-v1",
+      "title": "Reactor core",
+      "category": "Technology",
+      "alt": "A cyan luminous sphere inside a series of brushed metal and luminous rings.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "file": "reactor-core.png",
+      "width": 768,
+      "height": 768,
+      "bytes": 470511,
+      "gitBlobSha": "9b0d575facfd2132b0f3752d51a8f4f7d2a87a80",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural 3D-style hero artwork, Hero v1."
+    },
+    {
+      "id": "hero-ringed-world-v1",
+      "title": "Ringed world",
+      "category": "Space",
+      "alt": "An illustrated banded gas giant with thin concentric rings, isolated on transparency.",
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "file": "ringed-world.png",
+      "width": 768,
+      "height": 768,
+      "bytes": 427670,
+      "gitBlobSha": "f139bdf624be698d6e84bc84e3b12d8205fd26f3",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural 3D-style hero artwork, Hero v1."
+    }
+  ],
+  "contactSheet": {
+    "file": "contact-sheet.png",
+    "width": 720,
+    "height": 480,
+    "gitBlobSha": "a546760e9a7f7068bc5efa4ad4f4b9f0c59f1464",
+    "bytes": 261841
+  }
+}

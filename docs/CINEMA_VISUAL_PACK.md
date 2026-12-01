@@ -30,6 +30,8 @@ Install a single picture instead: `node scripts/visual-pack.mjs install cinema-o
 | 7 | ![amber-vault](../assets/visual-packs/cinema-v1/amber-vault.png) | `cinema-amber-vault-v1` | A dramatic receding geometric vault illuminated by warm brass edges. |
 | 8 | ![quantum-ribbons](../assets/visual-packs/cinema-v1/quantum-ribbons.png) | `cinema-quantum-ribbons-v1` | Layered iridescent flowing ribbons with teal and violet light on a dark stage. |
 
+For isolated transparent hero overlays, see [Hero v1](HERO_VISUAL_PACK.md). Install both collections using `node scripts/visual-pack.mjs install --pack all`.
+
 ## Authoring
 
 Copy a visual from the showcase request, use the exact media ID and a descriptive alt string, and attach it to a unique sentence in your script. Choose `contain` for the whole picture, `cover` with `focus` for crop, and `move` for slow pan/zoom. Landscape is the natural 16:9 format; vertical and square crops are supported by the existing engine but need deliberate framing. The example uses landscape output; artwork is 720p source, not native 1080p or 4K. In the Studio use the installed library according to [local media](MEDIA.md).
