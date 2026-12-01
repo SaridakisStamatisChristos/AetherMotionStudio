@@ -87,8 +87,9 @@ function scienceLabels(ctx,s,state,p,W,H){
   placed.push({x,y,w,h});text(ctx,l.text,x,y,st.size,st.color,st.weight,'Arial',maxW);}
  ctx.restore();
 }
-export function drawGraph(ctx,p,W,H,s,three,frames=360,talk=null,body=null,phrases=null){
+export function drawGraph(ctx,p,W,H,s,three,frames=360,talk=null,body=null,phrases=null,sources=null){
  const state=evaluateGraph(s,p),env=state.environment,f=state.fidelity;
+ if(s.lemo?.version===2){if(!sources)throw Error('The local source adapter has not been prepared');ctx.drawImage(sources.frame(state.lemo),0,0,W,H);return;}
  if(!f)world(ctx,p,W,H,s,three,talk,body);
  else{
   const a=beginFilm(ctx,W,H,shutterSamples(p,frames,f.motionBlur),(x,t)=>world(x,t,W,H,s,three,talk,body));

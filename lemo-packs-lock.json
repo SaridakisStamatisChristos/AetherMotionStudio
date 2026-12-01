@@ -1,0 +1,600 @@
+{
+  "version": 1,
+  "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+  "styles": {
+    "archive-lighttable": {
+      "manifestSha256": "dfbab4f6e3baf1d285b253b1eb16915f3b5c986caf4e3f6cef92d39fe1f2d00f",
+      "moduleSha256": "54da5e6819717832cd51fece56bb79895b9a088e2cf29d65f79e3c23e0aa6652",
+      "kind": "webgl",
+      "duration": 40
+    },
+    "art-deco": {
+      "manifestSha256": "a130575a748c9974c3abe40332667016a37742a94d073ce57022ddf4aa6b2af0",
+      "moduleSha256": "0cb139ee6bf733aa6d18a0252ff648c2a1a53fd222e53d4f07ee067477de92dc",
+      "kind": "canvas",
+      "duration": 58.4
+    },
+    "ascii-crt": {
+      "manifestSha256": "1f2888adbdbb0f4dcefbb7650b2892e6de8ef2d7660d3a34b5ab0a0b5b4bf252",
+      "moduleSha256": "a8bf0d492ec172e6d7aa469cacbadccacb3ec10d31cd4221c2bb9a5d54651501",
+      "kind": "webgl",
+      "duration": 59.8
+    },
+    "assembly-line-diagram": {
+      "manifestSha256": "d3633a77c492b7f733cbdcabacc073f48672fa889a6dd01a47cf948d4d5d1836",
+      "moduleSha256": "cbe9d474f3ec809907b35df33aebfbfc63fdf715484538dbac2b8ee5c3b6c4b9",
+      "kind": "canvas",
+      "duration": 54.9
+    },
+    "backrooms": {
+      "manifestSha256": "34ba7dd72e4e2849ea880364682dcc65042610c453373ad92838b56b89fe7b1e",
+      "moduleSha256": "22dd66936d5f183d09b28d47d18dba01198cd2a50901a1342eb8d23814e9fe4f",
+      "kind": "three",
+      "duration": 59.7
+    },
+    "bauhaus-shapes": {
+      "manifestSha256": "18eae36079de4cbd06462aee91ba7f195fed769d9295c880f09d179c6dc4fcc4",
+      "moduleSha256": "622010ab62010478e6479e3b8db94d033ea9918da2df593077f5d4586c173f02",
+      "kind": "canvas",
+      "duration": 52
+    },
+    "blueprint": {
+      "manifestSha256": "e89b4cae01226fbcf24f4b2c24d269763fc424ef46e0081d292c39a9c9acf08b",
+      "moduleSha256": "a6a9b4971169cdc76e7762d4955c37e90fd412175914a73f76ed4e98fcedf5a9",
+      "kind": "webgl",
+      "duration": 46.7
+    },
+    "brick-toy": {
+      "manifestSha256": "04c4e06ceef40e406e58191424335636eda7c61605588ed809cc381757edd561",
+      "moduleSha256": "626e4a3deb39fb8f74ceeec058b9f47420154177124c95904eac9df2e69a658b",
+      "kind": "three",
+      "duration": 54
+    },
+    "briefing-board": {
+      "manifestSha256": "0df8b9bfdb88e2f7aa8770ebc0b6bfe05b85a2958425c66d8c34dff8e1cb4e28",
+      "moduleSha256": "d1c50906f51fd931f9877e4d6e9a55c45bd5e21772e99dee98a120585ca7c2ee",
+      "kind": "canvas",
+      "duration": 40
+    },
+    "caption-news": {
+      "manifestSha256": "f6bf1d32da984e78a61245fcd0229dedf9944ee6291a70ca8b6e090638f79d3d",
+      "moduleSha256": "d36b315969da1226f0cfb7b4860a548dfa761ed3cbfd7554cd47420129411311",
+      "kind": "canvas",
+      "duration": 59.5
+    },
+    "cel-anime-80s": {
+      "manifestSha256": "d6f2c4ae7dc7aaeadb9f26b3bdb84f9f0b2af0bbeea5f52097954f178ae0d39e",
+      "moduleSha256": "a6660601d3d64e44db990297c4bed9ea7be8324971b8dbdca280e08e6bb3d3ca",
+      "kind": "webgl",
+      "duration": 59
+    },
+    "chalkboard": {
+      "manifestSha256": "d5ce3bff5a09c6e3cf17b0a716664554cd51c6636b4cba3fdff765310f3a2146",
+      "moduleSha256": "bcf469702b0a36b467398ec3cf8fa3f7b065310582b3097f65fa0062f1c86e6d",
+      "kind": "webgl",
+      "duration": 49.3
+    },
+    "circuit-board": {
+      "manifestSha256": "dc7ef0e85ca9e9aa0d1b50e9b9d2f1edcd97660f252f7fc17320b1f4a57b106d",
+      "moduleSha256": "9db8851917a9cbbda350dc52701edeb9267edb8e3ad00f93c27577adca771e34",
+      "kind": "canvas",
+      "duration": 60
+    },
+    "city-symphony": {
+      "manifestSha256": "1bc0838d0a4c1a61f3dda6c9f46145106022d468d4e2b71ca5fe1d3e4dacb65c",
+      "moduleSha256": "32de8b796a478f7d66364466612e1b79fb7b772ee46e1a1ef12238e0931aa4f8",
+      "kind": "canvas",
+      "duration": 52
+    },
+    "colored-pencil": {
+      "manifestSha256": "d99300106d4b28c6e09a5489d8d18019e409264696a18b49aa04979a344b2e96",
+      "moduleSha256": "2e506a6565f079bcc44f60854cd2661c40e849e558155f62319801a946c08d1f",
+      "kind": "three",
+      "duration": 50.8
+    },
+    "comic-history": {
+      "manifestSha256": "7453bf16508260b6225c2258ac0c3143b8d4e41a60649eac4e0e7bb578ec3891",
+      "moduleSha256": "f28d6f04113131e491f95a55fe873aba3e2ce3c6c472bb40237634dd2b32131b",
+      "kind": "canvas",
+      "duration": 51
+    },
+    "countdown": {
+      "manifestSha256": "c9be6cee58fb09e1bf03dcef836b98008369ec8dda3b17711d950f9e4e9afd98",
+      "moduleSha256": "2abb6fcf0bb5a287b0100e7174363be14acbde398d58ba1545fc601877e3cbfa",
+      "kind": "canvas",
+      "duration": 59.5
+    },
+    "crayon-book": {
+      "manifestSha256": "2d608d94f7ee0320ef875934ecdc626ca61d8ff2c448d8719515e2cb5ae34827",
+      "moduleSha256": "288917d2bef6ebb6e4f4f664d6ef60b33b4481e9e796aed747983100286af0dd",
+      "kind": "webgl",
+      "duration": 52
+    },
+    "crayon-world": {
+      "manifestSha256": "b540b76a0a1960941732a4981d3112c637d84a06487a461e8084aab824aa6178",
+      "moduleSha256": "c5fa6fa4ce162a9e23e6b9cb2d6181081290466781c25a40094aa84327df066a",
+      "kind": "three",
+      "duration": 64.5
+    },
+    "dark-documentary": {
+      "manifestSha256": "551979bbd504ce7caa96a5ee10258005fc3b6ab01aff84f2fc8f2af994c85390",
+      "moduleSha256": "f60c0e019b8df93eb42c5df64b21f3ced7b810bb20ddf1ad51e4b9d2af737fbd",
+      "kind": "three",
+      "duration": 52
+    },
+    "dark-keynote": {
+      "manifestSha256": "1cbf8171a46e248a8a1f056bb94c92aeb04b4dc7749bbc2d1858db6ee8c74974",
+      "moduleSha256": "88548b94d66a7c9fc2a6c502042f737335e239e9022bbdb15e40cea339cd83a3",
+      "kind": "canvas",
+      "duration": 42
+    },
+    "data-physical": {
+      "manifestSha256": "6f063ff20607bd93be0153e25d3025ab97f21c22f313789dd4c72badf25675ff",
+      "moduleSha256": "be62eaee89e4abaf7a155d308ced4e45a82ffe040299ef579b52ccadac78b99b",
+      "kind": "three",
+      "duration": 39.4
+    },
+    "dataviz": {
+      "manifestSha256": "6129beb1989d6893187f37a61c87a63295737c009b0046e94cc9a04d9ea1cae2",
+      "moduleSha256": "d56dd55ae8b7ec1cb05e4f3433a2b744cefe327072b99cf94c5cc3a7c40d4c69",
+      "kind": "canvas",
+      "duration": 50
+    },
+    "desktop-flythrough": {
+      "manifestSha256": "1ccde7bcc12091c41c274a3773110b5bc8f879cd87165be07a4b9664e9a0b290",
+      "moduleSha256": "302bf69264bdb7ed5e28bc4d7c857c75e69306a80360a549094f9daae1e435c9",
+      "kind": "three",
+      "duration": 60
+    },
+    "double-exposure": {
+      "manifestSha256": "a574e9926b4e29b0fae3150d23d879624e989d8b4584db742a750a1502026282",
+      "moduleSha256": "1c9e144645e81b332e43a90b29f022f6bde553b110d7c8a3a1cda1c7ef73d11a",
+      "kind": "webgl",
+      "duration": 50.5
+    },
+    "engraving": {
+      "manifestSha256": "1e6daf4eefeafad8b532688ad44712bdc78414f5a91e5b363545b2fcc230a96f",
+      "moduleSha256": "733282dffe42ccd08f34b5ae923ea0222dd56669db9fc4ec008a7bfd2f6a99e4",
+      "kind": "canvas",
+      "duration": 40
+    },
+    "firefly-pointillism": {
+      "manifestSha256": "a1f41fb1d65f52a01c882c26508cb4de34db3496368ff7d03c4393afee562081",
+      "moduleSha256": "194e37fc4950c7d0ede06bbd8c5e8cb08f180e650aedb081fcfee40822048088",
+      "kind": "canvas",
+      "duration": 50.6
+    },
+    "flat-space-explainer": {
+      "manifestSha256": "046be8fa6bb265a8e8f29ab41e9cdca526a54cc0bfc7c76f7a426d0f8f53d39b",
+      "moduleSha256": "61fc50506a5d70e6d03cf08e748c4084ac2ddbc2013de1feecb69e942ebd2bac",
+      "kind": "canvas",
+      "duration": 52
+    },
+    "flow-field": {
+      "manifestSha256": "d1710e8d42f278b231f4b33e309a59bd614582a478491ea4765d22897f16cad6",
+      "moduleSha256": "449f44bb358f76e8f15d6aed35937afb882c748bb4b58914a5f538b93fb3f0d2",
+      "kind": "webgl",
+      "duration": 52
+    },
+    "game-show": {
+      "manifestSha256": "5af06c82eebe94dce5802f4a994f3c199a6fcea05b825cc2bbc23102d9abc34e",
+      "moduleSha256": "0603cfb3ba50f3e125c5854bb0c5ea5127e187c92b67a59bc2af05026637c088",
+      "kind": "canvas",
+      "duration": 148.8
+    },
+    "gilded-illumination": {
+      "manifestSha256": "c6c126a99651edb77bf9ae2f8ccef6279375c15e8977fa7b90cb137674a900ec",
+      "moduleSha256": "f8360ab7c748196b47044e7ccb613d443dea4f3186d9e5d68d7904fafc4788b4",
+      "kind": "canvas",
+      "duration": 46.8
+    },
+    "glass-product": {
+      "manifestSha256": "f300de9c8e0177318b46caa232cdfe912bc60263cb789c57e7b1e7c43899cdf9",
+      "moduleSha256": "7759da1062866963f9cb7468c2e10709ed2efaf08463dea832f893bbe7998c61",
+      "kind": "three",
+      "duration": 32
+    },
+    "halftone-dossier": {
+      "manifestSha256": "2d1e56c4cffcf515a5843dacd5f0c6b14c20d38a02f7fb483e05d0ea4a06ea10",
+      "moduleSha256": "5ca5ffebe325003ee1128d5878a5c66e34e6390ffbc428e5f76e41753106f84b",
+      "kind": "canvas",
+      "duration": 30
+    },
+    "hardcore-info": {
+      "manifestSha256": "8cad953a5870a48bb929f24a71d89f4740d7f2df0bc109ad2214fa449b2e308d",
+      "moduleSha256": "5e3ce505f0c1f763f0d2277ae375b6042272cc9b8781466e0cfb2c7e4e1f829d",
+      "kind": "three",
+      "duration": 52
+    },
+    "hd-2d": {
+      "manifestSha256": "348509d345989eacd8f15148f4761d034c60c0a708e351d45c91903ae7c86989",
+      "moduleSha256": "ccde1c64609ec3cba4066ca8112776904f3e22a8c445fbfe5f4e7c62d75485b8",
+      "kind": "three",
+      "duration": 76.5
+    },
+    "hologram-hud": {
+      "manifestSha256": "92a0758e6af8153d4abbd11b28fcd1f687adda7db396bf9c00ab97b260803c9d",
+      "moduleSha256": "0a78c4a71ffd5761626a83952c50c2748eee501b05dbde9842205c9c6f89e4b5",
+      "kind": "canvas",
+      "duration": 39
+    },
+    "impasto": {
+      "manifestSha256": "51ccb9b56ab4670bfc2f2b71b3fd78230af18a0690c6a600b46b56151424dfb4",
+      "moduleSha256": "6bfd532acf1bb1c65fec86a506643a6ef4cb9f93da6212502a82c0c3927c7a1b",
+      "kind": "webgl",
+      "duration": 39.7
+    },
+    "ink-wash": {
+      "manifestSha256": "74f6c612af60a426a34f7880af90ae6a1cc6db857c7fd82e8ebfd589ad7e6f2b",
+      "moduleSha256": "c39b5376d1947d70cb77249b70707ec7bb56d7a085d9b96fe8bf70f6d5c70cc7",
+      "kind": "webgl",
+      "duration": 48
+    },
+    "instruction-manual": {
+      "manifestSha256": "e9b238b4c5041d3f659b0f1f52123a7c9a4cd92e6aafecfe61a13bd487827175",
+      "moduleSha256": "2b18236da906276ccf119393fc41f1234464b2aadcbb7cd48605fe4dcba7791b",
+      "kind": "canvas",
+      "duration": 50.6
+    },
+    "ipad-sketch": {
+      "manifestSha256": "6746dbe35016f52eb04f84b71cf96a4d847a8edcf94356a5780378285e7dc1ba",
+      "moduleSha256": "983067f8bd9c603ca549e355ce076125a3c3dff78f03abe21160884a3190ca74",
+      "kind": "canvas",
+      "duration": 51
+    },
+    "iso-infographic": {
+      "manifestSha256": "cbbed6816f10353c823bae08005cf09edb22248e9c5eda4fa6d425bba10bf9aa",
+      "moduleSha256": "476f8e2d768d42dff5942bb6e471cf9dcd64bfa9c1d015b068227f4ebfd3c87c",
+      "kind": "canvas",
+      "duration": 58.8
+    },
+    "isometric-picture-book": {
+      "manifestSha256": "f6d5d875eff334b66f581e1cd27093a13d088a1306472bc8f135e62c19384c98",
+      "moduleSha256": "cbdd047d52c165237ce770fcaebd527369b92a55747e97b16371bb7d6df5c1fa",
+      "kind": "canvas",
+      "duration": 59.8
+    },
+    "kino-montage": {
+      "manifestSha256": "b5f9e19e423fd79d9867f786eabb80648c77a256d560ea51e23ae21ceca083b3",
+      "moduleSha256": "2c7a2a95e66890c567d0805953b528200cad83b22b02fba442fe96aa3ffe29bc",
+      "kind": "canvas",
+      "duration": 60
+    },
+    "lidar-survey": {
+      "manifestSha256": "913ad323f3b756a262178bc7eb268871ef66d62dd79798093eb93b6ea56d0f35",
+      "moduleSha256": "691f86ebaed5c37a3b2948d4754e567418a67141de3cf4723755de5f9588c828",
+      "kind": "three",
+      "duration": 40
+    },
+    "living-screencast": {
+      "manifestSha256": "2bb5ef79a54a56c1887f5de7dfa06eed17cdd1d466af3dfa0958138512e12811",
+      "moduleSha256": "a281921daead56e617aa9b1513ffdffecf1e98bac2d0c4e6b0056a01e2269471",
+      "kind": "canvas",
+      "duration": 59.4
+    },
+    "lowpoly-island": {
+      "manifestSha256": "0847573c7054cf410d87f5449ea403fa8ca2d44fb870c20d0df5095d1d7bdeb1",
+      "moduleSha256": "e49ac7d7feee6715df1effbed407f90b0c35a3fedb87ea61c660b03b113fcf5d",
+      "kind": "three",
+      "duration": 53
+    },
+    "manga-panels": {
+      "manifestSha256": "4087e05f9f6521ad1d243a257f3368bb1b24cb8c0534752a8d034420257162cb",
+      "moduleSha256": "f400782229ad605f117edb86012bc462c2fe3e1d38b8d8f0472fcd83d7a8dd1e",
+      "kind": "canvas",
+      "duration": 48
+    },
+    "map-explainer": {
+      "manifestSha256": "a02cf30106ce51487a695ba82f83ea888a5f4fc118cebd61329cfa55c8fb93c7",
+      "moduleSha256": "3dda7b83e227cc570ecfa8c81e546e21d7ed77d18eb7b6acb3e60ff4cadf22ca",
+      "kind": "three",
+      "duration": 52
+    },
+    "marker-paper": {
+      "manifestSha256": "5f76c7db5c40882e0e349c38bf19f34a8a1ca02b764108c3b56587c6e549d939",
+      "moduleSha256": "40fb6518b256ecb21b56c17575991d048ef7a9ec5a5615f42f69577b91827c98",
+      "kind": "canvas",
+      "duration": 52
+    },
+    "memphis-diorama": {
+      "manifestSha256": "18ce5832fba2d389b01e9f88d39b7ebc33af1240f4abbc3a27b1c252ae0c6090",
+      "moduleSha256": "038d56f9a8d8d09fd07a0e61c1ed19244461c3ee9810c50c9cd6525f5624af47",
+      "kind": "three",
+      "duration": 45
+    },
+    "microgame": {
+      "manifestSha256": "30ee95a45f7ba20817e57da4f5dd235c9b2c56eb39dceb4c0246b1f295e0b67b",
+      "moduleSha256": "eb9580987455dacc084019656e1dd537f6ee31efea3e296b7698e85b5e403ee6",
+      "kind": "webgl",
+      "duration": 59.8
+    },
+    "microscope": {
+      "manifestSha256": "a8e4dd87f5a65ee37d9734b5dc7b6c451ad2afa12a8d0a549c194b1d37e61e87",
+      "moduleSha256": "b99de709e02bf3f8e9749f3fe1781f47a4024889b7c769465c0165ee6c484caf",
+      "kind": "canvas",
+      "duration": 39.5
+    },
+    "midcentury-toon": {
+      "manifestSha256": "75819274a896f563135d8bbef7ca8a3bc6d16825c901a5cd1a666d557de68f3e",
+      "moduleSha256": "c0228742c5a62c4495245d6ed734ab622b05564f1ad2118238c46155ebf422bb",
+      "kind": "canvas",
+      "duration": 40
+    },
+    "neon-tubes": {
+      "manifestSha256": "b7372e9ab23dfd4e1b1c3532eeddf46c063162468c91139d470d73e81a003ec1",
+      "moduleSha256": "6816367c9ff724b6821511b3fbcdb47348ce1d5e56cb3b55647d81928adc69c5",
+      "kind": "webgl",
+      "duration": 48
+    },
+    "news-package": {
+      "manifestSha256": "42a10057966bbfc0f0449c674c9e7be1c0889d7d55c02fcabb347d995b3c9094",
+      "moduleSha256": "5a573ea7b79dfcb46b1ebeb9df77a13a2cdb004b12b1b3342d7ca833c3a12ca2",
+      "kind": "canvas",
+      "duration": 53.5
+    },
+    "newsreel": {
+      "manifestSha256": "efb5bd83f8c64138f3f135a082c54e04ca47122eeda430ba8cd8c7b08fb664ae",
+      "moduleSha256": "9d29c948205da5b9e690fa63f626f24f3685b94ed77d1ce021efd04741afd0ba",
+      "kind": "canvas",
+      "duration": 54.6
+    },
+    "one-bit-dither": {
+      "manifestSha256": "cdc33b07bb93e2575cf6628a77dafa5cc0a7bbc9edb43ff6e1a35e45e46173ee",
+      "moduleSha256": "1bdcdb99a79cdb792e7bf210d70f19276b83c38e355c28e0d1a13dcd2ff99abf",
+      "kind": "three",
+      "duration": 50
+    },
+    "one-line": {
+      "manifestSha256": "fbadd2c84ec203f2294ab7ee8e82218e12e9317240a12ac6ab5adae3616b24d0",
+      "moduleSha256": "faf57844b94fd0aa9531cc69193976c8cf17ab9e2092eb6439c11a3e5c9d5fda",
+      "kind": "canvas",
+      "duration": 47.5
+    },
+    "oscilloscope-math": {
+      "manifestSha256": "41d169f0396e76c4689b7c3bb36e8482a042f09944c6cc044dcf303f1d0fa0ef",
+      "moduleSha256": "ea631a332da76553e8c9282a3c71a52e26130285719bd154c18e154012db54bb",
+      "kind": "canvas",
+      "duration": 51.1
+    },
+    "paper-lantern": {
+      "manifestSha256": "22ba221c3b8803ebce5674bc1b0e2679215fc6601b040ee90334eb19b4525488",
+      "moduleSha256": "4c8bc02de15beeff8d52baa6efeb4981cd6e645f1e48d33a288bcd6defdd3963",
+      "kind": "three",
+      "duration": 51
+    },
+    "paper-popup": {
+      "manifestSha256": "0c7963bcc5a504f4bd6b1f36ff59f101c0cd341ad7936d88ef49ab835c587641",
+      "moduleSha256": "702e45f632231a38698653940c18da1f770f3092b1ccdedba7a1cf80eefc0445",
+      "kind": "three",
+      "duration": 133
+    },
+    "papercut-red": {
+      "manifestSha256": "04474e4d103aadc6ad7e1f53c1859ca67d425147df7df04bf50ca86bd4c75017",
+      "moduleSha256": "ce5ce8778c04257b80064c8ca583fd03c467ba4081a903e45939dfb6f41c8613",
+      "kind": "canvas",
+      "duration": 49
+    },
+    "pen-plotter": {
+      "manifestSha256": "5f1cb731adefbca62c8ab750728b188f679083ce1bc250f6788a4f94f56f51fe",
+      "moduleSha256": "a5482049c433bb63e9174814cf9a2188cfd7f450445dc255a4ea3cb5b8f4c1fc",
+      "kind": "three",
+      "duration": 49.9
+    },
+    "pictogram-motion": {
+      "manifestSha256": "400c9509acf6cbd83c9fe3fd7636a34d4a7357e318e19337b647b242a2f10657",
+      "moduleSha256": "ded446b00e850bbae3fb7237aaaa8a9244351fa33e9e2b1e02fcf5d9a2c5db38",
+      "kind": "canvas",
+      "duration": 50
+    },
+    "pip-simulation": {
+      "manifestSha256": "9a107bff95086bee67f74c7f2677364929eddeaf1d62b618a34e2c6208b5a7a0",
+      "moduleSha256": "b45ec27ad2632a4f6d64674ca8c223a9f90a1dcb960e069d23a822f480d4b85a",
+      "kind": "three",
+      "duration": 52
+    },
+    "pixel-rpg": {
+      "manifestSha256": "403d04c27eddcda6a949784b657e10f01c3c80cd75249997b0a269856adabb19",
+      "moduleSha256": "c6c32fd92bb38cde770f11fb0810fbc1a659895151501921bb1079590d299ac8",
+      "kind": "canvas",
+      "duration": 54.5
+    },
+    "pop-art": {
+      "manifestSha256": "bce41117202f00ee7b927506a09907022192b38e16e9fc7315311c20eacfa084",
+      "moduleSha256": "d8e3db697fbc5abf99b81d7865d565ed3cfd0eda5dae7693159dad03a485e321",
+      "kind": "webgl",
+      "duration": 52
+    },
+    "precise-mechanism": {
+      "manifestSha256": "045453f3218dba119ce742c45c0c8cacf71a9eb0e00952924fdfc13eec621763",
+      "moduleSha256": "01f050e6160c58c4ec794b34fa5cba947b042615f21bfc97589dec68cf8e1e67",
+      "kind": "three",
+      "duration": 52
+    },
+    "printed-long-take": {
+      "manifestSha256": "31c98426ac294b9d9f024183b2ba1c1e80d7c4e4e72b6db081b803f2fc487b21",
+      "moduleSha256": "d035cd58a4bbab6dddc1b73a63e86039773af54c1c9c4fca3cd1e8103d9ecfd1",
+      "kind": "three",
+      "duration": 60
+    },
+    "risograph": {
+      "manifestSha256": "e1085b3063f941b282b7030ad6cecf68ab6b4a4fd7e95c28292022ca9badd52b",
+      "moduleSha256": "a5fb1bc03debe8272293784193b8a72464dfe5389863d48d95753d477ac82760",
+      "kind": "webgl",
+      "duration": 40
+    },
+    "rubber-hose": {
+      "manifestSha256": "d3e867286f2727644d173cd2fd526b123c5cddd983dc13b406e3542f21874f2e",
+      "moduleSha256": "6444823ec611b8989671348d6f2f2ded8c88f2a3f1d322c5f21fdec75b200f7d",
+      "kind": "canvas",
+      "duration": 50
+    },
+    "satellite-briefing": {
+      "manifestSha256": "ed95e6b4f03596949b7d5f3391dd41d1db4c83c9750132db74a7dfb2552c84c0",
+      "moduleSha256": "4b353d1490054a98f1a2f3f401bd26384f9805122ab67747415315fd4118b676",
+      "kind": "webgl",
+      "duration": 37.8
+    },
+    "scifi-toon": {
+      "manifestSha256": "5ca6b159216d3d7389b2c2dca06feaa443794763138923267c9e20c642511f47",
+      "moduleSha256": "1730e6e59c22fa44013bc34e27c57be137610b623a2471f132ce9600bdf8305c",
+      "kind": "canvas",
+      "duration": 57.5
+    },
+    "scratch-film": {
+      "manifestSha256": "525562298e7e6f29926374d028a681263f939ab9cab64236c6ab570153b9d354",
+      "moduleSha256": "b2311b1a1074e90bfc5f675c35a0cff6327a3f04a5f21ae25c86f92987336cf2",
+      "kind": "canvas",
+      "duration": 52
+    },
+    "security-xray": {
+      "manifestSha256": "c25c5e244009a742df3c9aa2ab42dff84b63c69b0f1f6f5aa1a59d841ae7c091",
+      "moduleSha256": "517fd2d57dd6513c074bcd7d7e35b494443e65bfdc3f8e6970aa62c223403b22",
+      "kind": "three",
+      "duration": 51.9
+    },
+    "shadow-puppet": {
+      "manifestSha256": "f0ed600b914d3f25a15ff594ed03f853a040820db5704204700d7810cc1eca0e",
+      "moduleSha256": "987c5b64ad50c4363ab8bafb874bbe36e01498d931bd9fd6e14d845976787f4b",
+      "kind": "webgl",
+      "duration": 54.4
+    },
+    "silent-film": {
+      "manifestSha256": "62cefeeaabdb4067e754c25b242ffe86aab69a058fb00242b3caefb84863f57c",
+      "moduleSha256": "d196af5bab00756a0e4412a684c275d7a90f2e91e3e1ba92ba7dbaeb8b584fe8",
+      "kind": "webgl",
+      "duration": 54.2
+    },
+    "silhouette-rhythm": {
+      "manifestSha256": "ea8bae6a76d158dd16d25770777d9063b2c494d723b190ba3b65af10e7c0f69c",
+      "moduleSha256": "3b46e2171de03a605a3cf1a639f8aa46c060d624f64c4b8e8e0799247d57e66d",
+      "kind": "webgl",
+      "duration": 49
+    },
+    "silkscreen-poster": {
+      "manifestSha256": "79c203c052e1f930908f002c7eac81b2c708c931165b4798e3650e4cc9053f27",
+      "moduleSha256": "63e1b43f98e8dd1478cc7e50e99f555e1c74fc5dc40f3377f3fc4af21ab472fb",
+      "kind": "canvas",
+      "duration": 50
+    },
+    "sketchnote": {
+      "manifestSha256": "37950f1f9bce0f49f70f3bedf336c2c2dff6bb78f777a045346f39296ae11cee",
+      "moduleSha256": "f94f435964f4891bfc4148c68b77bf03f5e330a601cda1f21fa97a924c353848",
+      "kind": "canvas",
+      "duration": 51
+    },
+    "spreadsheet": {
+      "manifestSha256": "474618328cfa0f3dfe87a153c8ef4d848294372513dde94b0f5ab7f3c8ee8a6d",
+      "moduleSha256": "ddeb19801b911268203d2f1087fb8afd174865b639649982a3cba48bfd21d491",
+      "kind": "canvas",
+      "duration": 52
+    },
+    "spy-titles": {
+      "manifestSha256": "56d6efc720bc4d0fa487a43f83947c419bd115568d6e4bb31ef01a3f05cc66b7",
+      "moduleSha256": "4a78446747f06920b72693a821d8143f11bbbd4a8358fc0acf57eb093346bd0f",
+      "kind": "canvas",
+      "duration": 44.1
+    },
+    "stained-glass": {
+      "manifestSha256": "3d03e0e565dfc408536f5d6be0cf519ec87eab71fa8b4703d23aa63a1b12ed16",
+      "moduleSha256": "afdc9b40a1caf067a5186f84712ba2a40e9fc54bd6549c04bdb0534c1aab6170",
+      "kind": "webgl",
+      "duration": 56.5
+    },
+    "stick-explainer": {
+      "manifestSha256": "5929c2baccb18584cbc16f244dcc501fb00c205d727ba227155f888cc8e6a462",
+      "moduleSha256": "2b14425d1a7c13f6793ea332a237ad659a674c03de1dc45fbcf1b7655de26a4f",
+      "kind": "canvas",
+      "duration": 52
+    },
+    "swiss-motion": {
+      "manifestSha256": "9840c63e84cc2c00a536815dcca79825df5f6623e13c59bd16e1043964fcdc85",
+      "moduleSha256": "1b157874a6e3d097e756b008b14fc346624e6f99160f3a3fc3d0220cf8744211",
+      "kind": "canvas",
+      "duration": 44
+    },
+    "teardown": {
+      "manifestSha256": "3486bdf2c55a667e29e1d22f5b151c88a8a0833562c16b208ec953b034f6d7e6",
+      "moduleSha256": "fbb199d77692e8b372b9121ee9d62ae32d71c2e8baf8c4ea765dd238d657955c",
+      "kind": "three",
+      "duration": 38.8
+    },
+    "telestrator": {
+      "manifestSha256": "a1341475e4a1d368762049a90177dc21c06256ff12e50b13a06281444f14c4dd",
+      "moduleSha256": "e5bf1d6956d00c5c465a7a6777420d259a7ab5a93abc48a30cbfe59ea63e8161",
+      "kind": "canvas",
+      "duration": 54.4
+    },
+    "text-flash-cuts": {
+      "manifestSha256": "e5d14fded492d3dcc6121160b11dbd2ef91a9fdf45a003c6a0bed5dd2d29df26",
+      "moduleSha256": "87f5f0d2a2df2612c86301a46e5e4c1efc7e3d783c314965674a6f3b25e115c5",
+      "kind": "canvas",
+      "duration": 46.2
+    },
+    "thermal-camera": {
+      "manifestSha256": "7944a85d14e814b5dec33be83e215281ca0f49a66fa9850c5f768ce47a7e2633",
+      "moduleSha256": "1f6b18627f90a05cd0a72051e02c3e6cf18594ecd5c05f688565fd9b8438cefa",
+      "kind": "three",
+      "duration": 49
+    },
+    "tilt-shift": {
+      "manifestSha256": "1e6589d30442e039c21dafe98d33b94f13ed395fa499e1126c9c0ba2b8a3f218",
+      "moduleSha256": "b4b86ab092a276b041c0a0f99d18124625bae65e92d9749fe0b007a48a923071",
+      "kind": "three",
+      "duration": 38
+    },
+    "transit-map": {
+      "manifestSha256": "ab7da3bc039d01d9e3a39bbab6815e3bfe2c887b68a4a771d607e988cb096ed6",
+      "moduleSha256": "ee83d52246dc1d18cc05f88c5017527af7acd5d4caecc6089fcaf2c32641619d",
+      "kind": "webgl",
+      "duration": 47
+    },
+    "ukiyoe": {
+      "manifestSha256": "a02ab79b54b720132599ffe37501ff1aff9ef5b8af2e236d94ea8d9c90a271c1",
+      "moduleSha256": "2c8a0fb7ad1a2369eca0cf66231077ad6bbb15b68f4c5b76e646681461040e2c",
+      "kind": "canvas",
+      "duration": 44
+    },
+    "urban-sketch": {
+      "manifestSha256": "8ca64a3b1ff3698b8e5bab594a39243db53bd02a070af1c49dda2b38505d1330",
+      "moduleSha256": "7d13abf98f92a32d72cd73abd5ba3561f567466d2426f5a466fb4849cfa07b5f",
+      "kind": "webgl",
+      "duration": 33.4
+    },
+    "vintage-collage": {
+      "manifestSha256": "da177f9dbfdfec91f4b9720206b90ec63da5a1113c778064e47fa60d10a696f3",
+      "moduleSha256": "4addb0c46f4780b61108827bac9a241841c89cab4aa52d453667699858f9b77b",
+      "kind": "canvas",
+      "duration": 52
+    },
+    "visual-investigation": {
+      "manifestSha256": "04a3221f879d31ec14249b2e04806d4adfc7e0f33de62c2c19c8d43d888a1f77",
+      "moduleSha256": "38b83542ab5cad7aa5853168733845232ddd4d2bec0d7fee10d6d415ec271060",
+      "kind": "canvas",
+      "duration": 60
+    },
+    "watercolor": {
+      "manifestSha256": "50233aba678f366384e5738946887d52fdaba64122be9d9dc118b08fe74998d7",
+      "moduleSha256": "eac637fe3898ed0cad495e44487424d35dd16c9471408c17dce6b2a5d03e21fd",
+      "kind": "canvas",
+      "duration": 113.6
+    },
+    "white-model": {
+      "manifestSha256": "31ea5c3b20791e2ac137b740ebd73b3cf09c0af1ccc1fb697ba6098ff28c6f40",
+      "moduleSha256": "bd916d98b4770785ce05d720560634940f75c519cd692e76198d3b55373fa074",
+      "kind": "three",
+      "duration": 40
+    },
+    "whiteboard": {
+      "manifestSha256": "e3f80ac0aa0cb455866d933970cd60709d612340f11c39bdfd022dd0db272a72",
+      "moduleSha256": "480b154105743f9bd0707e846790f191a84bcbb2be9690aca108a671c648c21d",
+      "kind": "canvas",
+      "duration": 111
+    },
+    "woodcut": {
+      "manifestSha256": "340077251d180da45b136d12fd98153e496fd2658a7beccaa71e61c8ee40d5f8",
+      "moduleSha256": "6de723cbfd164b497e1c072aecf898119711d727d5a76271873360af417b4492",
+      "kind": "webgl",
+      "duration": 58.5
+    }
+  }
+}

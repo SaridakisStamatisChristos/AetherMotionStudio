@@ -13,6 +13,7 @@ if(new Set(flags).size!==flags.length||flags.some(f=>!['--director-budget','--qu
 if(!['validate','prepare','render'].includes(cmd))throw Error('Usage: node scripts/cli.mjs validate|prepare|render [scene.json]');
 let scene=validateProject(JSON.parse(readFileSync(resolve(path),'utf8')));
 if(cmd==='validate'){console.log('Valid scene:',scene.id);process.exit(0)}
+if(scene.shots?.some(s=>s.lemo?.version===2)){const {verifyScenePacks}=await import('./lemo-pack-contract.mjs');verifyScenePacks(scene);}
 if(scene.speech?.cues.some(c=>c.type.startsWith('lemo-'))){const {verifyLemo,checkHost}=await import('./lemo-dependency.mjs');verifyLemo();checkHost({python:true});}
 // DUAL-08: prepare and render hold the machine render lock (inherited from produce.mjs, the Studio or a batch).
 holdRenderLock(root,'cli '+cmd+' '+scene.id);

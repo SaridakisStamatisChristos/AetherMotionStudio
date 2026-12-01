@@ -1,5 +1,7 @@
 import {validateProject} from '/src/core/timeline.js';
 import {drawFilm} from '/src/core/draw-film.js';
+import {hasSourceScene,createSourceProvider} from '/src/visual/lemo-source-provider.js';
+import {sourceStyleProject,sourceStyleChoices} from '/src/studio/lemo-form.js';
 // DUAL-05: the preview does not load local media yet (DUAL-07); images show as labelled placeholders here only.
 import {setMediaPreview} from '/src/visual/media-registry.js';
 setMediaPreview(true);
@@ -26,7 +28,7 @@ function fill(select,items){select.replaceChildren(...items.map(x=>Array.isArray
 function button(label,fn,cls=''){const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=action(fn);return b;}
 function requireProject(){if(!state.project)throw Error('Create or load a project first');return state.project;}
 function stop(){state.playing=false;$('play').textContent='Play';$('audio').pause();}
-function invalidate(){stop();state.prepared=null;$('previewMode').value='draft';$('audio').removeAttribute('src');$('audio').load();state.preview=null;state.frame=0;state.three?.dispose();state.three=null;}
+function invalidate(){stop();state.drawEpoch++;state.sources?.dispose();state.sources=null;state.prepared=null;$('previewMode').value='draft';$('audio').removeAttribute('src');$('audio').load();state.preview=null;state.frame=0;state.three?.dispose();state.three=null;}
 function install(p,revision=null,savedId=null){validateProject(p);invalidate();state.project=p;state.revision=revision;state.savedId=savedId;state.dirty=revision===null;state.shot=0;refresh();}
 function commit(p){validateProject(p);invalidate();state.project=p;state.dirty=true;state.shot=Math.min(state.shot,Math.max(0,(p.shots?.length??1)-1));refresh();}
 function duration(){return state.preview?.timeline?.durationFrames??360;}
@@ -101,9 +103,10 @@ async function paint(){
   await previewAssets(p.scene);if(epoch!==state.drawEpoch)return;
   // DUAL-07: the preview canvas takes the film's format (half the logical size: 360×640, 640×360 or 360×360)
   const F=p.scene.version===2?formatOf(p.scene):null,W=F?F.logical.w/2:360,H=F?F.logical.h/2:640,cv=$('canvas');if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
-  const ctx=cv.getContext('2d');ctx.clearRect(0,0,W,H);drawFilm(ctx,p.scene,p.timeline,frame,W,H,state.three);
+  if(hasSourceScene(p.scene)){if(!state.sources)state.sources=createSourceProvider({resolveURL:p=>'/'+p,renderer:state.three?.sourceRenderer()??null});await state.sources.prepare(p.scene,p.timeline,frame);if(epoch!==state.drawEpoch)return;}
+  const ctx=cv.getContext('2d');ctx.clearRect(0,0,W,H);drawFilm(ctx,p.scene,p.timeline,frame,W,H,state.three,state.sources??null);
   $('scrub').value=frame;$('clock').textContent=time(frame)+' / '+time(duration());
- }catch(e){stop();$('previewLabel').textContent='Preview failed (no automatic backend substitution): '+e.message;status('Preview: '+e.message,true);}
+ }catch(e){if(epoch!==state.drawEpoch)return;stop();$('previewLabel').textContent='Preview failed (no automatic backend substitution): '+e.message;status('Preview: '+e.message,true);}
 }
 function seek(f){state.frame=Math.max(0,Math.min(duration()-1,Math.round(f)));if($('audio').src&&$('previewMode').value==='prepared')$('audio').currentTime=state.frame/30;void paint();}
 function tick(now){if(!state.playing)return;const audio=$('audio'),f=$('previewMode').value==='prepared'&&audio.src&&!audio.paused?Math.floor(audio.currentTime*30):Math.floor((now-state.playStart)/1000*30)+state.playFrame;state.frame=Math.min(duration()-1,f);void paint();if(f>=duration()-1){stop();return;}requestAnimationFrame(tick);}
@@ -260,7 +263,14 @@ $('budgetDraft').onclick=action(()=>{$('directTier').value='draft';rememberSetti
 $('budgetAnyway').onclick=action(()=>start(state.lastMode??'render',{budget:'override'}));$('budgetFewer').onclick=action(()=>start(state.lastMode??'render',{concurrency:Number($('budgetFewer').dataset.n)}));
 $('budgetStandard').onclick=action(()=>{$('directBackend').value='three';cinematicOnly();rememberSettings();$('budgetChoices').hidden=true;status('GPU Standard chosen: press "Generate & render film" again.');});
 $('prepare').onclick=action(()=>start('prepare'));$('render').onclick=action(()=>start('render'));$('jobs').onchange=action(async()=>{if($('jobs').value)await showJob($('jobs').value);});
-async function init(){state.catalog=await api('/api/catalog');fill($('voice'),state.catalog.voices);fill($('directVoice'),state.catalog.voices);const kept=restoreSettings();fill($('camera'),state.catalog.cameras);const cats=[...new Set(state.catalog.catalog.objects.map(o=>o.category))];fill($('category'),[['','All categories'],...cats]);$('assetCount').textContent='· '+state.catalog.catalog.objects.length;renderAssets();const ex=await api('/api/examples');fill($('examples'),[['','Import an example'],...ex.examples]);await projects();await poll();setInterval(()=>poll().catch(e=>status(e.message,true)),1800);status(kept?'Local engine ready. Your last choices are back (Reset choices to start fresh).':'Local engine ready.');}
+function lemoPicker(){
+ const panel=document.createElement('details');panel.className='fold';const summary=document.createElement('summary');summary.textContent='LEMO scenes';panel.append(summary);const box=document.createElement('div');box.className='stack';panel.append(box);
+ const select=document.createElement('select');select.id='lemoStyle';select.setAttribute('aria-label','LEMO scene');for(const s of sourceStyleChoices()){const o=document.createElement('option');o.value=s.id;o.textContent=s.name+' · '+(s.kind==='canvas'?'CPU / GPU':'GPU Cinematic')+(s.available?(s.missingInputs?' · local inputs needed':' · inputs prepared'):' · pending adapter');o.disabled=!s.available;select.append(o);}box.append(select);
+ const fields={};for(const [id,labelText] of [['from','Source start (seconds)'],['to','Source end (seconds)'],['seconds','Film seconds']]){const label=document.createElement('label');label.textContent=labelText;const input=document.createElement('input');input.type='number';input.step='0.1';input.min=id==='seconds'?'6':'0';input.id='lemo-'+id;label.append(input);box.append(label);fields[id]=input;}
+ select.onchange=()=>{const p=sourceStyleProject(select.value),s=p.shots[0];fields.from.value=s.lemo.from;fields.to.value=s.lemo.to;fields.seconds.value=s.durationFrames/30;};select.value='art-deco';select.onchange();
+ const note=document.createElement('small');note.textContent='Landscape scene with local Kokoro narration. GPU scenes require Cinematic. “Inputs prepared” is an asset check; representative scenes have been frame-tested. Scenes marked “local inputs needed” must be prepared before preview/render.';box.append(note);const button=document.createElement('button');button.type='button';button.textContent='Load scene';button.onclick=action(()=>{const p=sourceStyleProject(select.value,{from:Number(fields.from.value),to:Number(fields.to.value),seconds:Number(fields.seconds.value)});install(p);const choice=sourceStyleChoices().find(s=>s.id===select.value);status(choice.missingInputs?'Scene connected; '+choice.missingInputs+' local inputs need preparation before preview/render. See the LEMO scene guide.':'LEMO scene loaded. Edit the narration, then save or render when needed.');});box.append(button);document.querySelector('.library').prepend(panel);
+}
+async function init(){state.catalog=await api('/api/catalog');fill($('voice'),state.catalog.voices);fill($('directVoice'),state.catalog.voices);const kept=restoreSettings();fill($('camera'),state.catalog.cameras);const cats=[...new Set(state.catalog.catalog.objects.map(o=>o.category))];fill($('category'),[['','All categories'],...cats]);$('assetCount').textContent='· '+state.catalog.catalog.objects.length;renderAssets();lemoPicker();const ex=await api('/api/examples');fill($('examples'),[['','Import an example'],...ex.examples]);await projects();await poll();setInterval(()=>poll().catch(e=>status(e.message,true)),1800);status(kept?'Local engine ready. Your last choices are back (Reset choices to start fresh).':'Local engine ready.');}
 
 let foundryRows=[],foundrySelected=null;
 async function foundryPacks(){const p=await api('/api/foundry/packs');fill($('foundryPack'),[['','All packs'],...[...new Set([...p.builtins,...p.installed.map(x=>x.id)])].map(x=>[x,x])]);}

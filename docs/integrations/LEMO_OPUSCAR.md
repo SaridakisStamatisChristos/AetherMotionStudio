@@ -1,5 +1,7 @@
 # LEMO OpusCar: optional local toolkit and first style
 
+Current successor: [all 99 Studio/AetherFilm adapter connections](LEMO_CONNECTED.md), with [explicit local-input and verification status](LEMO_ADAPTERS.json). The original toolkit/Bauhaus evidence below remains historical; the later checkpoint does not certify 99 complete films.
+
 **2026-12-01 continuation:** after the owner requested richer scenery and chose Memphis Diorama, the real world/materials/animation/camera/post components were separated and checked against original source stills. A 24-second local-Kokoro motion preview is available. See [Memphis separation and preview](LEMO_MEMPHIS.md) for its exact scope; it is not yet registered in AetherFilm or Studio. The pin now also offers `--inspect-demos` for eight sparse source snapshots.
 
 Owner-authorized 2026-12-01: inspect and pin the repository, test both visuals and sound effects, use it privately, keep narration on local Kokoro, and adapt one style into a real video. Base: main `43573eb` (PR #95 already merged; main CI run `46281439917` passed). Work: `feature/lemo-opuscar-integration`. No merge, tag, release, dependency downgrade or automatic CI render.

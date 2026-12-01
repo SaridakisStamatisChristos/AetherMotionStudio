@@ -8,6 +8,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {randomBytes,createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {validateProject,validateTimeline} from '../src/core/timeline.js';
+import {LEMO_SOURCE_PIN,LEMO_STYLE_SPECS} from '../src/core/lemo-style-specs.js';
 import {budgetLimits} from '../src/core/render-budget.js';
 import {direct} from '../src/director/index.js';
 import {safeMediaPath,readLock} from '../src/director/media-loader.js';
@@ -30,6 +31,7 @@ const FILES=new Set(['film.mp4','scene.json','timeline.json','props.json','voice
 const REELS_FILES=Object.freeze({'reels-cover.jpg':['reels','cover.jpg'],'reels-report.json':['reels','reels-report.json']});
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.mp4':'video/mp4','.wav':'audio/wav','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.ttf':'font/ttf','.srt':'text/plain; charset=utf-8','.vtt':'text/vtt; charset=utf-8'};
 const hash=x=>createHash('sha256').update(x).digest('hex');
+Object.assign(mime,{'.mjs':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.woff':'font/woff','.otf':'font/otf'});
 const status=(n,m)=>Object.assign(Error(m),{status:n});
 function safeId(id){if(typeof id!=='string'||!/^[a-z0-9][a-z0-9-]{0,47}$/.test(id)||/^(con|prn|aux|nul|com[1-9]|lpt[1-9]|constructor|prototype)$/.test(id))throw status(400,'Invalid project ID');return id;}
 function keys(x,allowed,required=allowed){if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).some(k=>!allowed.includes(k))||required.some(k=>!Object.hasOwn(x,k)))throw status(400,'Invalid request fields');}
@@ -153,7 +155,9 @@ export async function createStudio({root=ROOT,dataDir=join(root,'studio-data'),r
  }
  const server=createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');res.setHeader('Cross-Origin-Resource-Policy','same-origin');
-  res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
+  // Source modules are imported from byte-verified Blob URLs; their pinned CSS
+  // lives in isolated shadow roots. Scene JSON never supplies scripts or CSS.
+  res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self' blob: 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'");
   try{
    if(!origin||req.headers.host!==new URL(origin).host)throw status(403,'Local host required');
    if(req.headers.origin&&req.headers.origin!==origin)throw status(403,'Cross-origin requests forbidden');
@@ -220,6 +224,8 @@ export async function createStudio({root=ROOT,dataDir=join(root,'studio-data'),r
    if(/^\/media\/[a-z0-9][a-z0-9-]{0,47}\.(?:png|jpg|webp)$/.test(path)){let file;try{file=safeMediaPath(root,path.slice('/media/'.length));}catch{throw status(404,'File not found');}return await serveFile(req,res,join(root,'public','media'),file);}
    if(/^\/src\/(?:core|visual|templates|studio|foundry)\/[a-z0-9-]+\.js$/.test(path))return await serveFile(req,res,join(root,'src'),join(root,path.slice(1)));
    if(/^\/src\/visual\/lemo-memphis\/(?:animation|camera|constants|geometry|index|materials|people|post|world)\.js$/.test(path))return await serveFile(req,res,join(root,'src'),join(root,path.slice(1)));
+   const pack=/^\/lemo\/([a-f0-9]{40})\/([a-z0-9-]+)\/(manifest\.json|scene\.mjs)$/.exec(path),blob=/^\/lemo\/([a-f0-9]{40})\/_assets\/([a-f0-9]{64}(?:\.[A-Za-z0-9]+)?)$/.exec(path);
+   if(pack&&pack[1]===LEMO_SOURCE_PIN&&LEMO_STYLE_SPECS[pack[2]]?.implementation==='source-pack-v1'||blob&&blob[1]===LEMO_SOURCE_PIN)return await serveFile(req,res,join(root,'public','lemo',LEMO_SOURCE_PIN),join(root,'public',path.slice(1)));
    if(/^\/vendor\/three\/(?:build|examples\/jsm)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.js$/.test(path))return await serveFile(req,res,join(root,'node_modules','three'),join(root,'node_modules','three',path.slice('/vendor/three/'.length)));
    throw status(404,'Not found');
   }catch(e){if(res.headersSent){res.destroy();return;}send(res,e.status??(e.code==='ENOENT'?404:400),{error:String(e.message??e).slice(0,1000)});}

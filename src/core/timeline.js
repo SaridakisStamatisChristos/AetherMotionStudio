@@ -54,7 +54,11 @@ export function validateProject(s){
  if(s.cinematic!==undefined)validateCinematic(s.cinematic);
  // GPU-09: a shot with scene3d needs the Cinematic profile too (RP-03 otherwise).
   if(s.renderProfile!==undefined||s.cinematic!==undefined||s.shots.some(x=>x&&(Object.hasOwn(x,'scene3d')||Object.hasOwn(x,'lemo'))))assertNegotiated({renderProfile:s.renderProfile,project:s,path:'film.renderProfile'});
- if((s.shots.some(x=>x.lemo)||s.cinematic?.lemo!==undefined)&&(!s.shots.every(x=>x.lemo)||s.cinematic?.lemo!=='scene-v1'||Object.keys(s.cinematic).some(k=>!['version','lemo'].includes(k))))fail('film.lemo','native LEMO films require every shot to use lemo and cinematic {version:1,lemo:"scene-v1"}; unrelated profiles/effects are not silently ignored');
+ if(s.shots.some(x=>x.lemo)||s.cinematic?.lemo!==undefined){
+  if(!s.shots.every(x=>x.lemo)||new Set(s.shots.map(x=>x.lemo.version)).size!==1)fail('film.lemo','native LEMO films require every shot to use the same provider version');
+  const provider=s.shots[0].lemo.version===1?'scene-v1':'source-v1';
+  if((provider==='scene-v1'||s.renderProfile!==undefined)&&s.cinematic?.lemo!==provider||s.cinematic&&Object.keys(s.cinematic).some(k=>!['version','lemo'].includes(k))||s.renderProfile===undefined&&s.cinematic!==undefined)fail('film.lemo','native LEMO profile must select only its explicit provider; unrelated profiles/effects are not silently ignored');
+ }
  return s;
 }
 export function validateTimeline(s,t){

@@ -14,11 +14,11 @@ export function wrapCaption(value,max=34){
  const lines=[];let line='';
  for(const word of value.split(/\s+/)){if(line&&(line.length+1+word.length)>max){lines.push(line);line='';}line+=(line?' ':'')+word;}if(line)lines.push(line);return lines;
 }
-export function drawFilm(ctx,scene,timeline,frame,width,height,three=null){
+export function drawFilm(ctx,scene,timeline,frame,width,height,three=null,sources=null){
  if(scene.version===1){RENDERERS[scene.template](ctx,frame/30,width,height,scene);return;}
  const a=shotAt(timeline,frame),s=dialogueShot(speechDrivenShot(scene.shots[a.index],a.shot,scene.speech),a.shot),p=a.progress;
  if(s.template==='blockchain-chapter')drawChapter(ctx,p,width,height,s,a.index,scene.shots.length);
- else if(s.template==='cinematic-graph')drawGraph(ctx,p,width,height,scene.delivery||scene.format?{...s,...(scene.delivery?{delivery:scene.delivery}:{}),...(scene.format?{format:scene.format}:{})}:s,three,a.shot.endFrame-a.shot.startFrame,talkAt(scene,timeline,frame,a.index),bodyAt(scene,timeline,frame,a.index),s.composition?phraseWindows(timeline?.shots?.[a.index],s.narration?.length??0):null);
+ else if(s.template==='cinematic-graph')drawGraph(ctx,p,width,height,scene.delivery||scene.format?{...s,...(scene.delivery?{delivery:scene.delivery}:{}),...(scene.format?{format:scene.format}:{})}:s,three,a.shot.endFrame-a.shot.startFrame,talkAt(scene,timeline,frame,a.index),bodyAt(scene,timeline,frame,a.index),s.composition?phraseWindows(timeline?.shots?.[a.index],s.narration?.length??0):null,sources);
  else RENDERERS[s.template](ctx,a.local/(a.shot.endFrame-a.shot.startFrame)*12,width,height,{copy:s.copy,captions:[]});
  const incoming=a.shot.transitionFrames,outgoing=timeline.shots[a.index+1]?.transitionFrames??0,n=a.shot.endFrame-a.shot.startFrame;
  const inAlpha=incoming?Math.max(0,1-a.local/incoming):0,outAlpha=outgoing?Math.max(0,1-(n-1-a.local)/outgoing):0;

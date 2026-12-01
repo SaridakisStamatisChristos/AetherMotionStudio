@@ -22,7 +22,11 @@
     "lemo:visual-smoke": "node scripts/lemo-visual-smoke.mjs",
     "lemo:scenes": "node scripts/lemo-scenes.mjs",
     "lemo:probe": "node scripts/lemo-scene-probe.mjs",
-    "lemo:audit": "node scripts/lemo-scene-audit.mjs"
+    "lemo:audit": "node scripts/lemo-scene-audit.mjs",
+    "lemo:fonts": "node scripts/lemo-fonts.mjs",
+    "lemo:assets": "node scripts/lemo-assets.mjs",
+    "lemo:build": "node scripts/lemo-pack.mjs",
+    "lemo:ports": "node scripts/lemo-ports.mjs"
   },
   "dependencies": {
     "@mathjax/src": "4.1.3",

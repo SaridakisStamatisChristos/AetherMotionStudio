@@ -1,5 +1,7 @@
 # Proposed forward-only local roadmap
 
+Current LEMO successor: [99-adapter checkpoint](../integrations/LEMO_CONNECTED.md) / [availability matrix](../integrations/LEMO_ADAPTERS.json). Connections are implemented; the next unmet surfaces are the 23 known local-input gaps, computed assets/full-time source behavior and retained repeat-pixel differences. Owner explicitly removed further video-batch and combined-video requirements. Do not restart the old 98-port inventory or render every style. Preserve both backends, canonical native Memphis and test-only routine CI.
+
 ## Current: Campaign B — GPU-First Cinematic Expansion (directive supplied 2026-11-27)
 GPU-00 … GPU-12 in order. Requirements: [CAMPAIGN_B_DIRECTIVE.md](CAMPAIGN_B_DIRECTIVE.md). Status, FOD plan and owner decisions: [CAMPAIGN_B.md](CAMPAIGN_B.md), the single status authority; this file only indexes it.
 - Merged: GPU-00 (ADR-001 accepted), GPU-01 materials, FIX-RS, GPU-02 lighting, GPU-03 textures, FIX-NR, GPU-04 GLB, GPU-05 characters, GPU-06 mouths and skeleton, GPU-07 rooms (2026-11-27…28).

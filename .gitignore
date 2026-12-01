@@ -12,3 +12,5 @@ out/
 studio-data/
 # DUAL-05 local media library (user data)
 public/media/
+# Optional compiled, pinned LEMO scene dependency and its local runtime assets.
+public/lemo/

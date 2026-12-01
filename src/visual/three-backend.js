@@ -145,5 +145,5 @@ export function createThreeBackend(options={}){
   if(ext)return {renderer:String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)),vendor:String(gl.getParameter(ext.UNMASKED_VENDOR_WEBGL)),source:'unmasked'};
   return {renderer:String(gl.getParameter(gl.RENDERER)),vendor:String(gl.getParameter(gl.VENDOR)),source:'masked'};}catch{return {renderer:'unknown',vendor:'unknown',source:'unknown'};}}
  // depthOfField: the backend draws real depth of field itself, so the 2D screen-space softening is skipped.
- return {render,dispose,adapter,depthOfField:postFx.dof};
+ return {render,dispose,adapter,depthOfField:postFx.dof,sourceRenderer:()=>renderer};
 }

@@ -1,5 +1,7 @@
 # LEMO scene migration checkpoint — 2026-12-01
 
+**Historical source/native checkpoint at 02a40ab.** The later [99-adapter connection guide](LEMO_CONNECTED.md) and [current availability matrix](LEMO_ADAPTERS.json) supersede the port frontier below. All 99 now have adapters; 23 still have known missing local inputs. This retained report describes the original-source inventory/probe and separately qualified native Memphis film, not the current adapter registry.
+
 Branch: `feature/lemo-opuscar-integration`, PR #96. Owner requested a one-off continuation covering the scenes and a durable checkpoint. **The complete 99-scene native adaptation is not finished.** Memphis is now a real native AetherFilm provider, Bauhaus retains its earlier limited theme adaptation, and the other original demos have explicit source inventories and blockers rather than being presented as working AetherMotion styles.
 
 ## What actually works

@@ -1,6 +1,6 @@
 import {validateProject,validateTimeline} from '../core/timeline.js';
 import {scene3dAt} from '../core/science3d.js';
-import {LEMO_NATIVE,validateLemoScene} from '../core/lemo-scenes.js';
+import {lemoSpec,validateLemoScene} from '../core/lemo-scenes.js';
 import {evaluateGraph} from '../core/graph.js';
 import {emitCinematicAsset,handAnchor} from '../core/cinematography.js';
 import {createProjection} from '../visual/mesh.js';
@@ -52,8 +52,8 @@ export function inspectShot(source,timing=null,speech=null){
  // DUAL-02: a typography shot (compose-v2 composition, no assets by design) has no geometry on purpose; it is
  // reported for review, never silently. Any other shot without visible geometry stays a blocking error.
  // GPU-09: a 3D science visual has its own geometry (scene3dAt primitives), which counts.
- const lemo=s.lemo?LEMO_NATIVE[validateLemoScene(s.lemo).scene]:null;
- if(lemo)issues.push(issue('LEMO_PROVIDER_GEOMETRY','review',s.id,{triangles:lemo.triangles,meshes:lemo.meshes,scope:'provider geometry; final decoded still review required'}));
+ const lemo=s.lemo?lemoSpec(validateLemoScene(s.lemo)):null;
+ if(lemo)issues.push(issue('LEMO_PROVIDER_GEOMETRY','review',s.id,{triangles:lemo.triangles??null,meshes:lemo.meshes??null,...(lemo.kind?{sourceKind:lemo.kind}:{}),scope:'provider geometry; final decoded still review required'}));
  if(!vertices&&!lemo&&!(s.assets.length===0&&s.composition?.version==='compose-v2')&&!(s.scene3d&&scene3dAt(s.scene3d,.5).prims.length>0))issues.push(issue('EMPTY_GEOMETRY','error',s.id,0));
  if(!vertices&&s.assets.length===0&&s.composition?.version==='compose-v2')issues.push(issue('TYPOGRAPHY_SHOT','review',s.id,0));
  if(near)issues.push(issue('NEAR_PLANE_RISK','error',s.id,near));

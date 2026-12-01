@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "id": "lemo-lowpoly-island",
+  "title": "Low-poly Isometric Island",
+  "voice": "af_heart",
+  "format": "landscape-v1",
+  "renderProfile": "cinematic-v1",
+  "cinematic": {
+    "version": 1,
+    "lemo": "source-v1"
+  },
+  "shots": [
+    {
+      "id": "scene",
+      "template": "cinematic-graph",
+      "backend": "three",
+      "durationFrames": 360,
+      "transitionFrames": 0,
+      "narration": [
+        "AetherMotion presents the Low-poly Isometric Island scene."
+      ],
+      "heading": "Low-poly Isometric Island",
+      "subheading": "Local LEMO scene adaptation",
+      "titles": "none",
+      "environment": "laboratory",
+      "camera": {},
+      "assets": [],
+      "effects": [],
+      "lemo": {
+        "version": 2,
+        "scene": "lowpoly-island",
+        "from": 15.899999999999999,
+        "to": 27.9
+      }
+    }
+  ]
+}
