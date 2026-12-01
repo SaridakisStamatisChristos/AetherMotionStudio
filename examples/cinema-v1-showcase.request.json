@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "id": "cinema-v1-showcase",
+  "topic": "Eight original cinematic illustrations",
+  "seconds": 60,
+  "audience": "general audience",
+  "tone": "calm",
+  "style": "cinematic visual anthology",
+  "language": "en-us",
+  "voice": "am_michael",
+  "backend": "cpu",
+  "profile": "polished",
+  "seed": 7,
+  "content": "typography-v1",
+  "font": "inter",
+  "theme": "aether-v1",
+  "format": "landscape-v1",
+  "titles": "none",
+  "script": "Beyond the atmosphere, a rising sun illuminates the curved edge of a distant world. Back on Earth, the last light travels across mountain ridges and a quiet lake. A solitary monument stands against the warm curves of an imagined desert landscape. Under the ocean surface, shafts of light descend into a landscape of blue shadows. At another scale, an intricate silicon circuit becomes a miniature landscape of glowing pathways. An abstract constellation connects points of light into a visual metaphor for information. A repeating architectural vault leads the eye toward a single distant source of light. Finally, luminous ribbons overlap and flow through a dark field in an abstract composition.",
+  "visuals": [
+    {
+      "at": "Beyond the atmosphere, a rising sun illuminates the curved edge of a distant world.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0.02,
+              0.02,
+              0.96,
+              0.96
+            ],
+            "media": "cinema-orbital-dawn-v1",
+            "alt": "A blue planet with swirling atmospheric clouds and a golden sunrise on its limb.",
+            "fit": "cover",
+            "focus": [
+              0.67,
+              0.52
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.67,
+                "y": 0.52,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.67,
+                "y": 0.52,
+                "zoom": 1.12
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "Back on Earth, the last light travels across mountain ridges and a quiet lake.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0.02,
+              0.02,
+              0.96,
+              0.96
+            ],
+            "media": "cinema-alpine-ember-v1",
+            "alt": "Layered alpine ridges, glacial summits and a warm sunset reflected in a dark lake.",
+            "fit": "cover",
+            "focus": [
+              0.66,
+              0.47
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.66,
+                "y": 0.47,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.66,
+                "y": 0.47,
+                "zoom": 1.12
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "A solitary monument stands against the warm curves of an imagined desert landscape.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0.02,
+              0.02,
+              0.96,
+              0.96
+            ],
+            "media": "cinema-desert-monolith-v1",
+            "alt": "A solitary black geometric monolith among sculpted amber dunes at dusk.",
+            "fit": "cover",
+            "focus": [
+              0.68,
+              0.54
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.68,
+                "y": 0.54,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.68,
+                "y": 0.54,
+                "zoom": 1.12
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "Under the ocean surface, shafts of light descend into a landscape of blue shadows.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0.02,
+              0.02,
+              0.96,
+              0.96
+            ],
+            "media": "cinema-abyssal-light-v1",
+            "alt": "Deep blue underwater light shafts descending over a luminous reef.",
+            "fit": "cover",
+            "focus": [
+              0.64,
+              0.52
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.64,
+                "y": 0.52,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.64,
+                "y": 0.52,
+                "zoom": 1.12
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "At another scale, an intricate silicon circuit becomes a miniature landscape of glowing pathways.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0.02,
+              0.02,
+              0.96,
+              0.96
+            ],
+            "media": "cinema-silicon-city-v1",
+            "alt": "An oblique microchip with luminous copper traces and engraved circuitry.",
+            "fit": "cover",
+            "focus": [
+              0.66,
+              0.53
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.66,
+                "y": 0.53,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.66,
+                "y": 0.53,
+                "zoom": 1.12
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "An abstract constellation connects points of light into a visual metaphor for information.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0.02,
+              0.02,
+              0.96,
+              0.96
+            ],
+            "media": "cinema-neural-constellation-v1",
+            "alt": "A luminous abstract network of filaments and nodes against a deep blue field.",
+            "fit": "cover",
+            "focus": [
+              0.65,
+              0.5
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.65,
+                "y": 0.5,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.65,
+                "y": 0.5,
+                "zoom": 1.12
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "A repeating architectural vault leads the eye toward a single distant source of light.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0.02,
+              0.02,
+              0.96,
+              0.96
+            ],
+            "media": "cinema-amber-vault-v1",
+            "alt": "A dramatic receding geometric vault illuminated by warm brass edges.",
+            "fit": "cover",
+            "focus": [
+              0.66,
+              0.5
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.66,
+                "y": 0.5,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.66,
+                "y": 0.5,
+                "zoom": 1.12
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "Finally, luminous ribbons overlap and flow through a dark field in an abstract composition.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0.02,
+              0.02,
+              0.96,
+              0.96
+            ],
+            "media": "cinema-quantum-ribbons-v1",
+            "alt": "Layered iridescent flowing ribbons with teal and violet light on a dark stage.",
+            "fit": "cover",
+            "focus": [
+              0.65,
+              0.5
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.65,
+                "y": 0.5,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.65,
+                "y": 0.5,
+                "zoom": 1.12
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

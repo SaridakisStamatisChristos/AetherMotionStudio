@@ -1,0 +1,148 @@
+{
+  "version": "cinema-v1",
+  "assets": [
+    {
+      "id": "cinema-orbital-dawn-v1",
+      "title": "Orbital dawn",
+      "category": "Space",
+      "alt": "A blue planet with swirling atmospheric clouds and a golden sunrise on its limb.",
+      "focus": [
+        0.67,
+        0.52
+      ],
+      "file": "orbital-dawn.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1466591,
+      "gitBlobSha": "c68fc14986eba59414c2a0bd60661ad0ae2d145e",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Cinema v1."
+    },
+    {
+      "id": "cinema-alpine-ember-v1",
+      "title": "Alpine ember",
+      "category": "Nature",
+      "alt": "Layered alpine ridges, glacial summits and a warm sunset reflected in a dark lake.",
+      "focus": [
+        0.66,
+        0.47
+      ],
+      "file": "alpine-ember.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1371194,
+      "gitBlobSha": "1b0629a79512947eb5b9f7751968f50d75058ff7",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Cinema v1."
+    },
+    {
+      "id": "cinema-desert-monolith-v1",
+      "title": "Desert monolith",
+      "category": "Architecture",
+      "alt": "A solitary black geometric monolith among sculpted amber dunes at dusk.",
+      "focus": [
+        0.68,
+        0.54
+      ],
+      "file": "desert-monolith.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1253131,
+      "gitBlobSha": "733b0d261a2471d554d60efb6697d05e79174945",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Cinema v1."
+    },
+    {
+      "id": "cinema-abyssal-light-v1",
+      "title": "Abyssal light",
+      "category": "Ocean",
+      "alt": "Deep blue underwater light shafts descending over a luminous reef.",
+      "focus": [
+        0.64,
+        0.52
+      ],
+      "file": "abyssal-light.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1440206,
+      "gitBlobSha": "af33dd4269f14cbc8b1024063ba706a59f9efd1b",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Cinema v1."
+    },
+    {
+      "id": "cinema-silicon-city-v1",
+      "title": "Silicon city",
+      "category": "Technology",
+      "alt": "An oblique microchip with luminous copper traces and engraved circuitry.",
+      "focus": [
+        0.66,
+        0.53
+      ],
+      "file": "silicon-city.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1607496,
+      "gitBlobSha": "43aa5215ef2f09e7db14732118602ece134a07b7",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Cinema v1."
+    },
+    {
+      "id": "cinema-neural-constellation-v1",
+      "title": "Neural constellation",
+      "category": "Science",
+      "alt": "A luminous abstract network of filaments and nodes against a deep blue field.",
+      "focus": [
+        0.65,
+        0.5
+      ],
+      "file": "neural-constellation.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1340330,
+      "gitBlobSha": "bb39a532373c91a26c162c72b8313d46e59e9d00",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Cinema v1."
+    },
+    {
+      "id": "cinema-amber-vault-v1",
+      "title": "Amber vault",
+      "category": "Architecture",
+      "alt": "A dramatic receding geometric vault illuminated by warm brass edges.",
+      "focus": [
+        0.66,
+        0.5
+      ],
+      "file": "amber-vault.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1399810,
+      "gitBlobSha": "1df18657a86e96241b4bb4dde4e5ca5c87a7a8e5",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Cinema v1."
+    },
+    {
+      "id": "cinema-quantum-ribbons-v1",
+      "title": "Quantum ribbons",
+      "category": "Abstract",
+      "alt": "Layered iridescent flowing ribbons with teal and violet light on a dark stage.",
+      "focus": [
+        0.65,
+        0.5
+      ],
+      "file": "quantum-ribbons.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1431052,
+      "gitBlobSha": "1c1652cb6d56769341c0be246d671d9d9cfeeed5",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Cinema v1."
+    }
+  ],
+  "contactSheet": {
+    "file": "contact-sheet.png",
+    "width": 960,
+    "height": 270,
+    "gitBlobSha": "7d024fc84421bb53cfdc6087b1244da5ae1b181a",
+    "bytes": 490846
+  }
+}
