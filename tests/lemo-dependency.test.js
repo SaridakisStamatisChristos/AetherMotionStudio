@@ -9,7 +9,7 @@ const actual=readLock();
 function fixture(t){
  const root=mkdtempSync(join(tmpdir(),'aether-lemo-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
  const lock=structuredClone(actual),data=new Map();
- for(const f of [...lock.files,...lock.references]){const bytes=Buffer.from('fixture '+f.path+'\n');f.bytes=bytes.length;f.gitBlob=blobHash(bytes);data.set(f.path,bytes);}
+ for(const f of [...lock.files,...lock.references,...lock.inspection??[]]){const bytes=Buffer.from('fixture '+f.path+'\n');f.bytes=bytes.length;f.gitBlob=blobHash(bytes);data.set(f.path,bytes);}
  const save=()=>writeFileSync(join(root,'lemo-lock.json'),JSON.stringify(lock));save();
  const fetcher=async url=>{assert.ok(url.startsWith('https://raw.githubusercontent.com/'+lock.repository+'/'+lock.commit+'/'));const path=url.split('/'+lock.commit+'/')[1];assert.ok(data.has(path));return new Response(data.get(path));};
  return {root,lock,data,save,fetcher};
@@ -46,6 +46,21 @@ test('LEMO references are separately opt-in and verified; no demo assets are dow
  const f=fixture(t);const result=await installLemo({...f,references:true});
  assert.equal(result.files,213);verifyLemo({...f,references:true});
  assert.ok(!existsSync(join(f.root,CACHE,'styles/blueprint/demo')));
+});
+test('LEMO demo inspection is explicit, sparse and pinned; cached scripts are data and never executed',async t=>{
+ const f=fixture(t);assert.equal(f.lock.inspection.length,109);
+ await installLemo({...f,inspection:true});verifyLemo({...f,inspection:true});
+ assert.ok(existsSync(cachePath(f.root,'styles/memphis-diorama/demo/main.js')));
+ assert.ok(!existsSync(join(f.root,CACHE,'styles/paper-popup/demo/assets')));
+ await installLemo({...f,inspection:true,fetcher:()=>{throw Error('No network needed after inspection setup');}});
+ writeFileSync(cachePath(f.root,'styles/memphis-diorama/demo/main.js'),'bad');
+ assert.throws(()=>verifyLemo({...f,inspection:true}),/checksum/);
+});
+test('LEMO inspection refuses unrelated styles, traversal, extra executables and oversized poster pins',()=>{
+ for(const path of ['styles/other/demo/main.js','styles/memphis-diorama/demo/../main.js','styles/memphis-diorama/demo/run.exe','styles/paper-popup/demo/assets/model.glb']){
+  const lock=structuredClone(actual);lock.inspection[0].path=path;assert.throws(()=>validateLock(lock),/Invalid LEMO file pin/);
+ }
+ const lock=structuredClone(actual);lock.inspection[0].bytes=2097153;assert.throws(()=>validateLock(lock),/Invalid LEMO file pin/);
 });
 test('LEMO refuses failed, oversized and corrupted downloads before importing code',async t=>{
  for(const fetcher of [async()=>new Response('no',{status:404}),async()=>new Response('x'.repeat(1000)),async()=>new Response('bad')]){

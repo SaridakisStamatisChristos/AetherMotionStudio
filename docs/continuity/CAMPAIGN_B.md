@@ -1,5 +1,7 @@
 # Campaign B: GPU-First Cinematic Expansion (status tracker)
 
+**LEMO continuation, 2026-12-01:** owner selected Memphis Diorama after rejecting the limited Bauhaus look as a demonstration of richer backgrounds. Pinned sparse source expanded; world/materials/animation/camera/post separated without creating a renderer. Original/separated still parity verified; 707 JS pass + 1 Windows skip. Owner-requested 24-second component motion preview with local Kokoro is available. This is not a new qualified Campaign B capability or AetherFilm output; backend/profile/Studio wiring remains next. [Details](../integrations/LEMO_MEMPHIS.md). No merge/tag/release.
+
 **Successor checkpoint (2026-12-01):** Campaign B remains complete/tagged. Main 43573eb includes aids-v2 PR #95. Owner-authorized follow-up on `feature/lemo-opuscar-integration`: pinned optional LEMO toolkit, private local reference library, local Kokoro, first `lemo-bauhaus-v1` adaptation. Native pair lemo01-area-r3 succeeded (630 frames / 21 s each, one speech preparation, 0 errors/0 warnings, clean glitches). Shared 2D picture is explicitly declared; original 3D comparison gates preserved. See [contract and evidence](../integrations/LEMO_OPUSCAR.md). Owner review/merge pending; no new Campaign B milestone or automatic native CI.
 
 Successor review record: code 5896187, PR #96 open; test-only CI 46609544712 succeeded. Local: 699 JS pass + 1 Windows skip, 88 Python pass. No merge or further render authorized.

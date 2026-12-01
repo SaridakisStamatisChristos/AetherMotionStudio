@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "source": "SaridakisStamatisChristos/lemo-opuscar",
+  "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+  "style": "memphis-diorama",
+  "license": "MIT",
+  "author": "Eian (EianLu), contributed to LEMO OpusCar; Lemomo (LemoLab)",
+  "sourceFiles": [
+    {
+      "path": "styles/memphis-diorama/demo/main.js",
+      "gitBlob": "33ec8d97c5e6a986535dd5f3c52a75bba3fee42a",
+      "bytes": 47310,
+      "sha256": "d007d785dc7a83baef4856fd161f76ae33c9e632ac25fde54b6a35379532fb7c"
+    },
+    {
+      "path": "styles/memphis-diorama/demo/memphis.js",
+      "gitBlob": "9a89b21d310cc8024a960b27964d8e132921a905",
+      "bytes": 18439,
+      "sha256": "d81fcd1823a083726de20e65c82007cad83fab2a6b3c6b0fb5b98d67d32b32fd"
+    },
+    {
+      "path": "styles/memphis-diorama/demo/people.js",
+      "gitBlob": "b71e5ea310986a7adac7cd94908dec3edb50cbf6",
+      "bytes": 2206,
+      "sha256": "1cb0c6c3525fa7e9a15dbeff73496b3482e45b4dcd94595ddac2e12cdb880e24"
+    }
+  ],
+  "changes": [
+    "Separated world, material instance state, people, animation, camera and host-renderer post passes",
+    "Removed standalone browser boot, page globals, narration, fonts and type",
+    "Isolated material uniforms and people caches per world; added explicit disposal and bounded frame addressing",
+    "Original world construction, shaders, camera path and seasonal formulas retained"
+  ],
+  "outputs": {
+    "constants.js": "c1644ac57e18115f7dbe363adfd250487feb4517e0f4adcec2438c0b7dcdd8e9",
+    "materials.js": "9023fd1cab2252e27ee3d15a93a215225f8ba8404ae1fa48135ca18453a8fe09",
+    "geometry.js": "d831be967366abe27c4ac67716b9a9c5a9e4aec6bd345a3ca44c5c8080039821",
+    "people.js": "ea47e9433d36325f71073f00f7c7a925d94075cd425e60eb010a8e741660ac88",
+    "world.js": "5e0efbaa24eaf15010d7c0cfff3205d70f3f48ee7ea8c14cd545aec30b7e1346",
+    "animation.js": "c0d3c19f02691164587aa9548b40c200876757b4b9fa191c25edfa180d6a7266",
+    "camera.js": "b1e3cf4a0377d0310bf4bed90f79afe6edf12b0f3bd3fad8146dd33eb4fc2e72",
+    "post.js": "616c449e5a7a7e2e70ac07baa17cb61b57d134eddb44cd18b3488aa33b52a88c",
+    "LICENSE.txt": "a0149a4f8a325ed1573f59cab481009a7bece9eb2ef7a1322999f63817a3fcb8"
+  }
+}

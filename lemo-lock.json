@@ -82,6 +82,553 @@
       "bytes": 5759
     }
   ],
+  "inspection": [
+    {
+      "path": "styles/lowpoly-island/DEMO.md",
+      "gitBlob": "a69c70b2782433c080ff8b1adac4562cd4028209",
+      "bytes": 10098
+    },
+    {
+      "path": "styles/lowpoly-island/demo/CREDITS",
+      "gitBlob": "8ec12bea26b73982004a028fcc6ae63cfaf54344",
+      "bytes": 773
+    },
+    {
+      "path": "styles/lowpoly-island/demo/build.sh",
+      "gitBlob": "bcbdf874635604d07c6a9242b68b184df86d8ac7",
+      "bytes": 1408
+    },
+    {
+      "path": "styles/lowpoly-island/demo/index.html",
+      "gitBlob": "49ec9c15555e1025e59f96745d434138d60353dc",
+      "bytes": 563
+    },
+    {
+      "path": "styles/lowpoly-island/demo/main.js",
+      "gitBlob": "4c4d06e78d27f632fee454ee487738b09961099c",
+      "bytes": 15223
+    },
+    {
+      "path": "styles/lowpoly-island/demo/post.js",
+      "gitBlob": "2d949724aa5e9810a6d36cdb71e076b9e3a2e633",
+      "bytes": 7067
+    },
+    {
+      "path": "styles/lowpoly-island/demo/sea.js",
+      "gitBlob": "ebbba5b14959341296b68b9f42af7e2a7bcd2ee0",
+      "bytes": 5409
+    },
+    {
+      "path": "styles/lowpoly-island/demo/story.js",
+      "gitBlob": "2a1665fce675b2b519082634aae1366c04d364c2",
+      "bytes": 5162
+    },
+    {
+      "path": "styles/lowpoly-island/demo/world.js",
+      "gitBlob": "cf2bac4584e569502f95e95dc4f4c0958f149e6b",
+      "bytes": 39012
+    },
+    {
+      "path": "styles/lowpoly-island/poster.jpg",
+      "gitBlob": "bad6640c360df2f00caeebdbf2ef95f299aca0b1",
+      "bytes": 157687
+    },
+    {
+      "path": "styles/memphis-diorama/DEMO.md",
+      "gitBlob": "b9f6c97865030d15cef5191b4f55757523a1c5e9",
+      "bytes": 14209
+    },
+    {
+      "path": "styles/memphis-diorama/demo/CREDITS",
+      "gitBlob": "7a7e43d6afd6f6dcc6ee67e2ae81cc3eec7c8937",
+      "bytes": 1178
+    },
+    {
+      "path": "styles/memphis-diorama/demo/build.sh",
+      "gitBlob": "d3adc9203b6e9d995e18160e3a2298de89b78c13",
+      "bytes": 1897
+    },
+    {
+      "path": "styles/memphis-diorama/demo/index.html",
+      "gitBlob": "4b4cddc11e08a786091182864a795bff72572c31",
+      "bytes": 562
+    },
+    {
+      "path": "styles/memphis-diorama/demo/main.js",
+      "gitBlob": "33ec8d97c5e6a986535dd5f3c52a75bba3fee42a",
+      "bytes": 47310
+    },
+    {
+      "path": "styles/memphis-diorama/demo/memphis.js",
+      "gitBlob": "9a89b21d310cc8024a960b27964d8e132921a905",
+      "bytes": 18439
+    },
+    {
+      "path": "styles/memphis-diorama/demo/people.js",
+      "gitBlob": "b71e5ea310986a7adac7cd94908dec3edb50cbf6",
+      "bytes": 2206
+    },
+    {
+      "path": "styles/memphis-diorama/poster.jpg",
+      "gitBlob": "8e0376a4bc3d8e82bc5c247d5026f601b010dac7",
+      "bytes": 549029
+    },
+    {
+      "path": "styles/crayon-world/DEMO.md",
+      "gitBlob": "8487e18470d45a432b650132f2154d561eeb0e7f",
+      "bytes": 9328
+    },
+    {
+      "path": "styles/crayon-world/demo/CREDITS",
+      "gitBlob": "b047f90ad6c065ef891564b2ef936999a49c2f9c",
+      "bytes": 1481
+    },
+    {
+      "path": "styles/crayon-world/demo/build.sh",
+      "gitBlob": "38625be4889bdc8c3b4ce0bc0fdc045004d905ca",
+      "bytes": 3431
+    },
+    {
+      "path": "styles/crayon-world/demo/engine/crayon.js",
+      "gitBlob": "9a6d0b46d9de1635c076e9ab5cabb3297fb5cb2e",
+      "bytes": 17513
+    },
+    {
+      "path": "styles/crayon-world/demo/engine/gl.js",
+      "gitBlob": "ad051a3f74e76829bef01ee890a36ab74a0cf22d",
+      "bytes": 18732
+    },
+    {
+      "path": "styles/crayon-world/demo/engine/npr.js",
+      "gitBlob": "6ef38d5ecb7341c836eed78af6a06271e8f8fc34",
+      "bytes": 7714
+    },
+    {
+      "path": "styles/crayon-world/demo/film.js",
+      "gitBlob": "f0e24db0743284980c2e37acac3e95dd4e37045c",
+      "bytes": 38255
+    },
+    {
+      "path": "styles/crayon-world/demo/index.html",
+      "gitBlob": "348abf2f8c51203d526f8609234239d93ee8238e",
+      "bytes": 541
+    },
+    {
+      "path": "styles/crayon-world/demo/main.js",
+      "gitBlob": "249f84ccd5068f2715b193d6afd8558f19ff9780",
+      "bytes": 390
+    },
+    {
+      "path": "styles/crayon-world/poster.jpg",
+      "gitBlob": "88dc6a01329f867747fa199e0694a40bccc6a20a",
+      "bytes": 598143
+    },
+    {
+      "path": "styles/paper-popup/DEMO.md",
+      "gitBlob": "d20fe54a45e326028b48675d191d4ef0dc036580",
+      "bytes": 24930
+    },
+    {
+      "path": "styles/paper-popup/demo/CREDITS",
+      "gitBlob": "a899a9cf9b6ad8d1d95564f94a61d5a49e8e64c7",
+      "bytes": 3151
+    },
+    {
+      "path": "styles/paper-popup/demo/actors.js",
+      "gitBlob": "4280b41d6830a07cefd58a5723a61abaf4f5a5e7",
+      "bytes": 6780
+    },
+    {
+      "path": "styles/paper-popup/demo/art.js",
+      "gitBlob": "fd0197ae6d89595967d46ef290c6456686331f3c",
+      "bytes": 34405
+    },
+    {
+      "path": "styles/paper-popup/demo/book.js",
+      "gitBlob": "245f2d0211a3dfca0ada0cced7a5c67a38fde2a1",
+      "bytes": 9220
+    },
+    {
+      "path": "styles/paper-popup/demo/build.sh",
+      "gitBlob": "a294242ca9f07949bde7a13a2fb7329f2ce79ac2",
+      "bytes": 5787
+    },
+    {
+      "path": "styles/paper-popup/demo/cutmesh.js",
+      "gitBlob": "2477ac0ed3a4d352a60b51714442c8298f9c55a4",
+      "bytes": 3648
+    },
+    {
+      "path": "styles/paper-popup/demo/hud.js",
+      "gitBlob": "8158342e6d7e4ea130f985b1361989dbc14baad0",
+      "bytes": 9411
+    },
+    {
+      "path": "styles/paper-popup/demo/index.html",
+      "gitBlob": "6707ebdb44ad18beba63e5a370b669f8b2d43059",
+      "bytes": 578
+    },
+    {
+      "path": "styles/paper-popup/demo/lib.js",
+      "gitBlob": "d36f1b2c0c0061dd3e8e54c93858ee7863919474",
+      "bytes": 2783
+    },
+    {
+      "path": "styles/paper-popup/demo/main.js",
+      "gitBlob": "5ba3548644883d383b74b4885a661526c9ca0810",
+      "bytes": 40357
+    },
+    {
+      "path": "styles/paper-popup/demo/package.json",
+      "gitBlob": "17558abdc045c7d88ff765c6b10713b78dea3040",
+      "bytes": 331
+    },
+    {
+      "path": "styles/paper-popup/demo/paper.js",
+      "gitBlob": "36e2325a7032cd248f6dcf55853912d0ec7f79de",
+      "bytes": 4793
+    },
+    {
+      "path": "styles/paper-popup/demo/post.js",
+      "gitBlob": "7c5450d6ed7172188dccfce87125e93c0d9e0c47",
+      "bytes": 4827
+    },
+    {
+      "path": "styles/paper-popup/demo/sets.js",
+      "gitBlob": "f9a90f9c46c4cd9f6b1067f3682360824299759e",
+      "bytes": 16136
+    },
+    {
+      "path": "styles/paper-popup/demo/story.js",
+      "gitBlob": "cf218fcb652e27d891f7de826e6bffcaa0ed93f9",
+      "bytes": 5680
+    },
+    {
+      "path": "styles/paper-popup/poster.jpg",
+      "gitBlob": "e377ca83708467f48424bfd3cd57e3dd9dbb8175",
+      "bytes": 309110
+    },
+    {
+      "path": "styles/tilt-shift/DEMO.md",
+      "gitBlob": "f4b2b99cbcc88abd4d5cb8e189d2a8cbc6759e15",
+      "bytes": 8422
+    },
+    {
+      "path": "styles/tilt-shift/demo/CREDITS",
+      "gitBlob": "dfc2fa41032f97b5bc99b4070c5d111f36133c45",
+      "bytes": 767
+    },
+    {
+      "path": "styles/tilt-shift/demo/build.sh",
+      "gitBlob": "46af272277ca49c8f9ea6c1268496d1ea31fc1c6",
+      "bytes": 1478
+    },
+    {
+      "path": "styles/tilt-shift/demo/city.js",
+      "gitBlob": "eabf73874f6054e0fcdb88b21ff8d99d755293ae",
+      "bytes": 40951
+    },
+    {
+      "path": "styles/tilt-shift/demo/ducks.js",
+      "gitBlob": "a10512f06c4bb5e1a94206eab1a42d8c05da388f",
+      "bytes": 10038
+    },
+    {
+      "path": "styles/tilt-shift/demo/geo.js",
+      "gitBlob": "cbe96b5366a6f5d8e6c8d1249fb8b58f3f8804fe",
+      "bytes": 6180
+    },
+    {
+      "path": "styles/tilt-shift/demo/index.html",
+      "gitBlob": "06eee6c45970ba29f96a84d431efdeb1d9a132b6",
+      "bytes": 561
+    },
+    {
+      "path": "styles/tilt-shift/demo/main.js",
+      "gitBlob": "55622bc8d746b31ffc61fe1acd10bfeabd84916d",
+      "bytes": 31300
+    },
+    {
+      "path": "styles/tilt-shift/demo/post.js",
+      "gitBlob": "a4791b2b9e8b6fd3c687e1b0e725b256cecb7272",
+      "bytes": 8134
+    },
+    {
+      "path": "styles/tilt-shift/demo/sky.js",
+      "gitBlob": "f571f6c25b108f1f97bd958653b73e1d5f0326e1",
+      "bytes": 6528
+    },
+    {
+      "path": "styles/tilt-shift/demo/story.js",
+      "gitBlob": "9d73570c2640949d4fd5d732d4081b4003d707a5",
+      "bytes": 3221
+    },
+    {
+      "path": "styles/tilt-shift/demo/traffic.js",
+      "gitBlob": "f92d27eb59d22b6c988014c82e8ce98e27448552",
+      "bytes": 18432
+    },
+    {
+      "path": "styles/tilt-shift/demo/train.js",
+      "gitBlob": "88a3b4491381c36a9fa8c088367969c476c941d5",
+      "bytes": 3361
+    },
+    {
+      "path": "styles/tilt-shift/poster.jpg",
+      "gitBlob": "15815633fc75f272a8b07f0fb8aa4f872877e8ed",
+      "bytes": 327144
+    },
+    {
+      "path": "styles/cel-anime-80s/DEMO.md",
+      "gitBlob": "f117e5bb95cdea81587ef4971253005a5fe72380",
+      "bytes": 11129
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/CREDITS",
+      "gitBlob": "5a06b8c9e4d87a266d530b245b38d4436c88814c",
+      "bytes": 1105
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/bg.js",
+      "gitBlob": "0b3e6b66f1edd609dee86e08f01e2549a0773542",
+      "bytes": 16675
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/build.sh",
+      "gitBlob": "807805c4c8d4e02aeb54a936b55c28d88fa31e97",
+      "bytes": 4201
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/cel.js",
+      "gitBlob": "32511673413607969fd9b8954be50288917cacef",
+      "bytes": 5809
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/fx.js",
+      "gitBlob": "232bb4ae0f0ec6ff49fcd3d1c80cb01c0955859f",
+      "bytes": 6031
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/hands.js",
+      "gitBlob": "8ca7c93c3f77bb23ae00844e62b067775829f268",
+      "bytes": 2567
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/head80.js",
+      "gitBlob": "c43e8c882da2a03a70e8b5e7154df03310f9fe04",
+      "bytes": 24208
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/hud.js",
+      "gitBlob": "627f21972d2303cb31efe2e317fbfbc5f1743dfd",
+      "bytes": 1692
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/index.html",
+      "gitBlob": "340c5cf08b4e54551d346824e100c74931d715c9",
+      "bytes": 375
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/main.js",
+      "gitBlob": "2d14a2908907a6097ca26fcf2034975ea26687ba",
+      "bytes": 4754
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/pal.js",
+      "gitBlob": "2023dcf9293d775530246223f9b3d7b55b92cec7",
+      "bytes": 3127
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/post.js",
+      "gitBlob": "2947d398a2d2c92a5e0f5df092a5dfe3461f01cc",
+      "bytes": 10466
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/rider.js",
+      "gitBlob": "c8275cfb97300165bd4a2bf69c6fafc69cf8aa7d",
+      "bytes": 11736
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/scenes1.js",
+      "gitBlob": "69d37d085a1987db56c30dee26cb033d4706c1dd",
+      "bytes": 14050
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/scenes2.js",
+      "gitBlob": "8ba7da5afb391d5f6660dd5a91af6fcddc1ed494",
+      "bytes": 19054
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/scenes3.js",
+      "gitBlob": "ed1408ded2eb34dafdedf6b51b5dea304b00e40a",
+      "bytes": 27081
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/scenes4.js",
+      "gitBlob": "9ac3e51a9788d74d5f8387c701e43a71f5f9f9ae",
+      "bytes": 17710
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/shots.js",
+      "gitBlob": "4431cc7b3fa6b8d994e23ebd7ff92333bafe5141",
+      "bytes": 7603
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/story.js",
+      "gitBlob": "072cbed2837e9c1d83b4e64372d28d8551626c7d",
+      "bytes": 3127
+    },
+    {
+      "path": "styles/cel-anime-80s/demo/test.js",
+      "gitBlob": "5cb58bc9eca465932084bcecd643327231943809",
+      "bytes": 2350
+    },
+    {
+      "path": "styles/cel-anime-80s/poster.jpg",
+      "gitBlob": "b077b67f125d1cfedc91733f1bd756b0642c2a42",
+      "bytes": 225217
+    },
+    {
+      "path": "styles/hd-2d/DEMO.md",
+      "gitBlob": "49bdfb25791b1f0b9e673071fc07029aa426dab5",
+      "bytes": 25592
+    },
+    {
+      "path": "styles/hd-2d/demo/CREDITS",
+      "gitBlob": "a2617b0a134470964bcc5519b7ad90b49390bac4",
+      "bytes": 2046
+    },
+    {
+      "path": "styles/hd-2d/demo/build.sh",
+      "gitBlob": "ad925e776b813362d72abd935dbf467153474acc",
+      "bytes": 4353
+    },
+    {
+      "path": "styles/hd-2d/demo/chars.js",
+      "gitBlob": "5f873ad81bb9822694a8a634ff120828276eb1b2",
+      "bytes": 13883
+    },
+    {
+      "path": "styles/hd-2d/demo/cliff.js",
+      "gitBlob": "f4e707012cce0a0dda62a55a6a565cb1a845a948",
+      "bytes": 29856
+    },
+    {
+      "path": "styles/hd-2d/demo/forest.js",
+      "gitBlob": "e740da9879ef9c3c9d0d1db5db76eb4270f2e548",
+      "bytes": 12071
+    },
+    {
+      "path": "styles/hd-2d/demo/forest_art.js",
+      "gitBlob": "bbbe7327029e2ec9cf95bd005c9782d7e43e1071",
+      "bytes": 5926
+    },
+    {
+      "path": "styles/hd-2d/demo/fx.js",
+      "gitBlob": "d2d072dd1ba518d2ed18bcd3481fe0f3c462489c",
+      "bytes": 13318
+    },
+    {
+      "path": "styles/hd-2d/demo/harbor.js",
+      "gitBlob": "c1d7ab1197d792e679c85c4778b269b4afb0bd54",
+      "bytes": 22104
+    },
+    {
+      "path": "styles/hd-2d/demo/index.html",
+      "gitBlob": "03d2233f0575ca52171967b218723bdc8af3d3f6",
+      "bytes": 557
+    },
+    {
+      "path": "styles/hd-2d/demo/kit.js",
+      "gitBlob": "8c6b62a38b9a018b0e54ac6d08d4d1f6a0346100",
+      "bytes": 10045
+    },
+    {
+      "path": "styles/hd-2d/demo/main.js",
+      "gitBlob": "7326d22df047c9143d0699ed288a8ba9f0404695",
+      "bytes": 3407
+    },
+    {
+      "path": "styles/hd-2d/demo/post_ts.js",
+      "gitBlob": "14b31ea16fbb87a393393804ad5e713c5f729106",
+      "bytes": 7263
+    },
+    {
+      "path": "styles/hd-2d/demo/px.js",
+      "gitBlob": "e0d6bff82aae704f40181974414ce971085e7099",
+      "bytes": 12560
+    },
+    {
+      "path": "styles/hd-2d/demo/story.js",
+      "gitBlob": "ee608eeb845f35e4f8508e383abd4da9d57cf2d9",
+      "bytes": 1690
+    },
+    {
+      "path": "styles/hd-2d/demo/tools/sheet/index.html",
+      "gitBlob": "7b7db2e0aa4ca7c06d24924d96e4ea10ab43ef61",
+      "bytes": 1285
+    },
+    {
+      "path": "styles/hd-2d/demo/ui.js",
+      "gitBlob": "9673767c34921a78caac1c410040262555fb2608",
+      "bytes": 8659
+    },
+    {
+      "path": "styles/hd-2d/poster.jpg",
+      "gitBlob": "94975edd36e08ae371b8a9fef6c8ab7c02b5e705",
+      "bytes": 109374
+    },
+    {
+      "path": "styles/watercolor/DEMO.md",
+      "gitBlob": "fc48cbb111e8a4414642f56f467e18c408e97bd3",
+      "bytes": 23565
+    },
+    {
+      "path": "styles/watercolor/demo/CREDITS",
+      "gitBlob": "6d75ec05d8d21fb6d042d2336596710f39b17d23",
+      "bytes": 2565
+    },
+    {
+      "path": "styles/watercolor/demo/aus.js",
+      "gitBlob": "9da8e62829c2ec92cd7d566437d9e7213fb15bd4",
+      "bytes": 23419
+    },
+    {
+      "path": "styles/watercolor/demo/build.sh",
+      "gitBlob": "3b25428cf5c77d7c22d29a79426f6347c3ab1021",
+      "bytes": 4804
+    },
+    {
+      "path": "styles/watercolor/demo/engine.js",
+      "gitBlob": "bdf7b58a583965565c8ad740e84376020d1d4804",
+      "bytes": 8486
+    },
+    {
+      "path": "styles/watercolor/demo/index.html",
+      "gitBlob": "df267316a3c9006b54f73e07e116f603278c9800",
+      "bytes": 421
+    },
+    {
+      "path": "styles/watercolor/demo/main.js",
+      "gitBlob": "4423e29f9f6b87f578f55ab0a79a8c1d4b6aaeaf",
+      "bytes": 19065
+    },
+    {
+      "path": "styles/watercolor/demo/plants.js",
+      "gitBlob": "3b64b987837924e9e6e2f7cc815cf0507610c230",
+      "bytes": 14039
+    },
+    {
+      "path": "styles/watercolor/demo/scene.js",
+      "gitBlob": "e7c03321d41c24bf361db2ac5249721bc09e74af",
+      "bytes": 35336
+    },
+    {
+      "path": "styles/watercolor/poster.jpg",
+      "gitBlob": "d5cd7876f1e075c0eb1c801bf0e81f739e7eac04",
+      "bytes": 392393
+    }
+  ],
   "references": [
     {
       "path": "DIRECTOR.md",

@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "date": "2026-12-01",
+  "base": "db1ff98a126577cbc346b74748fa7c4d33afe9b0",
+  "branch": "feature/lemo-opuscar-integration",
+  "source": {
+    "version": 1,
+    "source": "SaridakisStamatisChristos/lemo-opuscar",
+    "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+    "style": "memphis-diorama",
+    "license": "MIT",
+    "author": "Eian (EianLu), contributed to LEMO OpusCar; Lemomo (LemoLab)",
+    "sourceFiles": [
+      {
+        "path": "styles/memphis-diorama/demo/main.js",
+        "gitBlob": "33ec8d97c5e6a986535dd5f3c52a75bba3fee42a",
+        "bytes": 47310,
+        "sha256": "d007d785dc7a83baef4856fd161f76ae33c9e632ac25fde54b6a35379532fb7c"
+      },
+      {
+        "path": "styles/memphis-diorama/demo/memphis.js",
+        "gitBlob": "9a89b21d310cc8024a960b27964d8e132921a905",
+        "bytes": 18439,
+        "sha256": "d81fcd1823a083726de20e65c82007cad83fab2a6b3c6b0fb5b98d67d32b32fd"
+      },
+      {
+        "path": "styles/memphis-diorama/demo/people.js",
+        "gitBlob": "b71e5ea310986a7adac7cd94908dec3edb50cbf6",
+        "bytes": 2206,
+        "sha256": "1cb0c6c3525fa7e9a15dbeff73496b3482e45b4dcd94595ddac2e12cdb880e24"
+      }
+    ],
+    "changes": [
+      "Separated world, material instance state, people, animation, camera and host-renderer post passes",
+      "Removed standalone browser boot, page globals, narration, fonts and type",
+      "Isolated material uniforms and people caches per world; added explicit disposal and bounded frame addressing",
+      "Original world construction, shaders, camera path and seasonal formulas retained"
+    ],
+    "outputs": {
+      "constants.js": "c1644ac57e18115f7dbe363adfd250487feb4517e0f4adcec2438c0b7dcdd8e9",
+      "materials.js": "9023fd1cab2252e27ee3d15a93a215225f8ba8404ae1fa48135ca18453a8fe09",
+      "geometry.js": "d831be967366abe27c4ac67716b9a9c5a9e4aec6bd345a3ca44c5c8080039821",
+      "people.js": "ea47e9433d36325f71073f00f7c7a925d94075cd425e60eb010a8e741660ac88",
+      "world.js": "5e0efbaa24eaf15010d7c0cfff3205d70f3f48ee7ea8c14cd545aec30b7e1346",
+      "animation.js": "c0d3c19f02691164587aa9548b40c200876757b4b9fa191c25edfa180d6a7266",
+      "camera.js": "b1e3cf4a0377d0310bf4bed90f79afe6edf12b0f3bd3fad8146dd33eb4fc2e72",
+      "post.js": "616c449e5a7a7e2e70ac07baa17cb61b57d134eddb44cd18b3488aa33b52a88c",
+      "LICENSE.txt": "a0149a4f8a325ed1573f59cab481009a7bece9eb2ef7a1322999f63817a3fcb8"
+    }
+  },
+  "inspection": {
+    "sourceCommit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+    "files": 109,
+    "bytes": 3749353,
+    "combinedCacheFiles": 322,
+    "combinedCacheBytes": 5294327,
+    "previewBoard": "out/lemo-exploration/style-board.png",
+    "sourceScriptsExecutedByInstaller": false
+  },
+  "tests": {
+    "javascript": {
+      "total": 708,
+      "passed": 707,
+      "skipped": 1,
+      "failed": 0
+    },
+    "focused": {
+      "total": 16,
+      "passed": 16
+    },
+    "extractionDriftCheck": "passed"
+  },
+  "separation": {
+    "version": 1,
+    "scope": "separated components using an injected host Three.js renderer; no AetherFilm integration or film qualification",
+    "status": "passed",
+    "gl": "vulkan",
+    "crop": [
+      0,
+      0,
+      1920,
+      900
+    ],
+    "frames": [
+      {
+        "label": "spring",
+        "second": 5,
+        "file": "out/lemo-exploration/memphis-separated-probe/spring.png",
+        "sha256": "cc78171b00c186f0e5c075043f85801fe84888e5bdd266dc1c4cce174431fa3a",
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.3.289 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0)), NVIDIA)"
+      },
+      {
+        "label": "summer",
+        "second": 15,
+        "file": "out/lemo-exploration/memphis-separated-probe/summer.png",
+        "sha256": "187ea1bbe9d4ad32bc510653b74cdfc4b9cc483aa2b33b759218dd180d31add8",
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.3.289 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0)), NVIDIA)"
+      },
+      {
+        "label": "autumn",
+        "second": 25,
+        "file": "out/lemo-exploration/memphis-separated-probe/autumn.png",
+        "sha256": "7cb0c5928e08d965c5dd106f60e77cdc2bddd8883a3c28a1cb9fe8950dc76e74",
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.3.289 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0)), NVIDIA)"
+      },
+      {
+        "label": "winter",
+        "second": 35,
+        "file": "out/lemo-exploration/memphis-separated-probe/winter.png",
+        "sha256": "2cd34c3f46dd723d5515b64485b35d094891c2285863f0ae45fc3894246202fe",
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.3.289 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0)), NVIDIA)"
+      },
+      {
+        "label": "spring-repeat",
+        "second": 5,
+        "file": "out/lemo-exploration/memphis-separated-probe/spring-repeat.png",
+        "sha256": "cc78171b00c186f0e5c075043f85801fe84888e5bdd266dc1c4cce174431fa3a",
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.3.289 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0)), NVIDIA)"
+      }
+    ],
+    "resources": {
+      "objects": 5649,
+      "meshes": 5364,
+      "triangles": 315506,
+      "geometries": 4287,
+      "materials": 321
+    },
+    "repeatByteIdentical": true,
+    "comparisons": [
+      {
+        "label": "spring",
+        "referenceSha256": "7bbadfa093bee6c121bb74be79b565812a6c178c98a7ee784289bc172f3c9038",
+        "meanAbsRgbDifference": 0.0003611111111111111,
+        "maxRgbDifference": 119,
+        "psnr": 64.05713065132032
+      },
+      {
+        "label": "summer",
+        "referenceSha256": "a7d7e9a71373173ff52cbecd1f316b58a29d07088d1ddf0c63722ac597b226f2",
+        "meanAbsRgbDifference": 0.0003611111111111111,
+        "maxRgbDifference": 119,
+        "psnr": 64.05713065132032
+      },
+      {
+        "label": "autumn",
+        "referenceSha256": "e756f75a2614dda286e49195c9c7f9384e04b3450e9f8049c78513109f44a427",
+        "meanAbsRgbDifference": 0.0003611111111111111,
+        "maxRgbDifference": 119,
+        "psnr": 64.05713065132032
+      },
+      {
+        "label": "winter",
+        "referenceSha256": "551caf8c05c3e38e9348e32fb019e5458f77e2c0aeb709dfbc58e762b473b230",
+        "meanAbsRgbDifference": 0.0003611111111111111,
+        "maxRgbDifference": 119,
+        "psnr": 64.05713065132032
+      }
+    ]
+  },
+  "motionPreview": {
+    "version": 1,
+    "scope": "Memphis separated-component motion preview; host Three.js + FFmpeg, not an AetherFilm render or release gate",
+    "frames": 720,
+    "fps": 30,
+    "seconds": 24,
+    "width": 1280,
+    "height": 720,
+    "narration": "existing local Kokoro speech preparation, four measured phrases; no online service",
+    "gl": "vulkan",
+    "status": "passed",
+    "capturedFrames": 720,
+    "adapter": "ANGLE (NVIDIA, Vulkan 1.3.289 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0)), NVIDIA)",
+    "filmSha256": "d23058fa148dd58b979560c5c55c50599a69211e2131354b22c7f92a98c3e326",
+    "film": "out/lemo-exploration/memphis-motion-preview/film.mp4",
+    "captionsSha256": "f725aea23f13cfd2495ef60ffd73b7bb63b2803d81c0b2609683674b4d31ec04",
+    "glitchScan": {
+      "frames": 720,
+      "status": "clean",
+      "spikes": [],
+      "glitchFrames": []
+    },
+    "speech": {
+      "source": "existing local Kokoro pipeline",
+      "modelFingerprint": {
+        "model": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb",
+        "voices": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+        "kokoro": "0.6.1",
+        "numpy": "2.2.6",
+        "processing": "speech-pcm-f32-v1"
+      },
+      "actualFrames": 720,
+      "captionMetrics": {
+        "alignment": "estimated-word/measured-phrase",
+        "independentWordAlignmentError": null,
+        "phraseBoundaryErrorSamples": 0,
+        "coverage": 1,
+        "cueCount": 4,
+        "maxCps": 17.999956730873244,
+        "readingSpeedOutliers": 0,
+        "shortCues": 0,
+        "speechMaxCps": 18.327067669172934,
+        "heldCues": 2
+      },
+      "cues": [
+        {
+          "type": "lemo-pop",
+          "startSample": 0,
+          "endSample": 8640,
+          "sourceCommit": "439b98af08b04400f8fd8a8dd19cd773c0c96532"
+        },
+        {
+          "type": "lemo-whoosh",
+          "startSample": 288000,
+          "endSample": 304800,
+          "sourceCommit": "439b98af08b04400f8fd8a8dd19cd773c0c96532"
+        },
+        {
+          "type": "lemo-click",
+          "startSample": 576000,
+          "endSample": 578880,
+          "sourceCommit": "439b98af08b04400f8fd8a8dd19cd773c0c96532"
+        },
+        {
+          "type": "lemo-ding",
+          "startSample": 864000,
+          "endSample": 940800,
+          "sourceCommit": "439b98af08b04400f8fd8a8dd19cd773c0c96532"
+        }
+      ]
+    }
+  },
+  "legacyDigests": {
+    "graph": "3d33fbaee198acad",
+    "geometry": "14dec244d171dc56",
+    "detail2": "e3f80439a292f21a",
+    "director": "f5b5104977219fdf"
+  },
+  "scope": {
+    "productionRendererChanged": false,
+    "registeredAetherFilmStyle": false,
+    "studioIntegration": false,
+    "newDependencies": false,
+    "nativeAetherFilmQualification": false,
+    "ownerAestheticOrListeningReview": "pending",
+    "next": "versioned provider integration into the existing Three backend and shared measured timeline; preflight profile/format boundary required"
+  }
+}
