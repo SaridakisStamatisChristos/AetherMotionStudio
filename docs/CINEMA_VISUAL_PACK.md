@@ -30,7 +30,7 @@ Install a single picture instead: `node scripts/visual-pack.mjs install cinema-o
 | 7 | ![amber-vault](../assets/visual-packs/cinema-v1/amber-vault.png) | `cinema-amber-vault-v1` | A dramatic receding geometric vault illuminated by warm brass edges. |
 | 8 | ![quantum-ribbons](../assets/visual-packs/cinema-v1/quantum-ribbons.png) | `cinema-quantum-ribbons-v1` | Layered iridescent flowing ribbons with teal and violet light on a dark stage. |
 
-For isolated transparent hero overlays, see [Hero v1](HERO_VISUAL_PACK.md). Install both collections using `node scripts/visual-pack.mjs install --pack all`.
+For isolated transparent hero overlays, see [Hero v1](HERO_VISUAL_PACK.md). Install all collections using `node scripts/visual-pack.mjs install --pack all`.
 
 ## Authoring
 

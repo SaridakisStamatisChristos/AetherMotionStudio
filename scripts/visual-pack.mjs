@@ -10,10 +10,12 @@ import {MEDIA_ID,MEDIA_LIMITS} from '../src/core/media.js';
 const PACK_ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'../assets/visual-packs');
 const SPECS=Object.freeze({
  'cinema-v1':Object.freeze({count:8,prefix:'cinema-',width:1280,height:720,alpha:false,sheet:[960,270]}),
- 'hero-v1':Object.freeze({count:6,prefix:'hero-',width:768,height:768,alpha:true,sheet:[720,480]})
+ 'hero-v1':Object.freeze({count:6,prefix:'hero-',width:768,height:768,alpha:true,sheet:[720,480]}),
+ 'editorial-v1':Object.freeze({count:8,prefix:'editorial-',width:1280,height:720,alpha:false,sheet:[960,270]})
 });
 export const PACK_DIR=join(PACK_ROOT,'cinema-v1');
 export const HERO_DIR=join(PACK_ROOT,'hero-v1');
+export const EDITORIAL_DIR=join(PACK_ROOT,'editorial-v1');
 const fail=m=>{throw Error('visual pack: '+m);};
 const own=(o,k)=>Object.hasOwn(o,k);
 const readJson=file=>JSON.parse(readFileSync(file,'utf8'));
@@ -81,12 +83,12 @@ export async function installPack({dir=PACK_DIR,...options}={}){
  return installVerified(verifyPack(dir),options);
 }
 function dirsFor(pack){
- if(pack==='all')return [PACK_DIR,HERO_DIR];
+ if(pack==='all')return [PACK_DIR,HERO_DIR,EDITORIAL_DIR];
  if(!own(SPECS,pack))fail('unknown collection '+pack);
  return [join(PACK_ROOT,pack)];
 }
 export async function installCollections({pack='all',...options}={}){
- // Check both complete manifests and every source before any local writes.
+ // Check every selected complete manifest and source before any local writes.
  return installVerified(dirsFor(pack).flatMap(dir=>verifyPack(dir)),options);
 }
 async function main(){
@@ -101,6 +103,6 @@ async function main(){
  if(cmd==='list'&&ids.length===0){for(const dir of dirs){const m=validateManifest(readJson(join(dir,'manifest.json')));for(const a of m.assets)console.log(a.id+' | '+a.category+' | '+a.title);}return;}
  if(cmd==='verify'&&ids.length===0){for(const dir of dirs)for(const a of verifyPack(dir))console.log('OK '+a.id+' '+a.width+'x'+a.height+' sha256 '+a.sha256);return;}
  if(cmd==='install'){for(const r of await installCollections({pack,ids}))console.log(r.status.toUpperCase()+' '+r.id);return;}
- fail('usage: node scripts/visual-pack.mjs list|verify|install [--pack cinema-v1|hero-v1|all] [asset-id ...]');
+ fail('usage: node scripts/visual-pack.mjs list|verify|install [--pack cinema-v1|hero-v1|editorial-v1|all] [asset-id ...]');
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href)main().catch(e=>{console.error(e.message);process.exitCode=1;});

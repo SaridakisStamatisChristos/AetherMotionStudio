@@ -87,7 +87,7 @@ Use a background image with `under: true`, then an isolated hero with `fit: cont
 ]
 ```
 
-See [Cinema v1](CINEMA_VISUAL_PACK.md), [local media](MEDIA.md), and the [layered example](../examples/hero-v1-showcase.request.json).
+See [Editorial v1](EDITORIAL_VISUAL_PACK.md), [Cinema v1](CINEMA_VISUAL_PACK.md), [local media](MEDIA.md), and the [layered example](../examples/hero-v1-showcase.request.json).
 
 ## Provenance and evidence
 

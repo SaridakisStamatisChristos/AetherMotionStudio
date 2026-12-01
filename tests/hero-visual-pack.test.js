@@ -48,13 +48,13 @@ test('Hero v1: malformed pack metadata and cross-pack IDs fail closed',()=>{
  }
  assert.equal(verifyPack(PACK_DIR).length,8);
 });
-test('Both collections: 14 verified imports and a layered CPU/Three.js Director plan resolve identical actual image hashes (decoder stubs only)',async()=>{
+test('All collections: 22 verified imports and a layered CPU/Three.js Director plan resolve identical actual image hashes (decoder stubs only)',async()=>{
  const root=temp();
  try{
   mkdirSync(join(root,'public'),{recursive:true});
-  const first=await installCollections({root,...stubs});assert.equal(first.length,14);assert.ok(first.every(x=>x.status==='added'));
+  const first=await installCollections({root,...stubs});assert.equal(first.length,22);assert.ok(first.every(x=>x.status==='added'));
   const second=await installCollections({root,...stubs});assert.ok(second.every(x=>x.status==='unchanged'));
-  assert.equal(Object.keys(readLock(root).media).length,14);
+  assert.equal(Object.keys(readLock(root).media).length,22);
   const q=JSON.parse(readFileSync(new URL('../examples/hero-v1-showcase.request.json',import.meta.url),'utf8'));
   const cpu=await direct(q,{mediaRoot:root}),three=await direct({...q,backend:'three'},{mediaRoot:root});
   const images=p=>sceneImages(p.project).map(a=>[a.media,a.sha256]).sort((a,b)=>a[0].localeCompare(b[0]));

@@ -1,0 +1,148 @@
+{
+  "version": "editorial-v1",
+  "assets": [
+    {
+      "id": "editorial-solstice-v1",
+      "title": "Solstice",
+      "category": "Architecture",
+      "alt": "A copper sun rises above monumental black arches and terraced stone.",
+      "focus": [
+        0.69,
+        0.46
+      ],
+      "file": "solstice.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 826436,
+      "gitBlobSha": "74b3e3a729fc0978340963b6edb9de6335ce43c7",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Editorial v1."
+    },
+    {
+      "id": "editorial-paper-mountains-v1",
+      "title": "Paper mountains",
+      "category": "Nature",
+      "alt": "Layered indigo mountain silhouettes and a vermilion sun in a textured print.",
+      "focus": [
+        0.7,
+        0.47
+      ],
+      "file": "paper-mountains.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 845590,
+      "gitBlobSha": "5af980fd6a98c5e15337c99b896b014f5d776902",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Editorial v1."
+    },
+    {
+      "id": "editorial-nocturne-v1",
+      "title": "Nocturne",
+      "category": "Urban",
+      "alt": "A midnight skyline, luminous windows and reflections in dark water.",
+      "focus": [
+        0.68,
+        0.46
+      ],
+      "file": "nocturne.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 813630,
+      "gitBlobSha": "07afcf92e7ed8ac2eb521364201df1f7e017af1e",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Editorial v1."
+    },
+    {
+      "id": "editorial-eclipse-v1",
+      "title": "Eclipse",
+      "category": "Space",
+      "alt": "An eclipsed disk with a fine luminous corona and an indigo star field.",
+      "focus": [
+        0.69,
+        0.48
+      ],
+      "file": "eclipse.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 945096,
+      "gitBlobSha": "1eda006e3e1c7d2bd842218f84518db2b177bf8d",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Editorial v1."
+    },
+    {
+      "id": "editorial-silk-current-v1",
+      "title": "Silk current",
+      "category": "Abstract",
+      "alt": "Sculpted teal and gold wave bands flow across a deep ink field.",
+      "focus": [
+        0.68,
+        0.53
+      ],
+      "file": "silk-current.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1138124,
+      "gitBlobSha": "c02f7e80e7b75517d9f7193356362106501f6587",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Editorial v1."
+    },
+    {
+      "id": "editorial-terracotta-v1",
+      "title": "Terracotta",
+      "category": "Design",
+      "alt": "A modernist composition of warm geometric shapes, arches and fine engraved lines.",
+      "focus": [
+        0.68,
+        0.48
+      ],
+      "file": "terracotta.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 835375,
+      "gitBlobSha": "60a1cefa6f87d45c0fc638f454c207aed4d887bb",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Editorial v1."
+    },
+    {
+      "id": "editorial-contour-atlas-v1",
+      "title": "Contour atlas",
+      "category": "Science",
+      "alt": "A layered field of topographic contour lines with a warm survey marker.",
+      "focus": [
+        0.7,
+        0.5
+      ],
+      "file": "contour-atlas.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1222743,
+      "gitBlobSha": "de2dc9fdc6a5ac23a33a13bd87584468f89c3958",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Editorial v1."
+    },
+    {
+      "id": "editorial-prism-lab-v1",
+      "title": "Prism lab",
+      "category": "Technology",
+      "alt": "An angular glass prism disperses a narrow beam into colored rays.",
+      "focus": [
+        0.66,
+        0.5
+      ],
+      "file": "prism-lab.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 884908,
+      "gitBlobSha": "a20bdc89c300d56e31ce1dbfa2a5becd49a16b8f",
+      "licence": "own-work",
+      "source": "Original AetherMotion Studio procedural artwork, Editorial v1."
+    }
+  ],
+  "contactSheet": {
+    "file": "contact-sheet.png",
+    "width": 960,
+    "height": 270,
+    "gitBlobSha": "2eb254e1669a951af225ea8440cdba1379892ce0",
+    "bytes": 421235
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "version": 1,
+  "id": "editorial-v1-showcase",
+  "topic": "Eight original editorial artworks",
+  "seconds": 56,
+  "audience": "general audience",
+  "tone": "calm",
+  "style": "modern editorial visual anthology",
+  "language": "en-us",
+  "voice": "am_michael",
+  "backend": "cpu",
+  "profile": "polished",
+  "seed": 7,
+  "content": "typography-v1",
+  "font": "inter",
+  "theme": "aether-v1",
+  "format": "landscape-v1",
+  "titles": "none",
+  "script": "A copper sun rises above monumental black arches and terraced stone. Layered indigo mountain silhouettes and a vermilion sun in a textured print. A midnight skyline, luminous windows and reflections in dark water. An eclipsed disk with a fine luminous corona and an indigo star field. Sculpted teal and gold wave bands flow across a deep ink field. A modernist composition of warm geometric shapes, arches and fine engraved lines. A layered field of topographic contour lines with a warm survey marker. An angular glass prism disperses a narrow beam into colored rays.",
+  "visuals": [
+    {
+      "at": "A copper sun rises above monumental black arches and terraced stone.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "editorial-solstice-v1",
+            "alt": "A copper sun rises above monumental black arches and terraced stone.",
+            "fit": "cover",
+            "focus": [
+              0.69,
+              0.46
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.69,
+                "y": 0.46,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.69,
+                "y": 0.46,
+                "zoom": 1.1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "Layered indigo mountain silhouettes and a vermilion sun in a textured print.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "editorial-paper-mountains-v1",
+            "alt": "Layered indigo mountain silhouettes and a vermilion sun in a textured print.",
+            "fit": "cover",
+            "focus": [
+              0.7,
+              0.47
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.7,
+                "y": 0.47,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.7,
+                "y": 0.47,
+                "zoom": 1.1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "A midnight skyline, luminous windows and reflections in dark water.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "editorial-nocturne-v1",
+            "alt": "A midnight skyline, luminous windows and reflections in dark water.",
+            "fit": "cover",
+            "focus": [
+              0.68,
+              0.46
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.68,
+                "y": 0.46,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.68,
+                "y": 0.46,
+                "zoom": 1.1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "An eclipsed disk with a fine luminous corona and an indigo star field.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "editorial-eclipse-v1",
+            "alt": "An eclipsed disk with a fine luminous corona and an indigo star field.",
+            "fit": "cover",
+            "focus": [
+              0.69,
+              0.48
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.69,
+                "y": 0.48,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.69,
+                "y": 0.48,
+                "zoom": 1.1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "Sculpted teal and gold wave bands flow across a deep ink field.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "editorial-silk-current-v1",
+            "alt": "Sculpted teal and gold wave bands flow across a deep ink field.",
+            "fit": "cover",
+            "focus": [
+              0.68,
+              0.53
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.68,
+                "y": 0.53,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.68,
+                "y": 0.53,
+                "zoom": 1.1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "A modernist composition of warm geometric shapes, arches and fine engraved lines.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "editorial-terracotta-v1",
+            "alt": "A modernist composition of warm geometric shapes, arches and fine engraved lines.",
+            "fit": "cover",
+            "focus": [
+              0.68,
+              0.48
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.68,
+                "y": 0.48,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.68,
+                "y": 0.48,
+                "zoom": 1.1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "A layered field of topographic contour lines with a warm survey marker.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "editorial-contour-atlas-v1",
+            "alt": "A layered field of topographic contour lines with a warm survey marker.",
+            "fit": "cover",
+            "focus": [
+              0.7,
+              0.5
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.7,
+                "y": 0.5,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.7,
+                "y": 0.5,
+                "zoom": 1.1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "at": "An angular glass prism disperses a narrow beam into colored rays.",
+      "composition": {
+        "version": "compose-v2",
+        "region": "full",
+        "font": "inter",
+        "theme": "aether-v1",
+        "items": [
+          {
+            "id": "art",
+            "type": "image",
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "media": "editorial-prism-lab-v1",
+            "alt": "An angular glass prism disperses a narrow beam into colored rays.",
+            "fit": "cover",
+            "focus": [
+              0.66,
+              0.5
+            ],
+            "plate": false,
+            "under": true,
+            "move": {
+              "from": {
+                "x": 0.66,
+                "y": 0.5,
+                "zoom": 1
+              },
+              "to": {
+                "x": 0.66,
+                "y": 0.5,
+                "zoom": 1.1
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
