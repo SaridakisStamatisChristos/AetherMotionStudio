@@ -8,6 +8,9 @@ export const CAPTION_STYLES=Object.freeze({
  'contrast-v1':Object.freeze({fill:'rgba(0,0,0,.97)',solid:'#000000',edge:'#ffffff',edgeWidth:3,text:'#ffffff',highlight:'#ffe14d',speaker:'#9fe6ff'})
 });
 export const SOUNDTRACKS=Object.freeze(['mix','silent']);
+// Optional pinned procedural effects. Existing cue IDs and defaults retain their historical synthesis.
+export const LEMO_SFX=Object.freeze(['click','clack','crash','whoosh','creak','thump','step','ding','pop','quindar','rumble','ignite','roar','heartbeat'].map(id=>'lemo-'+id));
+export const SFX_TYPES=Object.freeze(['chime','whoosh','tick',...LEMO_SFX]);
 export const VOICE_METADATA=Object.freeze(VOICES.map(id=>Object.freeze({id,language:id.startsWith('b')?'en-gb':'en-us',engine:'kokoro-onnx'})));
 const fail=(p,m)=>{throw Error(p+': '+m)};
 export const SPEECH_PACE=Object.freeze({min:.85,dialogue:.92});
@@ -60,7 +63,7 @@ export function validateSpeechConfig(c,shots=null){
  if(c.mix.master!==undefined&&c.mix.master!=='mix-v2')fail('mix.master','mix-v2 required');
  for(const k of ['narration','music','ambience','sfx','duck'])finite(c.mix[k],0,1,'mix.'+k);finite(c.mix.fadeSeconds,0,.5,'mix.fadeSeconds');finite(c.mix.peak,.5,.98,'mix.peak');
  if(c.mix.narration<.2)fail('mix.narration','narration gain must be at least .2');
- arr(c.cues,120,'cues');for(const x of c.cues){fields(x,['shot','anchor','phrase','type','gain'],'cue',['shot','anchor','type','gain']);shotId(x.shot,'cue.shot');choice(x.anchor,['shot-start','speech-start','speech-end'],'cue.anchor');choice(x.type,['chime','whoosh','tick'],'cue.type');finite(x.gain,0,1,'cue.gain');if(x.anchor==='shot-start'){if(x.phrase!==undefined)fail('cue','phrase not allowed');}else int(x.phrase,0,ids?ids.get(x.shot).narration.length-1:7,'cue.phrase');}
+ arr(c.cues,120,'cues');for(const x of c.cues){fields(x,['shot','anchor','phrase','type','gain'],'cue',['shot','anchor','type','gain']);shotId(x.shot,'cue.shot');choice(x.anchor,['shot-start','speech-start','speech-end'],'cue.anchor');choice(x.type,SFX_TYPES,'cue.type');finite(x.gain,0,1,'cue.gain');if(x.anchor==='shot-start'){if(x.phrase!==undefined)fail('cue','phrase not allowed');}else int(x.phrase,0,ids?ids.get(x.shot).narration.length-1:7,'cue.phrase');}
  bool(c.syncActions,'syncActions');return c;
 }
 export const SPEECH_FIT=Object.freeze(['speech-v1','none']);

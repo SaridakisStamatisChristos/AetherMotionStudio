@@ -11,6 +11,8 @@ import {drawChartItem} from './draw-charts.js';
 const CHART_TYPES=new Set(['chart','timeline','flow','compare']);
 import {imageRects} from '../core/media.js';
 import {loadedImage,mediaPreview} from './media-registry.js';
+import {BAUHAUS} from '../core/lemo-bauhaus.js';
+import {drawBauhausPaper,drawBauhausShape} from './lemo-bauhaus.js';
 // DUAL-05: the view (pan/zoom) of an image at shot progress p: from → to over the item's time on screen, eased;
 // zoom is interpolated geometrically (even perceived speed). Pure: the same p gives the same view on both backends.
 export function imageView(x,p,start){
@@ -63,6 +65,8 @@ const anchorX=(b,pad,align)=>align==='left'?b.x+pad:align==='right'?b.x+b.w-pad:
 export function drawComposition(ctx,composition,p,frames=360,phrases=null,format=null){
  if(!composition)return;
  const L=layoutOf(composition,format),F=Math.max(1,frames),rv=Math.max(1e-6,REVEAL_SECONDS*30/F),out=Math.max(1e-6,.3*30/F),v2=L.version==='compose-v2';
+ const bauhaus=composition.theme===BAUHAUS;
+ if(bauhaus)drawBauhausPaper(ctx,p,F,format);
  for(const x of L.items){
   const start=appearAt(x,phrases);
   if(p<start||p>x.end)continue;
@@ -73,6 +77,7 @@ export function drawComposition(ctx,composition,p,frames=360,phrases=null,format
   if(x.reveal==='pop'&&b){const [cx,cy]=[b.x+b.w/2,b.y+b.h/2],k=.9+.1*a;ctx.translate(cx,cy);ctx.scale(k,k);ctx.translate(-cx,-cy);}
   if(x.reveal==='wipe'&&b){ctx.beginPath();ctx.rect(b.x-2,b.y-2,(b.w+4)*a,b.h+4);ctx.clip();}
   if(x.type==='background'){ctx.globalAlpha*=.62;roundedBox(ctx,b.x,b.y,b.w,b.h,22,t.fill,t.fill);}
+  else if(x.type==='shape'&&bauhaus)drawBauhausShape(ctx,x,p,start,F);
   else if(x.type==='shape'){ctx.fillStyle=t.mark;ctx.strokeStyle=t.mark;ctx.lineWidth=5;
    if(x.shape==='rect')roundedBox(ctx,b.x,b.y,b.w,b.h,12,t.mark+'cc',t.mark);
    else{ctx.beginPath();ctx.ellipse(b.x+b.w/2,b.y+b.h/2,b.w/2-3,b.h/2-3,0,0,Math.PI*2);if(x.shape==='circle'){ctx.globalAlpha*=.85;ctx.fill();}else ctx.stroke();}}
@@ -83,7 +88,7 @@ export function drawComposition(ctx,composition,p,frames=360,phrases=null,format
   else{
    const pad=TEXT[{card:'heading',quote:'pull',bullets:'bullet',counter:'number',kinetic:'kinetic'}[x.type]??x.type].pad,r=x.type==='label'?Math.min(b.h/2,24):14,al=x.align??(x.type==='card'?'left':'center');
    if(x.type==='callout'){const c=[Math.min(Math.max(x.to[0],b.x),b.x+b.w),Math.min(Math.max(x.to[1],b.y),b.y+b.h)];ctx.strokeStyle=t.mark;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(...c);ctx.lineTo(...x.to);ctx.stroke();ctx.fillStyle=t.mark;ctx.beginPath();ctx.arc(...x.to,7,0,Math.PI*2);ctx.fill();}
-   roundedBox(ctx,b.x,b.y,b.w,b.h,r,t.fill+'f2',t.edge);
+   if(!bauhaus)roundedBox(ctx,b.x,b.y,b.w,b.h,r,t.fill+'f2',t.edge);
    const ax=anchorX(b,pad,al),max=b.w-2*pad,opt=f=>({font,ranges:ranges(f),mark:t.mark});
    if(x.type==='card'&&!x.text){ctx.fillStyle=t.mark;ctx.fillRect(b.x+pad,b.y+pad-GAP/2-1,46,3);lines(ctx,x.body,ax,b.y+(b.h-x.body.height)/2,t.text,al,max,opt('body'));}
    else if(x.type==='card'){const top=b.y+pad;lines(ctx,x.text,ax,top,t.text,al,max,opt('text'));if(x.body){ctx.fillStyle=t.mark;ctx.fillRect(al==='left'?b.x+pad:al==='right'?b.x+b.w-pad-46:b.x+b.w/2-23,top+x.text.height+GAP/2-1,46,3);lines(ctx,x.body,ax,top+x.text.height+GAP,t.sub,al,max,opt('body'));}}

@@ -15,7 +15,7 @@ export function cameraAngle(pose,camera){
 }
 function overlap(a,b){const ix=Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0])),iy=Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));return ix*iy/Math.max(1e-9,Math.min((a[2]-a[0])*(a[3]-a[1]),(b[2]-b[0])*(b[3]-b[1])));}
 
-export function compositionReport(shot,{subject=shot.cameraRig?.subject??shot.assets[0].id,backAngle=110}={}){
+export function compositionReport(shot,{subject=shot.cameraRig?.subject??shot.assets[0]?.id??null,backAngle=110}={}){
  const pre=inspectShot(shot),H=SAFE.y[1]-SAFE.y[0],W=SAFE.x[1]-SAFE.x[0];
  const height=[],width=[],cx=[],cy=[],back={},pairs={};
  for(const row of pre.observations){

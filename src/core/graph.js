@@ -10,6 +10,7 @@ import {validateScene3d,scene3dAt} from './science3d.js';
 import {supportedChannels,RIG_CAMERA_LIMITS,validateCameraRig,sampleCameraRig,frameCamera,validateActions,composePose,validateAttachments,resolveAttachments,validateAssembly,emitCinematicAsset,LAYERED_ENVIRONMENTS,emitEnvironment,validateDressing} from './cinematography.js';
 import {validateOverlays} from './overlays.js';
 import {validateComposition} from './composition.js';
+import {BAUHAUS} from './lemo-bauhaus.js';
 import {LOOKS} from '../visual/crafted.js';
 import {validateAssetParams} from '../visual/catalog.js';
 import {recipeSpec} from '../visual/catalog-rig.js';
@@ -48,6 +49,7 @@ export function validateGraph(s,p='shot',{format}={}){
  if(Object.hasOwn(s,'cameraInterpolation'))interpolationMap(s.cameraInterpolation,s.camera,p+'.cameraInterpolation');
  // DUAL-02: a shot whose picture is a compose-v2 composition may have no 3D asset (a typography shot); others need 1–8.
  const bare=s.composition?.version==='compose-v2'||Object.hasOwn(s,'scene3d'); // GPU-09: a 3D visual is the subject
+ if(s.composition?.theme===BAUHAUS&&(s.assets?.length!==0||s.effects?.length!==0||s.titles!=='none'||s.overlays!==undefined||s.scene3d!==undefined||s.layers!==undefined||s.dressing!==undefined))fail(p,'lemo-bauhaus-v1 is a character-free composition: assets/effects empty, titles none, no world overlays, scene3d or dressing');
  if(!Array.isArray(s.assets)||s.assets.length<(bare?0:1)||s.assets.length>8)fail(p+'.assets',bare?'0–8 assets required':'1–8 assets required');
  if(!s.assets.length&&(s.cameraRig?.subject||s.cameraRig?.subjects||['group','single'].includes(s.cameraRig?.framing)))fail(p+'.cameraRig','a shot without assets has no subject to frame');
  const ids=new Set();

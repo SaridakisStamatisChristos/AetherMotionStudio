@@ -15,6 +15,7 @@ import {visibility2Check} from '../src/quality/visibility.js';
 import {reelsCheck} from '../src/core/reels.js';
 import {silenceCheck} from '../src/quality/silence.js';
 import {aidsCheck} from '../src/quality/aids.js';
+import {BAUHAUS} from '../src/core/lemo-bauhaus.js';
 const timelineFit=prepared=>prepared.some(p=>p.scene.speech?.fit==='speech-v1');
 import {budgetGate,qualityGate} from './render-budget.mjs';
 import {renderNative,runChecked} from './native-render.mjs';
@@ -133,7 +134,8 @@ try{
   update();
  }
  if(manifest.results.some(x=>x.status!=='succeeded'))throw Error('One or more native backends failed; successful outputs preserved');
- if(prepared.length===2)runChecked(root,python,['scripts/compare_release.py',prepared[0].out,prepared[1].out,join(production,'comparison.json'),...(o.compare?['--profiles']:[])],env);
+ const shared2d=!o.compare&&prepared.every(p=>p.scene.shots.every(s=>s.composition?.theme===BAUHAUS&&s.assets.length===0&&s.effects.length===0));
+ if(prepared.length===2)runChecked(root,python,['scripts/compare_release.py',prepared[0].out,prepared[1].out,join(production,'comparison.json'),...(o.compare?['--profiles']:shared2d?['--shared-2d']:[])],env);
  manifest.status='succeeded';update();
  for(const p of prepared)copyFileSync(join(production,'production.json'),join(p.out,'production.json'));
  console.log('PASS: one-click production',o.id,'frames',manifest.targetFrames,'native renders',manifest.renderInvocations,'shared audio preparations',manifest.preparationInvocations);

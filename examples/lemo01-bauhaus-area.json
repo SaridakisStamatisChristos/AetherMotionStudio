@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "id": "lemo01-bauhaus-area",
+  "title": "Growth, honestly — Bauhaus Shapes",
+  "voice": "bf_emma",
+  "speech": {
+    "version": 1,
+    "targetFrames": 630,
+    "fixedShots": {"seed": 210, "compare": 210, "grow": 210},
+    "speakers": {}, "shotSpeakers": {}, "pronunciations": {},
+    "captions": {"mode": "sidecar", "highlight": false, "maxChars": 32, "maxLines": 2, "maxCps": 18, "readable": true},
+    "placement": "lead",
+    "mix": {"narration": 1, "music": 0.22, "ambience": 0, "sfx": 0.7, "duck": 0.25, "fadeSeconds": 0.25, "peak": 0.92, "master": "mix-v2"},
+    "cues": [
+      {"shot": "seed", "anchor": "shot-start", "type": "lemo-pop", "gain": 0.8},
+      {"shot": "compare", "anchor": "shot-start", "type": "lemo-click", "gain": 0.8},
+      {"shot": "grow", "anchor": "shot-start", "type": "lemo-ding", "gain": 0.45}
+    ],
+    "syncActions": false
+  },
+  "shots": [
+    {
+      "id": "seed", "template": "cinematic-graph", "backend": "cpu", "durationFrames": 210, "transitionFrames": 0,
+      "narration": ["One seed. One small beginning. Give it room to grow."],
+      "heading": "Small beginnings", "subheading": "Area carries the amount", "titles": "none",
+      "environment": "laboratory", "camera": {}, "assets": [], "effects": [],
+      "composition": {"version": "compose-v2", "region": "full", "font": "inter", "theme": "lemo-bauhaus-v1", "items": [
+        {"id": "title", "type": "title", "box": [0, 0.02, 1, 0.18], "text": "SMALL BEGINNINGS", "reveal": "none"},
+        {"id": "seed-disc", "type": "shape", "shape": "circle", "box": [0.3, 0.34, 0.4, 0.334], "tone": "accent", "start": 0.12, "reveal": "none", "quantity": {"from": 0.01, "to": 1, "reference": 2}},
+        {"id": "one", "type": "label", "box": [0.2, 0.76, 0.6, 0.12], "text": "1 unit", "start": 0.5, "reveal": "none"}
+      ]}
+    },
+    {
+      "id": "compare", "template": "cinematic-graph", "backend": "cpu", "durationFrames": 210, "transitionFrames": 0,
+      "narration": ["When an amount doubles, its area should double too."],
+      "heading": "A fair comparison", "subheading": "Same area scale", "titles": "none",
+      "environment": "laboratory", "camera": {}, "assets": [], "effects": [],
+      "composition": {"version": "compose-v2", "region": "full", "font": "inter", "theme": "lemo-bauhaus-v1", "items": [
+        {"id": "title", "type": "title", "box": [0, 0.02, 1, 0.18], "text": "A FAIR COMPARISON", "reveal": "none"},
+        {"id": "one-disc", "type": "shape", "shape": "circle", "box": [0.05, 0.34, 0.4, 0.334], "tone": "accent", "reveal": "none", "quantity": {"from": 1, "to": 1, "reference": 2}},
+        {"id": "two-disc", "type": "shape", "shape": "circle", "box": [0.55, 0.34, 0.4, 0.334], "tone": "warm", "reveal": "none", "quantity": {"from": 2, "to": 2, "reference": 2}},
+        {"id": "one", "type": "label", "box": [0, 0.76, 0.5, 0.12], "text": "1 unit", "reveal": "none"},
+        {"id": "two", "type": "label", "box": [0.5, 0.76, 0.5, 0.12], "text": "2 units", "reveal": "none"}
+      ]}
+    },
+    {
+      "id": "grow", "template": "cinematic-graph", "backend": "cpu", "durationFrames": 210, "transitionFrames": 0,
+      "narration": ["Grow the radius by the square root of two. Bigger, without exaggeration."],
+      "heading": "Growth, honestly", "subheading": "Twice the area", "titles": "none",
+      "environment": "laboratory", "camera": {}, "assets": [], "effects": [],
+      "composition": {"version": "compose-v2", "region": "full", "font": "inter", "theme": "lemo-bauhaus-v1", "items": [
+        {"id": "title", "type": "title", "box": [0, 0.02, 1, 0.18], "text": "GROWTH, HONESTLY", "reveal": "none"},
+        {"id": "growing-disc", "type": "shape", "shape": "circle", "box": [0.3, 0.34, 0.4, 0.334], "tone": "warm", "reveal": "none", "quantity": {"from": 1, "to": 2, "reference": 2}},
+        {"id": "area", "type": "label", "box": [0.1, 0.76, 0.8, 0.12], "text": "2x area / 1.414x radius", "start": 0.5, "reveal": "none"}
+      ]}
+    }
+  ]
+}
