@@ -38,8 +38,11 @@ export function estimateRender(scene,{concurrency,usesGpu,seconds}){
  const C=BUDGET_COSTS,f=FORMATS[scene?.format??DEFAULT_FORMAT]??FORMATS[DEFAULT_FORMAT],k=f.width*f.height/C.refPixels;
  const cine=scene?.renderProfile==='cinematic-v1',x=cine?scene.cinematic??{}:{},dof=x.post==='dof-v1',ao=x.occlusion==='gtao-v1';
  const parts={base:C.gpu.baseMiB,tabs:C.gpu.tabMiB*concurrency,cinematic:cine?C.gpu.cinematicTabMiB*concurrency:0,depthOfField:dof?C.gpu.dofTabMiB*k*concurrency:0,softShadows:ao?C.gpu.aoTabMiB*k*concurrency:0};
+ // Original Memphis uses fixed 2x colour/normal targets and a 4096 shadow map. Reserve their cost explicitly;
+ // this opt-in allowance does not alter historical budget-v2 estimates or claim a measured performance result.
+ const lemo=scene?.shots?.some(s=>s.lemo?.scene==='memphis-diorama');if(lemo)parts.lemoScene=650*concurrency;
  const gpuMiB=usesGpu?Math.round(Object.values(parts).reduce((a,b)=>a+b,0)*C.margin):null;
- const ramGB=Math.round((C.ram.baseGB+concurrency*(C.ram.tabGB+(cine?C.ram.cinematicTabGB:0))+C.ram.minuteGB*sec/60)*C.margin*100)/100;
+ const ramGB=Math.round((C.ram.baseGB+concurrency*(C.ram.tabGB+(cine?C.ram.cinematicTabGB:0)+(lemo ? .35 : 0))+C.ram.minuteGB*sec/60)*C.margin*100)/100;
  return {version:BUDGET_VERSION,concurrency,usesGpu,seconds:Math.round(sec*10)/10,lengthAssumed:!lengthKnown,gpuMiB,ramGB,parts:usesGpu?parts:null,features:{cinematic:cine,depthOfField:dof,softShadows:ao}};
 }
 // Decision. device: {gpuTotalMiB: number|null (null = could not be measured), freeRamGB: number}.

@@ -14,6 +14,7 @@ export const SOFTWARE_SECONDS_PER_FRAME=Object.freeze({draft:.39,full:1.95,refTh
 export function validTier(t,path='quality'){if(!QUALITY_TIERS.includes(t))throw Error(path+': '+QUALITY_TIERS.join(' or ')+' required');return t;}
 // The scene a Draft render draws; {scene, dropped}. Only Cinematic films change (other films have nothing to drop).
 export function draftScene(scene){
+ if(scene?.shots?.some(s=>s.lemo))throw Error('LEMO source providers have no qualified Draft treatment; choose full quality. No source shader or world is silently simplified.');
  if(scene?.renderProfile!=='cinematic-v1'||!scene.cinematic)return {scene,dropped:[]};
  const c={...scene.cinematic},dropped=DRAFT_DROPS.filter(k=>Object.hasOwn(c,k));for(const k of dropped)delete c[k];
  return {scene:{...scene,cinematic:c},dropped};

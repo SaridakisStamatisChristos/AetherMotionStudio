@@ -5,6 +5,7 @@
 // - visibility-v1: how much of each asset's projected box is covered by boxes of assets nearer to the camera.
 // Box-based (projected bounds from preflight), so coverage is an over-estimate for thin shapes: a screening check.
 import {evaluateGraph} from '../core/graph.js';
+import {lemoCheckScope} from '../core/lemo-scenes.js';
 import {dialogueShot} from '../core/dialogue.js';
 import {bodyAt} from '../core/body.js';
 import {inspectShot} from './preflight.js';
@@ -56,7 +57,7 @@ export function motionShot(project,t,index){
 }
 export function motionCheck(project,t){
  const P=MOTION_POLICY,shots=[],warnings=[];
- for(const [i,s] of project.shots.entries()){if(s.template!=='cinematic-graph')continue;const peaks=motionShot(project,t,i),camera=cameraPeaks.get(s.id+'#'+i);shots.push({shot:s.id,peaks,camera});
+ for(const [i,s] of project.shots.entries()){if(s.template!=='cinematic-graph')continue;if(s.lemo){shots.push(lemoCheckScope(s));continue;}const peaks=motionShot(project,t,i),camera=cameraPeaks.get(s.id+'#'+i);shots.push({shot:s.id,peaks,camera});
   const frame=frameShares.get(s.id+'#'+i);shots.at(-1).offFrame=frame;
   for(const [id,v] of Object.entries(frame))if(v.outside>FRAME_POLICY.maxOutside)warnings.push({code:'OFF_FRAME',shot:s.id,asset:id,outside:v.outside,frame:v.frame,limit:FRAME_POLICY.maxOutside});
   if(camera.panDegPerSec.value>CAMERA_POLICY.maxPanDegPerSec)warnings.push({code:'FAST_CAMERA_PAN',shot:s.id,asset:'camera',degPerSec:camera.panDegPerSec.value,frame:camera.panDegPerSec.frame,limit:CAMERA_POLICY.maxPanDegPerSec});
@@ -83,7 +84,7 @@ export function visibilityShot(shot){
 }
 export function visibilityCheck(project){
  const shots=[],warnings=[];
- for(const s of project.shots){if(s.template!=='cinematic-graph')continue;const assets=visibilityShot(s);shots.push({shot:s.id,assets});
+ for(const s of project.shots){if(s.template!=='cinematic-graph')continue;if(s.lemo){shots.push(lemoCheckScope(s));continue;}const assets=visibilityShot(s);shots.push({shot:s.id,assets});
   for(const [id,v] of Object.entries(assets))if(v.coveredMean>VISIBILITY_POLICY.maxCoveredMean)warnings.push({code:'HIDDEN_ASSET',shot:s.id,asset:id,coveredMean:v.coveredMean});}
  return {policy:VISIBILITY_POLICY.version,shots,warnings};
 }

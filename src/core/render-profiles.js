@@ -13,6 +13,7 @@ const ALL=Object.freeze([...PROFILE_IDS]);
 // One entry per capability: the milestone that added it and the profiles that support it. Each Campaign B milestone
 // adds its own entry (pbr-v1, env-light-v1, …) only when it is accepted.
 export const CAPABILITIES=Object.freeze({shared:Object.freeze({since:'v1.2',profiles:ALL}),
+ 'lemo-scene-v1':Object.freeze({since:'LEMO-01',profiles:Object.freeze(['cinematic-v1'])}),
  // GPU-01: physically based material presets (src/visual/pbr.js), selected by film.cinematic.materials 'pbr-v1'.
  'pbr-v1':Object.freeze({since:'GPU-01',profiles:Object.freeze(['cinematic-v1'])}),
  // GPU-02: lighting presets and environment light (src/visual/cinematic-lights.js), selected by film.cinematic.lights.
@@ -34,7 +35,7 @@ export const LIGHT_PRESET_IDS=Object.freeze(['auto-v1','neutral-studio-v1','warm
 // GPU-01: the film-level Cinematic feature block (versioned, every key optional). It only selects capabilities; the
 // profile itself is renderProfile. Absent = no Cinematic feature (cinematic-v1 then draws GPU Standard pixels).
 export const CINEMATIC_VERSION=1;
-export const CINEMATIC_FEATURES=Object.freeze({materials:Object.freeze({'pbr-v1':'pbr-v1'}),lights:Object.freeze(Object.fromEntries(LIGHT_PRESET_IDS.map(id=>[id,'env-light-v1']))),textures:Object.freeze({'proc-v1':'proc-texture-v1'}),characters:Object.freeze({'soft-v1':'hero-char-v1'}),post:Object.freeze({'dof-v1':'post-dof-v1'}),occlusion:Object.freeze({'gtao-v1':'post-ao-v1'}),shots:Object.freeze({'variety-v1':'shot-variety-v1'})});
+export const CINEMATIC_FEATURES=Object.freeze({materials:Object.freeze({'pbr-v1':'pbr-v1'}),lights:Object.freeze(Object.fromEntries(LIGHT_PRESET_IDS.map(id=>[id,'env-light-v1']))),textures:Object.freeze({'proc-v1':'proc-texture-v1'}),characters:Object.freeze({'soft-v1':'hero-char-v1'}),post:Object.freeze({'dof-v1':'post-dof-v1'}),occlusion:Object.freeze({'gtao-v1':'post-ao-v1'}),shots:Object.freeze({'variety-v1':'shot-variety-v1'}),lemo:Object.freeze({'scene-v1':'lemo-scene-v1'})});
 // What a Director request with renderProfile gets when it brings no cinematic block of its own (every accepted feature).
 export const CINEMATIC_DEFAULTS=Object.freeze({version:CINEMATIC_VERSION,materials:'pbr-v1',lights:'auto-v1',textures:'proc-v1',characters:'soft-v1',post:'dof-v1',shots:'variety-v1'});
 export function validateCinematic(x,path='film.cinematic'){
@@ -71,12 +72,13 @@ export function requiredCapabilities(project){
  const c=['shared'],x=project.cinematic;
  if(x&&typeof x==='object')for(const [k,values] of Object.entries(CINEMATIC_FEATURES))if(Object.hasOwn(values,x[k]))c.push(values[x[k]]);
  if(Array.isArray(project.shots)&&project.shots.some(s=>s&&typeof s==='object'&&Object.hasOwn(s,'scene3d')))c.push('sci3d-v1');
+ if(Array.isArray(project.shots)&&project.shots.some(s=>s&&typeof s==='object'&&Object.hasOwn(s,'lemo'))&&!c.includes('lemo-scene-v1'))c.push('lemo-scene-v1');
  return c;
 }
 // Renderer options for one film: the Cinematic features to draw, only when the film is Cinematic (validated first).
 export function threeOptions(project){
  if(project?.renderProfile===undefined||!project.cinematic)return {};
- return {renderProfile:project.renderProfile,materials:project.cinematic.materials??null,lights:project.cinematic.lights??null,textures:project.cinematic.textures??null,characters:project.cinematic.characters??null,post:project.cinematic.post??null,occlusion:project.cinematic.occlusion??null};
+ return {renderProfile:project.renderProfile,materials:project.cinematic.materials??null,lights:project.cinematic.lights??null,textures:project.cinematic.textures??null,characters:project.cinematic.characters??null,post:project.cinematic.post??null,occlusion:project.cinematic.occlusion??null,...(project.cinematic.lemo?{lemo:project.cinematic.lemo}:{})};
 }
 // Full negotiation for a v2 project, or for a planned production (renderProfile + requested backends) before any
 // project exists. Returns {ok, profile, capabilities, diagnostics}; never changes its input.

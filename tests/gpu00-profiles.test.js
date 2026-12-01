@@ -20,7 +20,7 @@ const code=c=>e=>e instanceof RenderProfileError&&e.code===c&&e.message.startsWi
 test('profile table: three profiles, one shared capability, stable codes',()=>{
  assert.deepEqual(RENDER_PROFILES,['cinematic-v1']);assert.deepEqual(PROFILE_IDS,['cpu-classic','gpu-standard','cinematic-v1']);
  // GPU-01 added pbr-v1 (Cinematic only); shared stays on every profile.
- assert.deepEqual(Object.keys(CAPABILITIES),['shared','pbr-v1','env-light-v1','proc-texture-v1','hero-char-v1','post-dof-v1','post-ao-v1','sci3d-v1','shot-variety-v1']);assert.deepEqual(CAPABILITIES.shared.profiles,PROFILE_IDS);
+ assert.deepEqual(Object.keys(CAPABILITIES),['shared','lemo-scene-v1','pbr-v1','env-light-v1','proc-texture-v1','hero-char-v1','post-dof-v1','post-ao-v1','sci3d-v1','shot-variety-v1']);assert.deepEqual(CAPABILITIES.shared.profiles,PROFILE_IDS);
  assert.deepEqual(Object.keys(DIAGNOSTIC_CODES),['RP-01','RP-02','RP-03','RP-04','RP-05','RP-06']);
  assert.ok(Object.isFrozen(CAPABILITIES)&&Object.isFrozen(CAPABILITIES.shared.profiles));
 });

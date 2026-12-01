@@ -1,5 +1,6 @@
 import {validateProject,validateTimeline} from '../core/timeline.js';
 import {scene3dAt} from '../core/science3d.js';
+import {LEMO_NATIVE,validateLemoScene} from '../core/lemo-scenes.js';
 import {evaluateGraph} from '../core/graph.js';
 import {emitCinematicAsset,handAnchor} from '../core/cinematography.js';
 import {createProjection} from '../visual/mesh.js';
@@ -51,13 +52,16 @@ export function inspectShot(source,timing=null,speech=null){
  // DUAL-02: a typography shot (compose-v2 composition, no assets by design) has no geometry on purpose; it is
  // reported for review, never silently. Any other shot without visible geometry stays a blocking error.
  // GPU-09: a 3D science visual has its own geometry (scene3dAt primitives), which counts.
- if(!vertices&&!(s.assets.length===0&&s.composition?.version==='compose-v2')&&!(s.scene3d&&scene3dAt(s.scene3d,.5).prims.length>0))issues.push(issue('EMPTY_GEOMETRY','error',s.id,0));
+ const lemo=s.lemo?LEMO_NATIVE[validateLemoScene(s.lemo).scene]:null;
+ if(lemo)issues.push(issue('LEMO_PROVIDER_GEOMETRY','review',s.id,{triangles:lemo.triangles,meshes:lemo.meshes,scope:'provider geometry; final decoded still review required'}));
+ if(!vertices&&!lemo&&!(s.assets.length===0&&s.composition?.version==='compose-v2')&&!(s.scene3d&&scene3dAt(s.scene3d,.5).prims.length>0))issues.push(issue('EMPTY_GEOMETRY','error',s.id,0));
  if(!vertices&&s.assets.length===0&&s.composition?.version==='compose-v2')issues.push(issue('TYPOGRAPHY_SHOT','review',s.id,0));
  if(near)issues.push(issue('NEAR_PLANE_RISK','error',s.id,near));
  if(metrics.croppedFraction>.015)issues.push(issue('VIEWPORT_CROP','warning',s.id,metrics.croppedFraction));
  if(metrics.safeOutsideFraction>.12)issues.push(issue('SAFE_ZONE_RISK','warning',s.id,metrics.safeOutsideFraction));
  if(small)issues.push(issue('SMALL_SUBJECT','warning',s.id,small));
- if(metrics.meanProjectedCenterMotion<1)issues.push(issue('LOW_PROJECTED_MOTION','review',s.id,metrics.meanProjectedCenterMotion));
+ if(lemo){metrics.meanProjectedCenterMotion=null;metrics.projectionScope='not-evaluated-source-provider';}
+ else if(metrics.meanProjectedCenterMotion<1)issues.push(issue('LOW_PROJECTED_MOTION','review',s.id,metrics.meanProjectedCenterMotion));
  // ART-01: only opt-in handoff chains are checked, so historical reports are unchanged.
  for(const a of s.assets)if(Array.isArray(a.attachment))for(let k=1;k<a.attachment.length;k++){
   const x=a.attachment[k-1],y=a.attachment[k],state=evaluateGraph(s,y.start),pose=id=>state.assets.find(b=>b.id===id);

@@ -8,6 +8,7 @@
 //   rectangles, so an arm stretched toward a neighbour counts only where it actually covers the neighbour.
 // Diagnostic screening, not an aesthetic verdict.
 import {evaluateGraph} from '../core/graph.js';
+import {lemoCheckScope} from '../core/lemo-scenes.js';
 import {dialogueShot} from '../core/dialogue.js';
 import {bodyAt,applyBody} from '../core/body.js';
 import {emitCinematicAsset} from '../core/cinematography.js';
@@ -61,7 +62,7 @@ export function crowdingShot(project,t,index,P=CROWDING_POLICY){
 export function crowdingCheck(project,t){
  const P=CROWDING_POLICY,shots=[],warnings=[];
  for(const [i,s] of project.shots.entries()){
-  if(s.template!=='cinematic-graph')continue;const pairs=crowdingShot(project,t,i);shots.push({shot:s.id,pairs});
+  if(s.template!=='cinematic-graph')continue;if(s.lemo){shots.push(lemoCheckScope(s));continue;}const pairs=crowdingShot(project,t,i);shots.push({shot:s.id,pairs});
   for(const [pair,v] of Object.entries(pairs)){
    if(v.overlapMean>P.maxOverlapMean)warnings.push({code:'CROWDED',shot:s.id,pair,overlapMean:v.overlapMean,limit:P.maxOverlapMean});
    else if(v.overlapPeak>P.maxOverlapPeak)warnings.push({code:'CROWDED_PEAK',shot:s.id,pair,overlapPeak:v.overlapPeak,frame:v.frame,limit:P.maxOverlapPeak});

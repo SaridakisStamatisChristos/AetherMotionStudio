@@ -7,6 +7,7 @@
 // - Attachment parent/child pairs are excluded, as in v1.
 // Screening check, not an aesthetic verdict.
 import {evaluateGraph} from '../core/graph.js';
+import {lemoCheckScope} from '../core/lemo-scenes.js';
 import {dialogueShot} from '../core/dialogue.js';
 import {bodyAt,applyBody} from '../core/body.js';
 import {emitCinematicAsset} from '../core/cinematography.js';
@@ -51,7 +52,7 @@ export function visibility2Shot(project,t,index,P=VISIBILITY2_POLICY){
 }
 export function visibility2Check(project,t){
  const shots=[],warnings=[];
- for(const [i,s] of project.shots.entries()){if(s.template!=='cinematic-graph')continue;const assets=visibility2Shot(project,t,i);shots.push({shot:s.id,assets});
+ for(const [i,s] of project.shots.entries()){if(s.template!=='cinematic-graph')continue;if(s.lemo){shots.push(lemoCheckScope(s));continue;}const assets=visibility2Shot(project,t,i);shots.push({shot:s.id,assets});
   for(const [id,v] of Object.entries(assets))if(v.coveredMean>VISIBILITY2_POLICY.maxCoveredMean)warnings.push({code:'HIDDEN_ASSET',shot:s.id,asset:id,coveredMean:v.coveredMean});}
  return {policy:VISIBILITY2_POLICY.version,timeline:t.estimated?'estimated':'measured',shots,warnings};
 }

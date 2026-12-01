@@ -1,4 +1,6 @@
-# Memphis Diorama: separated components and motion preview
+# Memphis Diorama: separated components and native scene
+
+**Latest continuation (2026-12-01): native AetherFilm integration is now verified.** See [LEMO_SCENES.md](LEMO_SCENES.md) for the versioned film contract, latest 720-frame native movie, all-99 scene frontier and reproduction commands, and [LEMO_NATIVE_EVIDENCE.json](LEMO_NATIVE_EVIDENCE.json) for actual reports/hashes. The earlier separation and standalone preview evidence below remains historical evidence of that distinct checkpoint.
 
 Owner continuation, 2026-12-01: explore the richer LEMO backgrounds, choose **Memphis Diorama**, then "seperate them" and request its video. The earlier Bauhaus sample is retained as a distinct limited adaptation; the owner wanted full scenic backgrounds, not another geometric slide.
 
@@ -27,7 +29,7 @@ The selected MIT code from the original `main.js`, `memphis.js` and `people.js` 
 
 None creates a WebGL renderer, starts a page/server, accesses a clock/network, loads a model, starts narration or owns an encoder. The provider retains the full world: **5,649 objects, 5,364 meshes, 315,506 triangles, 4,287 unique geometries and 321 used materials**. Disposal is explicit and idempotent. Shared resources are released once; material/people caches are per scene, so a winter sample cannot contaminate another film. Sampling spring → winter → spring reproduces the initial state.
 
-The host renderer still owns canvas size, colour/shadow configuration and lifetime. The reference scene is 1920x1080 with the source shadow setup and 2x post targets. Other output formats, quality tiers and device budgets are not yet qualified. Registration inside `createThreeBackend`, profile negotiation, declarative film controls and Studio controls remain **unimplemented**. Existing CPU Classic, GPU Standard and GPU Cinematic production code/defaults are unchanged. No CPU rendering or production-profile support is claimed for these separated Three.js components.
+The host renderer still owns canvas size, colour/shadow configuration and lifetime. The reference scene is 1920x1080 with the source shadow setup and 2x post targets. Other output formats, quality tiers and device budgets are not yet qualified. At the separation checkpoint, registration inside `createThreeBackend`, profile negotiation, declarative film controls and Studio support were unimplemented. The subsequent native continuation implements those boundaries for Cinematic landscape only, as documented above. CPU Classic and GPU Standard defaults remain unchanged; Memphis has no CPU/Standard provider.
 
 ## Actual evidence
 
@@ -42,4 +44,4 @@ Local exploration gallery: `out/lemo-exploration/index.html`; eight original ups
 
 ## Next unit
 
-Connect this scene provider inside AetherMotion's existing Three backend and shared measured timeline, with an explicit versioned opt-in and preflight support declaration. Preserve source look, deterministic addressing and resource ownership; do not silently substitute a CPU/Standard rendering or strip unsupported features. Keep local Kokoro and the existing encode/verification path. Plan the profile/format boundary before presenting the style as available in Studio. No merge, tag or release is authorized.
+Native registration is complete for the explicit Cinematic/landscape provider. The wider library's next unmet gate is bounded local asset preparation followed by per-scene deterministic component extraction and native qualification; the exact frontier is in LEMO_SCENES.md/JSON. Owner review of the latest native Memphis film remains separate. No merge, tag or release is authorized.

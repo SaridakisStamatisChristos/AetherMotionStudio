@@ -1,0 +1,165 @@
+{
+  "version": 2,
+  "id": "lemo02-memphis-native",
+  "title": "Four seasons in a Memphis town",
+  "voice": "bf_emma",
+  "speech": {
+    "version": 1,
+    "targetFrames": 720,
+    "fixedShots": {
+      "spring": 180,
+      "summer": 180,
+      "autumn": 180,
+      "winter": 180
+    },
+    "speakers": {},
+    "shotSpeakers": {},
+    "pronunciations": {},
+    "captions": {
+      "mode": "sidecar",
+      "highlight": false,
+      "maxChars": 32,
+      "maxLines": 2,
+      "maxCps": 18,
+      "readable": true
+    },
+    "placement": "lead",
+    "mix": {
+      "narration": 1,
+      "music": 0.22,
+      "ambience": 0,
+      "sfx": 0.7,
+      "duck": 0.25,
+      "fadeSeconds": 0.25,
+      "peak": 0.92,
+      "master": "mix-v2"
+    },
+    "cues": [
+      {
+        "shot": "spring",
+        "anchor": "shot-start",
+        "type": "lemo-pop",
+        "gain": 0.35
+      },
+      {
+        "shot": "summer",
+        "anchor": "shot-start",
+        "type": "lemo-whoosh",
+        "gain": 0.35
+      },
+      {
+        "shot": "autumn",
+        "anchor": "shot-start",
+        "type": "lemo-click",
+        "gain": 0.35
+      },
+      {
+        "shot": "winter",
+        "anchor": "shot-start",
+        "type": "lemo-ding",
+        "gain": 0.35
+      }
+    ],
+    "syncActions": false
+  },
+  "shots": [
+    {
+      "id": "spring",
+      "template": "cinematic-graph",
+      "backend": "three",
+      "durationFrames": 180,
+      "transitionFrames": 0,
+      "narration": [
+        "Spring brings blossom to the trees beside the river."
+      ],
+      "heading": "spring",
+      "subheading": "Area carries the amount",
+      "titles": "none",
+      "environment": "laboratory",
+      "camera": {},
+      "assets": [],
+      "effects": [],
+      "lemo": {
+        "version": 1,
+        "scene": "memphis-diorama",
+        "from": 0,
+        "to": 11.25
+      }
+    },
+    {
+      "id": "summer",
+      "template": "cinematic-graph",
+      "backend": "three",
+      "durationFrames": 180,
+      "transitionFrames": 0,
+      "narration": [
+        "In summer, the town turns green and rain fills the pond."
+      ],
+      "heading": "summer",
+      "subheading": "Area carries the amount",
+      "titles": "none",
+      "environment": "laboratory",
+      "camera": {},
+      "assets": [],
+      "effects": [],
+      "lemo": {
+        "version": 1,
+        "scene": "memphis-diorama",
+        "from": 11.25,
+        "to": 22.5
+      }
+    },
+    {
+      "id": "autumn",
+      "template": "cinematic-graph",
+      "backend": "three",
+      "durationFrames": 180,
+      "transitionFrames": 0,
+      "narration": [
+        "Autumn warms the fields as birds travel south."
+      ],
+      "heading": "autumn",
+      "subheading": "Area carries the amount",
+      "titles": "none",
+      "environment": "laboratory",
+      "camera": {},
+      "assets": [],
+      "effects": [],
+      "lemo": {
+        "version": 1,
+        "scene": "memphis-diorama",
+        "from": 22.5,
+        "to": 33.75
+      }
+    },
+    {
+      "id": "winter",
+      "template": "cinematic-graph",
+      "backend": "three",
+      "durationFrames": 180,
+      "transitionFrames": 0,
+      "narration": [
+        "Then winter arrives, with snow and glowing windows."
+      ],
+      "heading": "winter",
+      "subheading": "Area carries the amount",
+      "titles": "none",
+      "environment": "laboratory",
+      "camera": {},
+      "assets": [],
+      "effects": [],
+      "lemo": {
+        "version": 1,
+        "scene": "memphis-diorama",
+        "from": 33.75,
+        "to": 45
+      }
+    }
+  ],
+  "format": "landscape-v1",
+  "renderProfile": "cinematic-v1",
+  "cinematic": {
+    "version": 1,
+    "lemo": "scene-v1"
+  }
+}

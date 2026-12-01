@@ -219,6 +219,7 @@ export async function createStudio({root=ROOT,dataDir=join(root,'studio-data'),r
    if(/^\/fonts\/(?:inter|merriweather|jetbrains-mono|noto-sans)\/[A-Za-z0-9-]+\.ttf$/.test(path))return await serveFile(req,res,join(root,'public','fonts'),join(root,'public',path.slice(1)));
    if(/^\/media\/[a-z0-9][a-z0-9-]{0,47}\.(?:png|jpg|webp)$/.test(path)){let file;try{file=safeMediaPath(root,path.slice('/media/'.length));}catch{throw status(404,'File not found');}return await serveFile(req,res,join(root,'public','media'),file);}
    if(/^\/src\/(?:core|visual|templates|studio|foundry)\/[a-z0-9-]+\.js$/.test(path))return await serveFile(req,res,join(root,'src'),join(root,path.slice(1)));
+   if(/^\/src\/visual\/lemo-memphis\/(?:animation|camera|constants|geometry|index|materials|people|post|world)\.js$/.test(path))return await serveFile(req,res,join(root,'src'),join(root,path.slice(1)));
    if(/^\/vendor\/three\/(?:build|examples\/jsm)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.js$/.test(path))return await serveFile(req,res,join(root,'node_modules','three'),join(root,'node_modules','three',path.slice('/vendor/three/'.length)));
    throw status(404,'Not found');
   }catch(e){if(res.headersSent){res.destroy();return;}send(res,e.status??(e.code==='ENOENT'?404:400),{error:String(e.message??e).slice(0,1000)});}

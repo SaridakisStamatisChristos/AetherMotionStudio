@@ -27,6 +27,8 @@ function world(ctx,p,W,H,s,three,talk=null,body=null){
  if(s.backend==='three'){
   if(!three)throw Error('Three.js backend unavailable; select cpu explicitly to use the fallback');
   ctx.drawImage(three.render(state,W,H),X0,0,XW,1280);
+  // The source provider owns its post treatment; do not add the legacy graph vignette over it.
+  if(state.lemo){ctx.restore();return;}
  }else{
   if(state.lighting==='parity-v1'){
    // ART-02 opt-in: solid sky + lit, fogged floor plane like the Three.js stage.
@@ -110,6 +112,6 @@ export function drawGraph(ctx,p,W,H,s,three,frames=360,talk=null,body=null,phras
  drawOverlays(ctx,s.overlays,p);
  // DUAL-01 opt-in compose-v1 visual aids on the same shared 2D path (absent = nothing drawn).
  if(s.composition)drawComposition(ctx,s.composition,p,frames,phrases,F.id);
- if(s.delivery!==REELS.version&&s.composition?.theme!==BAUHAUS){const B=F.progress;ctx.fillStyle=env.accent+'35';ctx.fillRect(B.x,B.y,B.w,3);ctx.fillStyle=env.accent;ctx.fillRect(B.x,B.y,B.w*p,3);}
+ if(s.delivery!==REELS.version&&s.composition?.theme!==BAUHAUS&&!s.lemo){const B=F.progress;ctx.fillStyle=env.accent+'35';ctx.fillRect(B.x,B.y,B.w,3);ctx.fillStyle=env.accent;ctx.fillRect(B.x,B.y,B.w*p,3);}
  ctx.restore();
 }

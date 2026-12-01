@@ -1,0 +1,1686 @@
+{
+  "version": 1,
+  "date": "2026-12-01",
+  "branch": "feature/lemo-opuscar-integration",
+  "priorCheckpoint": "0a041a44192a486df73453a72241cbbef01027b6",
+  "sourcePin": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+  "scope": "One native Memphis scene provider with four seasons, prior Bauhaus theme retained, complete all-99 source migration inventory. 98 original demo native ports remain unfinished.",
+  "nativeFilm": {
+    "path": "out/lemo02-native-r2-cinematicv1-original/film.mp4",
+    "sha256": "11cd1b3629e48ae663e27910a6146854750a2bcb66cefece20a48bcf986f142d",
+    "bytes": 106326270,
+    "frames": 720,
+    "seconds": 24,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "sourceTimeRange": [
+      0,
+      45
+    ],
+    "nativeRenders": 1,
+    "sharedAudioPreparations": 1,
+    "production": {
+      "version": 1,
+      "release": "1.0.0",
+      "status": "succeeded",
+      "mode": "project",
+      "id": "lemo02-native-r2",
+      "request": null,
+      "sources": {
+        "project": "examples/lemo02-memphis-native.json",
+        "pair": null
+      },
+      "backends": [
+        "three"
+      ],
+      "outputIds": [
+        "lemo02-native-r2-cinematicv1-original"
+      ],
+      "compare": null,
+      "repair": false,
+      "provider": "authored",
+      "targetFrames": 720,
+      "sourceCommit": "0a041a44192a486df73453a72241cbbef01027b6",
+      "results": [
+        {
+          "id": "lemo02-native-r2-cinematicv1-original",
+          "backend": "three",
+          "status": "succeeded",
+          "renderSeconds": 89.50546250000001,
+          "frames": 720,
+          "gl": "vulkan",
+          "qualityStatus": "pass-with-findings",
+          "warnings": 0,
+          "filmSha256": "11cd1b3629e48ae663e27910a6146854750a2bcb66cefece20a48bcf986f142d",
+          "filmBytes": 106326270
+        }
+      ],
+      "renderInvocations": 1,
+      "preparationInvocations": 1,
+      "npmLockSha256": "25266be45e854744a4b25120f9e1d2715be04ba85590381bdcd734ee8c181635",
+      "runtime": {
+        "node": "v22.17.0",
+        "python": "Python 3.11.9",
+        "platform": "win32",
+        "arch": "x64",
+        "ffmpeg": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers\r",
+        "ffprobe": "ffprobe version n7.1 Copyright (c) 2007-2024 the FFmpeg developers\r"
+      },
+      "sourceDirty": true,
+      "inputHashes": {
+        "package-lock.json": "25266be45e854744a4b25120f9e1d2715be04ba85590381bdcd734ee8c181635",
+        "requirements-release.txt": "429a6551072ad4d7dfeff865a315d311fac61c9ce6309c02db0f4092b21cb464",
+        "models-lock.json": "eaa74eaeda10bbbe8e4c5b46f1bcd295e07aa9bffc247ad915e080fd62c53d7c",
+        "tools-lock.json": "882557113e57cb4192ad91881b4634c169f67ac1b7c9523b458774fbc88baa5d",
+        "authored-project.json": "19bbbf0af4ae2736a125888df80e1b7b8f5c2d0ff8d330bdce8a10eb29907a0b"
+      },
+      "directorMode": null,
+      "sharedArtifacts": [
+        "timeline.json",
+        "kokoro-narration.wav",
+        "mix.wav",
+        "voice-report.json",
+        "speech-report.json",
+        "captions.srt",
+        "captions.vtt"
+      ],
+      "sharedHashes": {
+        "timeline.json": "e22da3cce88fc54063f58a8a81c56383f256eae4f583ee14a67aaf3700c7e79f",
+        "kokoro-narration.wav": "9e8babdd07f9b92e097c1f786f1c3918800ea8ea59806601299ecc89167f915c",
+        "mix.wav": "b5ea47ce452326c08e7462506247f56496950acc61caf4204273aa6371d00ee8",
+        "voice-report.json": "da03db0517d150eb9c27e4dff2dbe6a1cdc0c4f837270b99ca6af17ed005411d",
+        "speech-report.json": "826e7e90352c202607d6a22169284ebe27fa319c11b2c63fc972fdab3ceb7cab",
+        "captions.srt": "f725aea23f13cfd2495ef60ffd73b7bb63b2803d81c0b2609683674b4d31ec04",
+        "captions.vtt": "df30c9aa592a4a7f462ed5b1ad54f5d7c8eeebbb6af4c3f847c3bfa96af9e086"
+      },
+      "timelineDigest": "5eef5b02486a46cabf81ae6cad1c6e76f571178588442811b4d80199791567e5",
+      "frameAllocation": [
+        {
+          "id": "spring",
+          "startFrame": 0,
+          "endFrame": 180
+        },
+        {
+          "id": "summer",
+          "startFrame": 180,
+          "endFrame": 360
+        },
+        {
+          "id": "autumn",
+          "startFrame": 360,
+          "endFrame": 540
+        },
+        {
+          "id": "winter",
+          "startFrame": 540,
+          "endFrame": 720
+        }
+      ],
+      "modelFingerprint": {
+        "model": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb",
+        "voices": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+        "kokoro": "0.6.1",
+        "numpy": "2.2.6",
+        "processing": "speech-pcm-f32-v1"
+      },
+      "normalizedProjectDigest": "a83f1194b7b73fcf278c561ba89c5780ae98543baa81835ef255d9d68d338b8f",
+      "checks": {
+        "motionWarnings": 0,
+        "visibilityWarnings": 0,
+        "crowdingWarnings": 0,
+        "silenceWarnings": 0
+      }
+    },
+    "render": {
+      "renderSeconds": 89.50546250000001,
+      "backend": "three",
+      "gl": "vulkan",
+      "adapter": {
+        "gl": "vulkan",
+        "renderer": "ANGLE (NVIDIA, Vulkan 1.3.289 (NVIDIA NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0)), NVIDIA)",
+        "vendor": "Google Inc. (NVIDIA)",
+        "source": "unmasked"
+      },
+      "concurrency": 1,
+      "hardwareAcceleration": "disable",
+      "renderProfile": "cinematic-v1",
+      "profile": "cinematic-v1",
+      "profileTable": "render-profiles-v1",
+      "capabilities": [
+        "shared",
+        "lemo-scene-v1"
+      ],
+      "three": "0.180.0",
+      "quality": {
+        "tier": "full",
+        "version": null,
+        "dropped": []
+      },
+      "budget": {
+        "version": "budget-v2",
+        "decision": "override",
+        "estimate": {
+          "version": "budget-v2",
+          "concurrency": 1,
+          "usesGpu": true,
+          "seconds": 24,
+          "lengthAssumed": false,
+          "gpuMiB": 1320,
+          "ramGB": 1.64,
+          "parts": {
+            "base": 340,
+            "tabs": 150,
+            "cinematic": 60,
+            "depthOfField": 0,
+            "softShadows": 0,
+            "lemoScene": 650
+          },
+          "features": {
+            "cinematic": true,
+            "depthOfField": false,
+            "softShadows": false
+          }
+        },
+        "allowed": {
+          "gpuMiB": 6141,
+          "ramGB": 0.99
+        },
+        "limits": {
+          "gpuShare": 0.75,
+          "ramKeepGB": 1
+        },
+        "device": {
+          "gpuTotalMiB": 8188,
+          "freeRamGB": 1.99
+        }
+      }
+    },
+    "glitch": {
+      "version": 1,
+      "film": "out/lemo02-native-r2-cinematicv1-original/film.mp4",
+      "frames": 720,
+      "spikes": [],
+      "glitchFrames": [],
+      "status": "clean"
+    },
+    "quality": {
+      "status": "pass-with-findings",
+      "errors": 0,
+      "warnings": 0,
+      "issues": [
+        {
+          "code": "LEMO_PROVIDER_GEOMETRY",
+          "severity": "review",
+          "shot": "spring",
+          "detail": {
+            "triangles": 315506,
+            "meshes": 5364,
+            "scope": "provider geometry; final decoded still review required"
+          }
+        },
+        {
+          "code": "LEMO_PROVIDER_GEOMETRY",
+          "severity": "review",
+          "shot": "summer",
+          "detail": {
+            "triangles": 315506,
+            "meshes": 5364,
+            "scope": "provider geometry; final decoded still review required"
+          }
+        },
+        {
+          "code": "LEMO_PROVIDER_GEOMETRY",
+          "severity": "review",
+          "shot": "autumn",
+          "detail": {
+            "triangles": 315506,
+            "meshes": 5364,
+            "scope": "provider geometry; final decoded still review required"
+          }
+        },
+        {
+          "code": "LEMO_PROVIDER_GEOMETRY",
+          "severity": "review",
+          "shot": "winter",
+          "detail": {
+            "triangles": 315506,
+            "meshes": 5364,
+            "scope": "provider geometry; final decoded still review required"
+          }
+        },
+        {
+          "code": "LARGE_NEAR_WHITE_REGION",
+          "severity": "review",
+          "shot": "spring",
+          "detail": [
+            {
+              "startFrame": 5,
+              "endFrame": 170,
+              "samples": 34
+            }
+          ]
+        },
+        {
+          "code": "LARGE_NEAR_WHITE_REGION",
+          "severity": "review",
+          "shot": "summer",
+          "detail": [
+            {
+              "startFrame": 185,
+              "endFrame": 350,
+              "samples": 34
+            }
+          ]
+        },
+        {
+          "code": "LARGE_NEAR_WHITE_REGION",
+          "severity": "review",
+          "shot": "autumn",
+          "detail": [
+            {
+              "startFrame": 365,
+              "endFrame": 530,
+              "samples": 34
+            }
+          ]
+        },
+        {
+          "code": "LARGE_NEAR_WHITE_REGION",
+          "severity": "review",
+          "shot": "winter",
+          "detail": [
+            {
+              "startFrame": 545,
+              "endFrame": 710,
+              "samples": 34
+            }
+          ]
+        }
+      ]
+    },
+    "agentReview": {
+      "status": "four-season decoded contact sheet inspected",
+      "sheet": "out/lemo02-native-r2-cinematicv1-original/inspect-all.png",
+      "sha256": "cc0d369687f935368570892e8f4d23cf727231bac4d9d213ba763f50708d022d"
+    },
+    "ownerReview": "pending"
+  },
+  "regression": {
+    "initial": {
+      "version": 1,
+      "scope": "fresh native Canvas and Three Standard stills, original/polished, existing Studio fixture; not a full native matrix",
+      "base": "0a041a44192a486df73453a72241cbbef01027b6",
+      "gl": "swangle",
+      "frames": [
+        {
+          "profile": "original",
+          "backend": "cpu",
+          "frame": 0,
+          "beforeSha256": "c26ed656749e89b302564f45b7f28c3943bd589182c80cb009a1082825774d1b",
+          "afterSha256": "f49c53e673d8127e475dfe4550f49393396c2d81010b2c08b6c31bd520f976d8",
+          "byteIdentical": false
+        },
+        {
+          "profile": "original",
+          "backend": "cpu",
+          "frame": 750,
+          "beforeSha256": "5b3c62dc9dfcb9ab95b9e0f3c954bd3325306958fba883340f7f90d2c1173ad7",
+          "afterSha256": "5b3c62dc9dfcb9ab95b9e0f3c954bd3325306958fba883340f7f90d2c1173ad7",
+          "byteIdentical": true
+        },
+        {
+          "profile": "original",
+          "backend": "cpu",
+          "frame": 1499,
+          "beforeSha256": "6d44d6a24dc0d7cb514f30a6e7677b8f45bf0b0f109a1a71c75c84d697912158",
+          "afterSha256": "6d44d6a24dc0d7cb514f30a6e7677b8f45bf0b0f109a1a71c75c84d697912158",
+          "byteIdentical": true
+        },
+        {
+          "profile": "original",
+          "backend": "three",
+          "frame": 0,
+          "beforeSha256": "0bcc4cbf09edffc6b288800469dd5836df8215768c92d43d7927d8082aff6418",
+          "afterSha256": "0bcc4cbf09edffc6b288800469dd5836df8215768c92d43d7927d8082aff6418",
+          "byteIdentical": true
+        },
+        {
+          "profile": "original",
+          "backend": "three",
+          "frame": 750,
+          "beforeSha256": "1d74d51beece6c5b8d496d0346ea4389b6ceba59f7463d4f4d01b63116c6dead",
+          "afterSha256": "1d74d51beece6c5b8d496d0346ea4389b6ceba59f7463d4f4d01b63116c6dead",
+          "byteIdentical": true
+        },
+        {
+          "profile": "original",
+          "backend": "three",
+          "frame": 1499,
+          "beforeSha256": "4418fff7b8f4ea34b17b6ce609b76501f6a6611d32ebd3d49dd1de3c6185c56f",
+          "afterSha256": "4418fff7b8f4ea34b17b6ce609b76501f6a6611d32ebd3d49dd1de3c6185c56f",
+          "byteIdentical": true
+        },
+        {
+          "profile": "polished",
+          "backend": "cpu",
+          "frame": 0,
+          "beforeSha256": "4e56beff10aa8876c617ef2c6a3694c3f94a4623eab500e7aefead84bda7bd62",
+          "afterSha256": "4e56beff10aa8876c617ef2c6a3694c3f94a4623eab500e7aefead84bda7bd62",
+          "byteIdentical": true
+        },
+        {
+          "profile": "polished",
+          "backend": "cpu",
+          "frame": 750,
+          "beforeSha256": "fc7f28592e72a7787afeea37b56e918257e07178fa5eaeb2303b98bce4dfdc33",
+          "afterSha256": "fc7f28592e72a7787afeea37b56e918257e07178fa5eaeb2303b98bce4dfdc33",
+          "byteIdentical": true
+        },
+        {
+          "profile": "polished",
+          "backend": "cpu",
+          "frame": 1499,
+          "beforeSha256": "a2c1e197bad363338ce6894cc84d0a6f1bf3feea036098217133ec520b13dfd1",
+          "afterSha256": "a2c1e197bad363338ce6894cc84d0a6f1bf3feea036098217133ec520b13dfd1",
+          "byteIdentical": true
+        },
+        {
+          "profile": "polished",
+          "backend": "three",
+          "frame": 0,
+          "beforeSha256": "81a31add51dae65a073a8bbf6676a55dab65a43266161fb185b579e78cf2fbb5",
+          "afterSha256": "81a31add51dae65a073a8bbf6676a55dab65a43266161fb185b579e78cf2fbb5",
+          "byteIdentical": true
+        },
+        {
+          "profile": "polished",
+          "backend": "three",
+          "frame": 750,
+          "beforeSha256": "723aefacaf2006bb6fef0c1aee0e43d9f5da9bb76931e1f1d9c2981366b1fefd",
+          "afterSha256": "723aefacaf2006bb6fef0c1aee0e43d9f5da9bb76931e1f1d9c2981366b1fefd",
+          "byteIdentical": true
+        },
+        {
+          "profile": "polished",
+          "backend": "three",
+          "frame": 1499,
+          "beforeSha256": "4875adfabeaa64b591bf18b030d826a47fefde148092d2eccc6131cc0e8c92fa",
+          "afterSha256": "4875adfabeaa64b591bf18b030d826a47fefde148092d2eccc6131cc0e8c92fa",
+          "byteIdentical": true
+        }
+      ],
+      "status": "failed",
+      "error": "Native still regression failed: "
+    },
+    "initialDifference": {
+      "pixels": 3184,
+      "meanAbsoluteRgb": 0.00570384837962963,
+      "maxChannelDifference": 11,
+      "bounds": [
+        0,
+        561,
+        719,
+        677
+      ],
+      "resolution": [
+        720,
+        1280
+      ],
+      "reason": "Harness reused canvas state and sampled the cold baseline first; retained as an unresolved initial-observation record, not silently deleted"
+    },
+    "corrected": {
+      "version": 1,
+      "scope": "fresh native Canvas and Three Standard stills, original/polished, existing Studio fixture; not a full native matrix",
+      "base": "0a041a44192a486df73453a72241cbbef01027b6",
+      "gl": "swangle",
+      "frames": [
+        {
+          "profile": "original",
+          "backend": "cpu",
+          "frame": 0,
+          "beforeSha256": "101318acc8951b8910cbaa081a09b10998dfda8509f1e4c2d28218f1121d7f9e",
+          "afterSha256": "101318acc8951b8910cbaa081a09b10998dfda8509f1e4c2d28218f1121d7f9e",
+          "byteIdentical": true
+        },
+        {
+          "profile": "original",
+          "backend": "cpu",
+          "frame": 750,
+          "beforeSha256": "5b3c62dc9dfcb9ab95b9e0f3c954bd3325306958fba883340f7f90d2c1173ad7",
+          "afterSha256": "5b3c62dc9dfcb9ab95b9e0f3c954bd3325306958fba883340f7f90d2c1173ad7",
+          "byteIdentical": true
+        },
+        {
+          "profile": "original",
+          "backend": "cpu",
+          "frame": 1499,
+          "beforeSha256": "6d44d6a24dc0d7cb514f30a6e7677b8f45bf0b0f109a1a71c75c84d697912158",
+          "afterSha256": "6d44d6a24dc0d7cb514f30a6e7677b8f45bf0b0f109a1a71c75c84d697912158",
+          "byteIdentical": true
+        },
+        {
+          "profile": "original",
+          "backend": "three",
+          "frame": 0,
+          "beforeSha256": "0bcc4cbf09edffc6b288800469dd5836df8215768c92d43d7927d8082aff6418",
+          "afterSha256": "0bcc4cbf09edffc6b288800469dd5836df8215768c92d43d7927d8082aff6418",
+          "byteIdentical": true
+        },
+        {
+          "profile": "original",
+          "backend": "three",
+          "frame": 750,
+          "beforeSha256": "1d74d51beece6c5b8d496d0346ea4389b6ceba59f7463d4f4d01b63116c6dead",
+          "afterSha256": "1d74d51beece6c5b8d496d0346ea4389b6ceba59f7463d4f4d01b63116c6dead",
+          "byteIdentical": true
+        },
+        {
+          "profile": "original",
+          "backend": "three",
+          "frame": 1499,
+          "beforeSha256": "4418fff7b8f4ea34b17b6ce609b76501f6a6611d32ebd3d49dd1de3c6185c56f",
+          "afterSha256": "4418fff7b8f4ea34b17b6ce609b76501f6a6611d32ebd3d49dd1de3c6185c56f",
+          "byteIdentical": true
+        },
+        {
+          "profile": "polished",
+          "backend": "cpu",
+          "frame": 0,
+          "beforeSha256": "4e56beff10aa8876c617ef2c6a3694c3f94a4623eab500e7aefead84bda7bd62",
+          "afterSha256": "4e56beff10aa8876c617ef2c6a3694c3f94a4623eab500e7aefead84bda7bd62",
+          "byteIdentical": true
+        },
+        {
+          "profile": "polished",
+          "backend": "cpu",
+          "frame": 750,
+          "beforeSha256": "fc7f28592e72a7787afeea37b56e918257e07178fa5eaeb2303b98bce4dfdc33",
+          "afterSha256": "fc7f28592e72a7787afeea37b56e918257e07178fa5eaeb2303b98bce4dfdc33",
+          "byteIdentical": true
+        },
+        {
+          "profile": "polished",
+          "backend": "cpu",
+          "frame": 1499,
+          "beforeSha256": "a2c1e197bad363338ce6894cc84d0a6f1bf3feea036098217133ec520b13dfd1",
+          "afterSha256": "a2c1e197bad363338ce6894cc84d0a6f1bf3feea036098217133ec520b13dfd1",
+          "byteIdentical": true
+        },
+        {
+          "profile": "polished",
+          "backend": "three",
+          "frame": 0,
+          "beforeSha256": "81a31add51dae65a073a8bbf6676a55dab65a43266161fb185b579e78cf2fbb5",
+          "afterSha256": "81a31add51dae65a073a8bbf6676a55dab65a43266161fb185b579e78cf2fbb5",
+          "byteIdentical": true
+        },
+        {
+          "profile": "polished",
+          "backend": "three",
+          "frame": 750,
+          "beforeSha256": "723aefacaf2006bb6fef0c1aee0e43d9f5da9bb76931e1f1d9c2981366b1fefd",
+          "afterSha256": "723aefacaf2006bb6fef0c1aee0e43d9f5da9bb76931e1f1d9c2981366b1fefd",
+          "byteIdentical": true
+        },
+        {
+          "profile": "polished",
+          "backend": "three",
+          "frame": 1499,
+          "beforeSha256": "4875adfabeaa64b591bf18b030d826a47fefde148092d2eccc6131cc0e8c92fa",
+          "afterSha256": "4875adfabeaa64b591bf18b030d826a47fefde148092d2eccc6131cc0e8c92fa",
+          "byteIdentical": true
+        }
+      ],
+      "status": "passed"
+    },
+    "correction": "Reset canvas width/height for each comparison and warmed both module graphs before capture; all 12 comparisons byte-identical"
+  },
+  "sourceReadiness": {
+    "report": "out/lemo99-readiness-r1/report.json",
+    "sha256": "a2a9658e9823b51ff4a002e15ae0b8f3111704f69e91831f3f5173fa841fbc8d",
+    "styles": 99,
+    "blockedOriginalDemos": 99,
+    "observedMissingRequests": 2165,
+    "parsedReachableModules": 609,
+    "pythonPictures": [
+      "firefly-pointillism",
+      "oscilloscope-math"
+    ],
+    "note": "Original-source readiness with only committed inputs; not a native adapter qualification. Native separated Memphis has independent evidence above."
+  },
+  "checks": {
+    "javascript": {
+      "log": "out/lemo-final-head-tests.log",
+      "tests": 716,
+      "passed": 715,
+      "skipped": 1,
+      "failed": 0
+    },
+    "python": {
+      "tests": 88,
+      "passed": 88
+    },
+    "extraction": "10 generated component files verified",
+    "fullNativeMatrix": "not run",
+    "merge": "not authorized or performed",
+    "tagOrRelease": "not performed",
+    "protocolPlanning": "passed",
+    "pythonSyntax": "passed"
+  },
+  "renderSourceFingerprint": {
+    "algorithm": "SHA-256 of sorted path/hash records",
+    "digest": "019a322d755e34531a0cb310ebb14317523e28ed2d727981c34d189d3f880476",
+    "files": [
+      {
+        "path": "examples/lemo02-memphis-native.json",
+        "sha256": "19bbbf0af4ae2736a125888df80e1b7b8f5c2d0ff8d330bdce8a10eb29907a0b"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "25266be45e854744a4b25120f9e1d2715be04ba85590381bdcd734ee8c181635"
+      },
+      {
+        "path": "package.json",
+        "sha256": "7418f183ed4a76e42fa08aa339a5db355caec9257c8a46324d33fc4e4bc0c252"
+      },
+      {
+        "path": "src/core/aim.js",
+        "sha256": "d38bd6fcc3ba80bdd43daab554384a19f1593b7641afeeb83811c58bff0edc05"
+      },
+      {
+        "path": "src/core/body.js",
+        "sha256": "a51c9e65ca527b85aa0eb6714a84d47c7eb226209987a74482c6f2cf48d95105"
+      },
+      {
+        "path": "src/core/calm.js",
+        "sha256": "15b062f447549458668afd967809457e48f093bf55ad56ac5bc72057958a9746"
+      },
+      {
+        "path": "src/core/charts.js",
+        "sha256": "83f0688e51f801c2916537dcdc3fd5f106a7bda49219a6f4073699ec4c4cf9e0"
+      },
+      {
+        "path": "src/core/cinematography.js",
+        "sha256": "b3b3b4048c6cf2860faf0b6aeb30d2aaa88490e6260960bb741e1cb3c0f1cb7a"
+      },
+      {
+        "path": "src/core/composition.js",
+        "sha256": "fc68938e3a6ae166483862c1556ce740b6f55d3b55ee6fdbcd577f6036df763d"
+      },
+      {
+        "path": "src/core/contract.js",
+        "sha256": "254088f67990e5e442c56861b35abd787566033e365f49d9dcce494a49f02773"
+      },
+      {
+        "path": "src/core/diagrams.js",
+        "sha256": "eed39ddd5afd09a2fbfc9d6c98b3fa644e7007b2c8bdef8947f3caae613e3b82"
+      },
+      {
+        "path": "src/core/dialogue.js",
+        "sha256": "7769249ea251077ce9a8697a502265c63b0da644b057bdd6896db8048292c652"
+      },
+      {
+        "path": "src/core/draw-film.js",
+        "sha256": "1f707eca6d45e24bb59cfc2b46532f199254ddcaf8c3cb59f1f669df1fe9b889"
+      },
+      {
+        "path": "src/core/exact.js",
+        "sha256": "cf50199325cc9e6da4a783ede34de4882ee4796585fdfdfc6c7990c6159b0ea6"
+      },
+      {
+        "path": "src/core/expr.js",
+        "sha256": "7d164c141d29e63dab8181a6d6179a3d7f9a789c2b84fcc0331267fc29609f10"
+      },
+      {
+        "path": "src/core/fidelity.js",
+        "sha256": "57ee4dfb6b977b019638d0f6544b12bcc7765be43beb58283829ccd4dbf5eb1c"
+      },
+      {
+        "path": "src/core/font-metrics.js",
+        "sha256": "2538cdf741eec60a105ee7748d9413e203eb98606a4da53e9fd20e43ba6ea80c"
+      },
+      {
+        "path": "src/core/formats.js",
+        "sha256": "cde6f69cf14dad8cc9a689e4272ac40437b95e14ff90bb8bf89a604aee35a716"
+      },
+      {
+        "path": "src/core/graph.js",
+        "sha256": "cee7b378ddc3e75af6397b55132f9448a01d372a1dc2ee11e9c914e6b8aabe7c"
+      },
+      {
+        "path": "src/core/hero-characters.js",
+        "sha256": "f18db1b0bbe32244a91263f0868798624b0b6780d6b3ccf6bdcdb22cfe1854c4"
+      },
+      {
+        "path": "src/core/identity.js",
+        "sha256": "7139c10c7ab37aeb8ccf623f17b4c3475b2fe045c64fef11aca26aa6afc46261"
+      },
+      {
+        "path": "src/core/interaction.js",
+        "sha256": "660ae6e674afd3d8f99794d31da7310f913222f1752a3b1c3f6aa4b9bffcdf5d"
+      },
+      {
+        "path": "src/core/lemo-bauhaus.js",
+        "sha256": "206c273adc061b6e2eef14706b094fdbb2e897f0bbf3ce31649938f521651c71"
+      },
+      {
+        "path": "src/core/lemo-scenes.js",
+        "sha256": "d0abcd83504b5771ec2d925248379810602053142aba2b34cebd77ce2a683778"
+      },
+      {
+        "path": "src/core/locomotion.js",
+        "sha256": "4b272d6d0bc43831831ee018cd072e2ec024c7b6d98c74287a0f64a0a324edc3"
+      },
+      {
+        "path": "src/core/math.js",
+        "sha256": "73970426d00cc30cf5bdea1e6d0e0881611cdf6914917e029015240aae9fba1d"
+      },
+      {
+        "path": "src/core/media.js",
+        "sha256": "54d7b43bdff975885d954ef1892b0d87d35876d86c2be5a9f123bdc145369e1f"
+      },
+      {
+        "path": "src/core/motion.js",
+        "sha256": "2879ce3f84681a23f128a15aa268dd6b35cac8422be49d5de30c00acf5daa329"
+      },
+      {
+        "path": "src/core/overlays.js",
+        "sha256": "8a686313b9158bac726faf456c3b1ec4bcac854899fe23de156a885e8d7df9d3"
+      },
+      {
+        "path": "src/core/presets.js",
+        "sha256": "7bb5945f103f0125fc513a4d76d8b2f4d95742b33fd9552ea4c5c20fdea09416"
+      },
+      {
+        "path": "src/core/reels-layout.js",
+        "sha256": "073fec0a037463d5da9cc3acec0298132218ac33364773fe5d1b72fed03bfbde"
+      },
+      {
+        "path": "src/core/reels.js",
+        "sha256": "e269dcee54f5de5b431ff8ca86cbf951a5a9785bac32912b167035538f43d750"
+      },
+      {
+        "path": "src/core/render-budget.js",
+        "sha256": "783f12f74d504323992191f7e39fb6b33f4253e2169d0acec025694677f49783"
+      },
+      {
+        "path": "src/core/render-profiles.js",
+        "sha256": "74b99fc2560c1856377bcded0e1d1f332eb1cd9fc4da1faef8bd4a6ac32a5345"
+      },
+      {
+        "path": "src/core/render-quality.js",
+        "sha256": "82901672dfab89d757c77e4577d090bb7a356615a31bd6915dd23993a3ef16c9"
+      },
+      {
+        "path": "src/core/science3d.js",
+        "sha256": "40055374a89c6e9b5b2525da8fa0d31d88f0a1af16d350c2516f91fc33e6119d"
+      },
+      {
+        "path": "src/core/singles.js",
+        "sha256": "bab2ae90b18013440912eafd11c6c27893aab8d866964d2eec97692723624085"
+      },
+      {
+        "path": "src/core/speech.js",
+        "sha256": "8f60dc6215a3b8d31a7bf6b8bbe202beaf5c0aa00435be2e6e49afe4f7c08be3"
+      },
+      {
+        "path": "src/core/staging.js",
+        "sha256": "876bee10133024337ccbd12aad72d5bc009c36d85c690c5100790f74467af2a9"
+      },
+      {
+        "path": "src/core/surface.js",
+        "sha256": "53278269989b2be6d2c0de00b1b0d6b2647e05aebf269159d88cd928fa3afa43"
+      },
+      {
+        "path": "src/core/talk.js",
+        "sha256": "93a4e14e74160e308593e91cf3fa5a619e1c0cc33d19a92fd905947ee67f448b"
+      },
+      {
+        "path": "src/core/timeline.js",
+        "sha256": "c4f1025639fc332f22c01887128d62291c97098982109474e715731eea652067"
+      },
+      {
+        "path": "src/core/turnsteps.js",
+        "sha256": "96b4e7f71af02b4e830478c90d38d00ce982b5aabcfcf0f01649b51860a2eb8c"
+      },
+      {
+        "path": "src/director/aids.js",
+        "sha256": "2d58baca0ea5f29748588f1a971c86ec2fa9605bfc6f30d5a50aebc4ec25d284"
+      },
+      {
+        "path": "src/director/catalog.js",
+        "sha256": "97e90a2b7793d4b7b57c8f355450c87fc2f8b34f2660b61d64d6937f18e80d3a"
+      },
+      {
+        "path": "src/director/dialogue.js",
+        "sha256": "30e57ebdb5eabfb0c4a8f84684e736bf5296f6e07f5510bcb93b853ace10162f"
+      },
+      {
+        "path": "src/director/foundry.js",
+        "sha256": "6ed7925c392c4212dd7b23c527d557c9ad501502968be189a96182ffc9714336"
+      },
+      {
+        "path": "src/director/identity-evidence.js",
+        "sha256": "fe8edfa6971930b022c825ccd8c749adf85f2135a34b8a3239178019a7cac1b3"
+      },
+      {
+        "path": "src/director/identity-story.js",
+        "sha256": "af39138cf9d13419d4c03677b74d26eb289dbee0a4f6dfebbd000e8a011407be"
+      },
+      {
+        "path": "src/director/index.js",
+        "sha256": "a322e11b6c61cbfb49177cac01265b3f90126a303fbb4131ea0c4fb0738cf39d"
+      },
+      {
+        "path": "src/director/math-compile.js",
+        "sha256": "c9332a96c0fe675e68d68a28a664c3433f5f7216ddb1500efe292206d480cbe7"
+      },
+      {
+        "path": "src/director/math-loader.js",
+        "sha256": "68959a7cd225d6f0421c194fcec704e34507d67ef08ffd718f6442dd4890ea7b"
+      },
+      {
+        "path": "src/director/media-loader.js",
+        "sha256": "5192fef2e79bc3b65b442fcb1ec8120e055f6231802c0c3a54b3ef7dbcfbcf7c"
+      },
+      {
+        "path": "src/director/offline.js",
+        "sha256": "dca6d6b28a26590abbdba150b7f0490d5c8586a4b97b7bc095a33e343323c2f2"
+      },
+      {
+        "path": "src/director/packed-story.js",
+        "sha256": "f0db6222d8930c57bf07bb052b058017e2c7f6adcb2cd24047d14a1fd838a7b8"
+      },
+      {
+        "path": "src/director/providers.js",
+        "sha256": "0ef785808b8e7a5071f098010b051713e9fe5bbcd506e646c7bd612a24f82a49"
+      },
+      {
+        "path": "src/director/rooms.js",
+        "sha256": "b5e170a72f01ad02bfc028995b0fab842730cad30367a595b1a85593a558f12a"
+      },
+      {
+        "path": "src/director/schema.js",
+        "sha256": "304dae2c634f86b0611a4a362999b011ad91f69444fbebeecbea53eec5d178b3"
+      },
+      {
+        "path": "src/director/sets.js",
+        "sha256": "a7fc31d608cc86b745d0725f5a39128f836d0d2dd9c52115b48477bba57ca9ac"
+      },
+      {
+        "path": "src/director/shot-variety.js",
+        "sha256": "af8a268e10480c2ff7ed0bf5d5cfedd1d25a9d0b35e5a9865b97416bac5f3cca"
+      },
+      {
+        "path": "src/director/visuals.js",
+        "sha256": "59dfeb71039790a2be6150ab08911042da57ae81b3b396d31598882db5a8ce09"
+      },
+      {
+        "path": "src/foundry/canvas.js",
+        "sha256": "163a84a988e32f1b16532782636c970ecabbb137b8fb8bcf8a71d33c99c37de5"
+      },
+      {
+        "path": "src/foundry/digest.js",
+        "sha256": "2cf311b6155b95dbe99057bd32c466995636bc0454893f0702f38c80870757fb"
+      },
+      {
+        "path": "src/foundry/generator.js",
+        "sha256": "8a2ab0b97daa3b48e406c3e059f4f80abddfbaba60aa8f2c5d817238a6191270"
+      },
+      {
+        "path": "src/foundry/geometry.js",
+        "sha256": "83fe6fd4c5f0880b4d94ab9ce05819f1963671734818905a379ff683f9983db7"
+      },
+      {
+        "path": "src/foundry/hero-recipes.js",
+        "sha256": "af100cd0ed00d56e4d1ee7505661d55cabf3ecb5f24e261c15649458ff9f461c"
+      },
+      {
+        "path": "src/foundry/hero.js",
+        "sha256": "ed7524d04ffa045613d6398ff3316e2bfa08254becb910af9cbf98128bb65c07"
+      },
+      {
+        "path": "src/foundry/import-bundle.js",
+        "sha256": "6a946862dd608636b4efda54666fde04b186f14cf3332b1cc08e38495c5a6584"
+      },
+      {
+        "path": "src/foundry/inspection.js",
+        "sha256": "94dc9abc73a9f1fccc5d9b66df1de639978f70b3cd2310b3721a05850c42388a"
+      },
+      {
+        "path": "src/foundry/instances.js",
+        "sha256": "a288daacd6335af7b8a1c1d64cf966ea735e3628bd764e4eb75de70855a1a23b"
+      },
+      {
+        "path": "src/foundry/lod-meshes.js",
+        "sha256": "1ed9a289b7f11bbfac018497d5bf9b5e1c041f6b7bd8b19cdaff10524181d2ea"
+      },
+      {
+        "path": "src/foundry/lod-policy.js",
+        "sha256": "70f0b1cc169ea5649b48e0250a26caf81144116b8a96e36ede54aac2ea921ecc"
+      },
+      {
+        "path": "src/foundry/material-raster.js",
+        "sha256": "75d8c28bd1326fd8cda471dfe728c8d28d4d9686848b7c93573e3a86454c8135"
+      },
+      {
+        "path": "src/foundry/material-three.js",
+        "sha256": "dde385774901cd38bf31115ca1e087d88c4552166e93050cd83abf57854333cc"
+      },
+      {
+        "path": "src/foundry/materials.js",
+        "sha256": "8ab3ce54ee5c14389a97880611a615bb8a962d7686363982457b5fe4a0344c5d"
+      },
+      {
+        "path": "src/foundry/pack-preview.js",
+        "sha256": "c90f90b8867b962db651fe64aea0481d97cc5d917c4704e5e30a5f1e9acce5a7"
+      },
+      {
+        "path": "src/foundry/packs.js",
+        "sha256": "fc0a7d48d9978a1452376d875d9ed8b0afb1ce845fa79762e6e3dd8e63bd8263"
+      },
+      {
+        "path": "src/foundry/raster.js",
+        "sha256": "5c1e6d1e06729bb070188e053e60fd1bc04e28b4507429dba3a66f6c5dc45741"
+      },
+      {
+        "path": "src/foundry/review-ledger.js",
+        "sha256": "13e18ab703fd335714121fd6677efac6a606c02781cf22da286302e31b035ee6"
+      },
+      {
+        "path": "src/foundry/three.js",
+        "sha256": "80f101cfbce5ee4fa6132457041638c133623ef8f2c3b202ea966924d9396b9d"
+      },
+      {
+        "path": "src/index.jsx",
+        "sha256": "592f2b2821dedadb11fb2042b9cdb7a114820fed9d56ee9a1a0513cd30a48791"
+      },
+      {
+        "path": "src/quality/aids.js",
+        "sha256": "a1367d72d7642717b9ddb5e029585aac6718072f5103a7fcccb851545611a63a"
+      },
+      {
+        "path": "src/quality/composition.js",
+        "sha256": "1ed398367f330ef0cc0f49f405ee330a24a16e8ae01ccc5a9ecd117b54de7f9a"
+      },
+      {
+        "path": "src/quality/crowding.js",
+        "sha256": "6b637aeb2e0766e1a2bd236ec84cfb4d155112973a4c16bc35d8a3025cd8b028"
+      },
+      {
+        "path": "src/quality/motion-check.js",
+        "sha256": "4e1ea0cefd1248d7f82e8b00a2505b24dffa24e1a377ad9f0dda7b06c2284e19"
+      },
+      {
+        "path": "src/quality/preflight.js",
+        "sha256": "a98a2e80667dcd908d79bfa57a81ae3902ad30433471722385a29cf98159c7d2"
+      },
+      {
+        "path": "src/quality/silence.js",
+        "sha256": "b4624824b02af2e5572f272229ecdf7f229f9d204c0e4613cd2e6b5b7ccc71de"
+      },
+      {
+        "path": "src/quality/visibility.js",
+        "sha256": "ef59d398764f46077320e613f570dabe0ca184289a319bc95d41a18722b7c84e"
+      },
+      {
+        "path": "src/studio/director-form.js",
+        "sha256": "85848f5d79f952f5ba9e029dddb93e73b34d62173fe4d8ce4897c1d74d041caa"
+      },
+      {
+        "path": "src/studio/finished.js",
+        "sha256": "394031df126bca658538c72783bbc1928ea3ab3e2103ff4fa7becd22aae2fe58"
+      },
+      {
+        "path": "src/studio/model.js",
+        "sha256": "0d0efb35a73e9154498925723548e9a511669a1031b971f04c93b9d3af6e77b3"
+      },
+      {
+        "path": "src/studio/production.js",
+        "sha256": "ed2e991afccaf8e3705784b006ca020c4ec048040eeca1e80529fb3074f9f568"
+      },
+      {
+        "path": "src/studio/progress.js",
+        "sha256": "b2343d40b10bc99f269d9bfe2d3560e8625b407a7fb2e331c7be77f7773a50b1"
+      },
+      {
+        "path": "src/studio/settings.js",
+        "sha256": "eb5173931267cf6876a8a7fdd22baf5e1a9c401dc53956fe88182e5c9f1f258d"
+      },
+      {
+        "path": "src/studio/visual-picker.js",
+        "sha256": "4a9ff9ced8da0fb5b7b36447999e0afb0e148944d34c75a1dbd9571cc4b663c2"
+      },
+      {
+        "path": "src/templates/blockchain-chapter.js",
+        "sha256": "aca7de0646035a92b3b0c25fe190b4c99d9789f00415f48c3c5c6b97d4896fb2"
+      },
+      {
+        "path": "src/templates/orbit-explainer.js",
+        "sha256": "1d5e89fb851e922096111a839a480a1668d95f856940fb8b21ef97043b9bc56d"
+      },
+      {
+        "path": "src/templates/registry.js",
+        "sha256": "e9358976013b16aa15e207244ccf8c7964bb3a19a1111bff4dcf33ffd2b24445"
+      },
+      {
+        "path": "src/templates/robot-lab.js",
+        "sha256": "ce03b391abf2601fbc2b734f98d0d06d698b91d4a3edd6eb8a83819c3b22164b"
+      },
+      {
+        "path": "src/templates/robot-treasure.js",
+        "sha256": "2ed4bb699d5dd8053c7c76271a906216302a90168f07f75ba6e9981e78558cb2"
+      },
+      {
+        "path": "src/visual/assets.js",
+        "sha256": "0d621a157f7430fe5f086fc563347333f9c50058348378d5361f7de63ad2c0ae"
+      },
+      {
+        "path": "src/visual/catalog-data.js",
+        "sha256": "308dd611707ad5febff7351824c447145377f4a1a5169be6971be50f0efd333e"
+      },
+      {
+        "path": "src/visual/catalog-hero.js",
+        "sha256": "1496c250c49dc0ec2a42c275de35ca35f3e7eb067cc20a1bbeedd2030ad4a44b"
+      },
+      {
+        "path": "src/visual/catalog-rig.js",
+        "sha256": "7f586ca5ca77b79c925eaec59f9b6fb73732b74f3a403fe78b45979ffdc71515"
+      },
+      {
+        "path": "src/visual/catalog.js",
+        "sha256": "527a5f1e5abc81ed5db2ffab582aaaa7e5f6df6eba9cd2afa79e50593e8c8dfc"
+      },
+      {
+        "path": "src/visual/cinematic-lights.js",
+        "sha256": "aadcd649185c18cc03e8d8637016308ef53d7b53093fc7dc3dc0d7a7befc340f"
+      },
+      {
+        "path": "src/visual/cinematic-post.js",
+        "sha256": "6545a82a77212e52b581160365a4666dd1886d3244fce64bc574f5f9df4a65a2"
+      },
+      {
+        "path": "src/visual/crafted.js",
+        "sha256": "d72f201d0cd6202cafd0fc3496cdaba3c40fc570e5a2a82acf127c2ee2e37ce8"
+      },
+      {
+        "path": "src/visual/draw-charts.js",
+        "sha256": "3a2dcd75f9c9ae5fe52eb3aee3111785eabc6144c38427ababe6fc05d8127287"
+      },
+      {
+        "path": "src/visual/draw-composition.js",
+        "sha256": "a602391f08b9385c2f04a85469384abbfcf34744b127fdc9eaee4d0b3aaf3246"
+      },
+      {
+        "path": "src/visual/draw-diagrams.js",
+        "sha256": "6c919c4590d454909f6e3fbc06dfc02d18dc60cf4ec6b4784d7cee1f1021c0bc"
+      },
+      {
+        "path": "src/visual/draw-graph.js",
+        "sha256": "19c276ae9a6ed90c480aaace9043d8a400e53785771b8c1b8e35a72fc62b353f"
+      },
+      {
+        "path": "src/visual/draw-overlays.js",
+        "sha256": "5127a8baa043e89fb032e924fa1ebee275ce11ea6613085fc07791a42f685568"
+      },
+      {
+        "path": "src/visual/fidelity-effects.js",
+        "sha256": "2257e68ca0bbccc3ff2a50e740f4e73ca72c0264ca2ce5129ca063b4a460de4f"
+      },
+      {
+        "path": "src/visual/fonts.js",
+        "sha256": "387a4fdc21ea830546faf0ff6b723bfbbd06ad276fda51402be6af921dd61ffc"
+      },
+      {
+        "path": "src/visual/lemo-bauhaus.js",
+        "sha256": "ed9a9da6ee3ae17657a65cfb9d2baf9bb0fe0ce1cd53043b95389f02cf343099"
+      },
+      {
+        "path": "src/visual/lemo-memphis/animation.js",
+        "sha256": "c0d3c19f02691164587aa9548b40c200876757b4b9fa191c25edfa180d6a7266"
+      },
+      {
+        "path": "src/visual/lemo-memphis/camera.js",
+        "sha256": "b1e3cf4a0377d0310bf4bed90f79afe6edf12b0f3bd3fad8146dd33eb4fc2e72"
+      },
+      {
+        "path": "src/visual/lemo-memphis/constants.js",
+        "sha256": "c1644ac57e18115f7dbe363adfd250487feb4517e0f4adcec2438c0b7dcdd8e9"
+      },
+      {
+        "path": "src/visual/lemo-memphis/geometry.js",
+        "sha256": "d831be967366abe27c4ac67716b9a9c5a9e4aec6bd345a3ca44c5c8080039821"
+      },
+      {
+        "path": "src/visual/lemo-memphis/index.js",
+        "sha256": "cc89f8819853c3721c29f2b25dfb71613476eef18d17101a861729fa8efad8e8"
+      },
+      {
+        "path": "src/visual/lemo-memphis/LICENSE.txt",
+        "sha256": "a0149a4f8a325ed1573f59cab481009a7bece9eb2ef7a1322999f63817a3fcb8"
+      },
+      {
+        "path": "src/visual/lemo-memphis/materials.js",
+        "sha256": "9023fd1cab2252e27ee3d15a93a215225f8ba8404ae1fa48135ca18453a8fe09"
+      },
+      {
+        "path": "src/visual/lemo-memphis/people.js",
+        "sha256": "ea47e9433d36325f71073f00f7c7a925d94075cd425e60eb010a8e741660ac88"
+      },
+      {
+        "path": "src/visual/lemo-memphis/post.js",
+        "sha256": "616c449e5a7a7e2e70ac07baa17cb61b57d134eddb44cd18b3488aa33b52a88c"
+      },
+      {
+        "path": "src/visual/lemo-memphis/PROVENANCE.json",
+        "sha256": "627f00a2cec7b344894cfc991ed2f18cea7af417203cc6559d0ab0e3b3b34bab"
+      },
+      {
+        "path": "src/visual/lemo-memphis/world.js",
+        "sha256": "5e0efbaa24eaf15010d7c0cfff3205d70f3f48ee7ea8c14cd545aec30b7e1346"
+      },
+      {
+        "path": "src/visual/lighting-parity.js",
+        "sha256": "24f8ebf43da790d621b014bba726dc908e647c4482261be1586fb408e32b72e6"
+      },
+      {
+        "path": "src/visual/media-registry.js",
+        "sha256": "4e785161f0fffcf34d81bc523c79e5b6376b413168546cd4221ac4ac20498ea3"
+      },
+      {
+        "path": "src/visual/mesh.js",
+        "sha256": "0737ecfe8b368c673f9babcc0fa4842b6b49098b349a72aba5a8ede40dc30f7c"
+      },
+      {
+        "path": "src/visual/pbr-textures.js",
+        "sha256": "2e058463a9eb56f1bd52265982ea6d339f84f4c40e67c562a3747decb37afe47"
+      },
+      {
+        "path": "src/visual/pbr.js",
+        "sha256": "6be07395eb9c65423fa9f25849af0d322abe5ecf0b2ed8ebf4dfbe621c5fa830"
+      },
+      {
+        "path": "src/visual/preview-media.js",
+        "sha256": "c5b60208222acdb1b32478b28f3200541cff6fb79b9233b086cba1b3e9eedeba"
+      },
+      {
+        "path": "src/visual/primitives.js",
+        "sha256": "e181ba186dd891f5aaba26e8016f34e8155463f90b6ba53c0ff5974b11529fd6"
+      },
+      {
+        "path": "src/visual/science3d-three.js",
+        "sha256": "6f7b6f3434e5923d7363402c333fa95c604ff67593d4621edf50f843bc5755b6"
+      },
+      {
+        "path": "src/visual/three-backend.js",
+        "sha256": "fbe2c611a910379793d04ab0bbff0ec8daf66608b0253e5d43165a05baa909b3"
+      },
+      {
+        "path": "src/visual/vectors.js",
+        "sha256": "332ad01f353a2bd2c97a3b9814d57dc76aaa3392e6f3ae4ec8309899b8be6857"
+      }
+    ]
+  },
+  "finalSourceFingerprint": {
+    "algorithm": "SHA-256 of sorted path/hash records",
+    "digest": "2d99c57c1c8519cec866cf9c1f9c3f342834b96ec7c6c2514c8752acb21d8811",
+    "files": [
+      {
+        "path": "examples/lemo02-memphis-native.json",
+        "sha256": "19bbbf0af4ae2736a125888df80e1b7b8f5c2d0ff8d330bdce8a10eb29907a0b"
+      },
+      {
+        "path": "package-lock.json",
+        "sha256": "25266be45e854744a4b25120f9e1d2715be04ba85590381bdcd734ee8c181635"
+      },
+      {
+        "path": "package.json",
+        "sha256": "7418f183ed4a76e42fa08aa339a5db355caec9257c8a46324d33fc4e4bc0c252"
+      },
+      {
+        "path": "src/core/aim.js",
+        "sha256": "d38bd6fcc3ba80bdd43daab554384a19f1593b7641afeeb83811c58bff0edc05"
+      },
+      {
+        "path": "src/core/body.js",
+        "sha256": "a51c9e65ca527b85aa0eb6714a84d47c7eb226209987a74482c6f2cf48d95105"
+      },
+      {
+        "path": "src/core/calm.js",
+        "sha256": "15b062f447549458668afd967809457e48f093bf55ad56ac5bc72057958a9746"
+      },
+      {
+        "path": "src/core/charts.js",
+        "sha256": "83f0688e51f801c2916537dcdc3fd5f106a7bda49219a6f4073699ec4c4cf9e0"
+      },
+      {
+        "path": "src/core/cinematography.js",
+        "sha256": "b3b3b4048c6cf2860faf0b6aeb30d2aaa88490e6260960bb741e1cb3c0f1cb7a"
+      },
+      {
+        "path": "src/core/composition.js",
+        "sha256": "fc68938e3a6ae166483862c1556ce740b6f55d3b55ee6fdbcd577f6036df763d"
+      },
+      {
+        "path": "src/core/contract.js",
+        "sha256": "254088f67990e5e442c56861b35abd787566033e365f49d9dcce494a49f02773"
+      },
+      {
+        "path": "src/core/diagrams.js",
+        "sha256": "eed39ddd5afd09a2fbfc9d6c98b3fa644e7007b2c8bdef8947f3caae613e3b82"
+      },
+      {
+        "path": "src/core/dialogue.js",
+        "sha256": "7769249ea251077ce9a8697a502265c63b0da644b057bdd6896db8048292c652"
+      },
+      {
+        "path": "src/core/draw-film.js",
+        "sha256": "1f707eca6d45e24bb59cfc2b46532f199254ddcaf8c3cb59f1f669df1fe9b889"
+      },
+      {
+        "path": "src/core/exact.js",
+        "sha256": "cf50199325cc9e6da4a783ede34de4882ee4796585fdfdfc6c7990c6159b0ea6"
+      },
+      {
+        "path": "src/core/expr.js",
+        "sha256": "7d164c141d29e63dab8181a6d6179a3d7f9a789c2b84fcc0331267fc29609f10"
+      },
+      {
+        "path": "src/core/fidelity.js",
+        "sha256": "57ee4dfb6b977b019638d0f6544b12bcc7765be43beb58283829ccd4dbf5eb1c"
+      },
+      {
+        "path": "src/core/font-metrics.js",
+        "sha256": "2538cdf741eec60a105ee7748d9413e203eb98606a4da53e9fd20e43ba6ea80c"
+      },
+      {
+        "path": "src/core/formats.js",
+        "sha256": "cde6f69cf14dad8cc9a689e4272ac40437b95e14ff90bb8bf89a604aee35a716"
+      },
+      {
+        "path": "src/core/graph.js",
+        "sha256": "cee7b378ddc3e75af6397b55132f9448a01d372a1dc2ee11e9c914e6b8aabe7c"
+      },
+      {
+        "path": "src/core/hero-characters.js",
+        "sha256": "f18db1b0bbe32244a91263f0868798624b0b6780d6b3ccf6bdcdb22cfe1854c4"
+      },
+      {
+        "path": "src/core/identity.js",
+        "sha256": "7139c10c7ab37aeb8ccf623f17b4c3475b2fe045c64fef11aca26aa6afc46261"
+      },
+      {
+        "path": "src/core/interaction.js",
+        "sha256": "660ae6e674afd3d8f99794d31da7310f913222f1752a3b1c3f6aa4b9bffcdf5d"
+      },
+      {
+        "path": "src/core/lemo-bauhaus.js",
+        "sha256": "206c273adc061b6e2eef14706b094fdbb2e897f0bbf3ce31649938f521651c71"
+      },
+      {
+        "path": "src/core/lemo-scenes.js",
+        "sha256": "2b78c01671f6399720de22dc7b31c4b41cd6eecab4c0f24e1490f3036e4ca8c6"
+      },
+      {
+        "path": "src/core/locomotion.js",
+        "sha256": "4b272d6d0bc43831831ee018cd072e2ec024c7b6d98c74287a0f64a0a324edc3"
+      },
+      {
+        "path": "src/core/math.js",
+        "sha256": "73970426d00cc30cf5bdea1e6d0e0881611cdf6914917e029015240aae9fba1d"
+      },
+      {
+        "path": "src/core/media.js",
+        "sha256": "54d7b43bdff975885d954ef1892b0d87d35876d86c2be5a9f123bdc145369e1f"
+      },
+      {
+        "path": "src/core/motion.js",
+        "sha256": "2879ce3f84681a23f128a15aa268dd6b35cac8422be49d5de30c00acf5daa329"
+      },
+      {
+        "path": "src/core/overlays.js",
+        "sha256": "8a686313b9158bac726faf456c3b1ec4bcac854899fe23de156a885e8d7df9d3"
+      },
+      {
+        "path": "src/core/presets.js",
+        "sha256": "7bb5945f103f0125fc513a4d76d8b2f4d95742b33fd9552ea4c5c20fdea09416"
+      },
+      {
+        "path": "src/core/reels-layout.js",
+        "sha256": "073fec0a037463d5da9cc3acec0298132218ac33364773fe5d1b72fed03bfbde"
+      },
+      {
+        "path": "src/core/reels.js",
+        "sha256": "e269dcee54f5de5b431ff8ca86cbf951a5a9785bac32912b167035538f43d750"
+      },
+      {
+        "path": "src/core/render-budget.js",
+        "sha256": "783f12f74d504323992191f7e39fb6b33f4253e2169d0acec025694677f49783"
+      },
+      {
+        "path": "src/core/render-profiles.js",
+        "sha256": "74b99fc2560c1856377bcded0e1d1f332eb1cd9fc4da1faef8bd4a6ac32a5345"
+      },
+      {
+        "path": "src/core/render-quality.js",
+        "sha256": "45337b3f0419a7ee62e145f15b09f3cfbfd31b8769f1cd1a7eca3a412a273be6"
+      },
+      {
+        "path": "src/core/science3d.js",
+        "sha256": "40055374a89c6e9b5b2525da8fa0d31d88f0a1af16d350c2516f91fc33e6119d"
+      },
+      {
+        "path": "src/core/singles.js",
+        "sha256": "bab2ae90b18013440912eafd11c6c27893aab8d866964d2eec97692723624085"
+      },
+      {
+        "path": "src/core/speech.js",
+        "sha256": "8f60dc6215a3b8d31a7bf6b8bbe202beaf5c0aa00435be2e6e49afe4f7c08be3"
+      },
+      {
+        "path": "src/core/staging.js",
+        "sha256": "876bee10133024337ccbd12aad72d5bc009c36d85c690c5100790f74467af2a9"
+      },
+      {
+        "path": "src/core/surface.js",
+        "sha256": "53278269989b2be6d2c0de00b1b0d6b2647e05aebf269159d88cd928fa3afa43"
+      },
+      {
+        "path": "src/core/talk.js",
+        "sha256": "93a4e14e74160e308593e91cf3fa5a619e1c0cc33d19a92fd905947ee67f448b"
+      },
+      {
+        "path": "src/core/timeline.js",
+        "sha256": "c4f1025639fc332f22c01887128d62291c97098982109474e715731eea652067"
+      },
+      {
+        "path": "src/core/turnsteps.js",
+        "sha256": "96b4e7f71af02b4e830478c90d38d00ce982b5aabcfcf0f01649b51860a2eb8c"
+      },
+      {
+        "path": "src/director/aids.js",
+        "sha256": "2d58baca0ea5f29748588f1a971c86ec2fa9605bfc6f30d5a50aebc4ec25d284"
+      },
+      {
+        "path": "src/director/catalog.js",
+        "sha256": "97e90a2b7793d4b7b57c8f355450c87fc2f8b34f2660b61d64d6937f18e80d3a"
+      },
+      {
+        "path": "src/director/dialogue.js",
+        "sha256": "30e57ebdb5eabfb0c4a8f84684e736bf5296f6e07f5510bcb93b853ace10162f"
+      },
+      {
+        "path": "src/director/foundry.js",
+        "sha256": "6ed7925c392c4212dd7b23c527d557c9ad501502968be189a96182ffc9714336"
+      },
+      {
+        "path": "src/director/identity-evidence.js",
+        "sha256": "fe8edfa6971930b022c825ccd8c749adf85f2135a34b8a3239178019a7cac1b3"
+      },
+      {
+        "path": "src/director/identity-story.js",
+        "sha256": "af39138cf9d13419d4c03677b74d26eb289dbee0a4f6dfebbd000e8a011407be"
+      },
+      {
+        "path": "src/director/index.js",
+        "sha256": "a322e11b6c61cbfb49177cac01265b3f90126a303fbb4131ea0c4fb0738cf39d"
+      },
+      {
+        "path": "src/director/math-compile.js",
+        "sha256": "c9332a96c0fe675e68d68a28a664c3433f5f7216ddb1500efe292206d480cbe7"
+      },
+      {
+        "path": "src/director/math-loader.js",
+        "sha256": "68959a7cd225d6f0421c194fcec704e34507d67ef08ffd718f6442dd4890ea7b"
+      },
+      {
+        "path": "src/director/media-loader.js",
+        "sha256": "5192fef2e79bc3b65b442fcb1ec8120e055f6231802c0c3a54b3ef7dbcfbcf7c"
+      },
+      {
+        "path": "src/director/offline.js",
+        "sha256": "dca6d6b28a26590abbdba150b7f0490d5c8586a4b97b7bc095a33e343323c2f2"
+      },
+      {
+        "path": "src/director/packed-story.js",
+        "sha256": "f0db6222d8930c57bf07bb052b058017e2c7f6adcb2cd24047d14a1fd838a7b8"
+      },
+      {
+        "path": "src/director/providers.js",
+        "sha256": "0ef785808b8e7a5071f098010b051713e9fe5bbcd506e646c7bd612a24f82a49"
+      },
+      {
+        "path": "src/director/rooms.js",
+        "sha256": "b5e170a72f01ad02bfc028995b0fab842730cad30367a595b1a85593a558f12a"
+      },
+      {
+        "path": "src/director/schema.js",
+        "sha256": "304dae2c634f86b0611a4a362999b011ad91f69444fbebeecbea53eec5d178b3"
+      },
+      {
+        "path": "src/director/sets.js",
+        "sha256": "a7fc31d608cc86b745d0725f5a39128f836d0d2dd9c52115b48477bba57ca9ac"
+      },
+      {
+        "path": "src/director/shot-variety.js",
+        "sha256": "af8a268e10480c2ff7ed0bf5d5cfedd1d25a9d0b35e5a9865b97416bac5f3cca"
+      },
+      {
+        "path": "src/director/visuals.js",
+        "sha256": "59dfeb71039790a2be6150ab08911042da57ae81b3b396d31598882db5a8ce09"
+      },
+      {
+        "path": "src/foundry/canvas.js",
+        "sha256": "163a84a988e32f1b16532782636c970ecabbb137b8fb8bcf8a71d33c99c37de5"
+      },
+      {
+        "path": "src/foundry/digest.js",
+        "sha256": "2cf311b6155b95dbe99057bd32c466995636bc0454893f0702f38c80870757fb"
+      },
+      {
+        "path": "src/foundry/generator.js",
+        "sha256": "8a2ab0b97daa3b48e406c3e059f4f80abddfbaba60aa8f2c5d817238a6191270"
+      },
+      {
+        "path": "src/foundry/geometry.js",
+        "sha256": "83fe6fd4c5f0880b4d94ab9ce05819f1963671734818905a379ff683f9983db7"
+      },
+      {
+        "path": "src/foundry/hero-recipes.js",
+        "sha256": "af100cd0ed00d56e4d1ee7505661d55cabf3ecb5f24e261c15649458ff9f461c"
+      },
+      {
+        "path": "src/foundry/hero.js",
+        "sha256": "ed7524d04ffa045613d6398ff3316e2bfa08254becb910af9cbf98128bb65c07"
+      },
+      {
+        "path": "src/foundry/import-bundle.js",
+        "sha256": "6a946862dd608636b4efda54666fde04b186f14cf3332b1cc08e38495c5a6584"
+      },
+      {
+        "path": "src/foundry/inspection.js",
+        "sha256": "94dc9abc73a9f1fccc5d9b66df1de639978f70b3cd2310b3721a05850c42388a"
+      },
+      {
+        "path": "src/foundry/instances.js",
+        "sha256": "a288daacd6335af7b8a1c1d64cf966ea735e3628bd764e4eb75de70855a1a23b"
+      },
+      {
+        "path": "src/foundry/lod-meshes.js",
+        "sha256": "1ed9a289b7f11bbfac018497d5bf9b5e1c041f6b7bd8b19cdaff10524181d2ea"
+      },
+      {
+        "path": "src/foundry/lod-policy.js",
+        "sha256": "70f0b1cc169ea5649b48e0250a26caf81144116b8a96e36ede54aac2ea921ecc"
+      },
+      {
+        "path": "src/foundry/material-raster.js",
+        "sha256": "75d8c28bd1326fd8cda471dfe728c8d28d4d9686848b7c93573e3a86454c8135"
+      },
+      {
+        "path": "src/foundry/material-three.js",
+        "sha256": "dde385774901cd38bf31115ca1e087d88c4552166e93050cd83abf57854333cc"
+      },
+      {
+        "path": "src/foundry/materials.js",
+        "sha256": "8ab3ce54ee5c14389a97880611a615bb8a962d7686363982457b5fe4a0344c5d"
+      },
+      {
+        "path": "src/foundry/pack-preview.js",
+        "sha256": "c90f90b8867b962db651fe64aea0481d97cc5d917c4704e5e30a5f1e9acce5a7"
+      },
+      {
+        "path": "src/foundry/packs.js",
+        "sha256": "fc0a7d48d9978a1452376d875d9ed8b0afb1ce845fa79762e6e3dd8e63bd8263"
+      },
+      {
+        "path": "src/foundry/raster.js",
+        "sha256": "5c1e6d1e06729bb070188e053e60fd1bc04e28b4507429dba3a66f6c5dc45741"
+      },
+      {
+        "path": "src/foundry/review-ledger.js",
+        "sha256": "13e18ab703fd335714121fd6677efac6a606c02781cf22da286302e31b035ee6"
+      },
+      {
+        "path": "src/foundry/three.js",
+        "sha256": "80f101cfbce5ee4fa6132457041638c133623ef8f2c3b202ea966924d9396b9d"
+      },
+      {
+        "path": "src/index.jsx",
+        "sha256": "592f2b2821dedadb11fb2042b9cdb7a114820fed9d56ee9a1a0513cd30a48791"
+      },
+      {
+        "path": "src/quality/aids.js",
+        "sha256": "a1367d72d7642717b9ddb5e029585aac6718072f5103a7fcccb851545611a63a"
+      },
+      {
+        "path": "src/quality/composition.js",
+        "sha256": "1ed398367f330ef0cc0f49f405ee330a24a16e8ae01ccc5a9ecd117b54de7f9a"
+      },
+      {
+        "path": "src/quality/crowding.js",
+        "sha256": "6b637aeb2e0766e1a2bd236ec84cfb4d155112973a4c16bc35d8a3025cd8b028"
+      },
+      {
+        "path": "src/quality/motion-check.js",
+        "sha256": "4e1ea0cefd1248d7f82e8b00a2505b24dffa24e1a377ad9f0dda7b06c2284e19"
+      },
+      {
+        "path": "src/quality/preflight.js",
+        "sha256": "a98a2e80667dcd908d79bfa57a81ae3902ad30433471722385a29cf98159c7d2"
+      },
+      {
+        "path": "src/quality/silence.js",
+        "sha256": "b4624824b02af2e5572f272229ecdf7f229f9d204c0e4613cd2e6b5b7ccc71de"
+      },
+      {
+        "path": "src/quality/visibility.js",
+        "sha256": "ef59d398764f46077320e613f570dabe0ca184289a319bc95d41a18722b7c84e"
+      },
+      {
+        "path": "src/studio/director-form.js",
+        "sha256": "85848f5d79f952f5ba9e029dddb93e73b34d62173fe4d8ce4897c1d74d041caa"
+      },
+      {
+        "path": "src/studio/finished.js",
+        "sha256": "394031df126bca658538c72783bbc1928ea3ab3e2103ff4fa7becd22aae2fe58"
+      },
+      {
+        "path": "src/studio/model.js",
+        "sha256": "0d0efb35a73e9154498925723548e9a511669a1031b971f04c93b9d3af6e77b3"
+      },
+      {
+        "path": "src/studio/production.js",
+        "sha256": "ed2e991afccaf8e3705784b006ca020c4ec048040eeca1e80529fb3074f9f568"
+      },
+      {
+        "path": "src/studio/progress.js",
+        "sha256": "b2343d40b10bc99f269d9bfe2d3560e8625b407a7fb2e331c7be77f7773a50b1"
+      },
+      {
+        "path": "src/studio/settings.js",
+        "sha256": "eb5173931267cf6876a8a7fdd22baf5e1a9c401dc53956fe88182e5c9f1f258d"
+      },
+      {
+        "path": "src/studio/visual-picker.js",
+        "sha256": "4a9ff9ced8da0fb5b7b36447999e0afb0e148944d34c75a1dbd9571cc4b663c2"
+      },
+      {
+        "path": "src/templates/blockchain-chapter.js",
+        "sha256": "aca7de0646035a92b3b0c25fe190b4c99d9789f00415f48c3c5c6b97d4896fb2"
+      },
+      {
+        "path": "src/templates/orbit-explainer.js",
+        "sha256": "1d5e89fb851e922096111a839a480a1668d95f856940fb8b21ef97043b9bc56d"
+      },
+      {
+        "path": "src/templates/registry.js",
+        "sha256": "e9358976013b16aa15e207244ccf8c7964bb3a19a1111bff4dcf33ffd2b24445"
+      },
+      {
+        "path": "src/templates/robot-lab.js",
+        "sha256": "ce03b391abf2601fbc2b734f98d0d06d698b91d4a3edd6eb8a83819c3b22164b"
+      },
+      {
+        "path": "src/templates/robot-treasure.js",
+        "sha256": "2ed4bb699d5dd8053c7c76271a906216302a90168f07f75ba6e9981e78558cb2"
+      },
+      {
+        "path": "src/visual/assets.js",
+        "sha256": "0d621a157f7430fe5f086fc563347333f9c50058348378d5361f7de63ad2c0ae"
+      },
+      {
+        "path": "src/visual/catalog-data.js",
+        "sha256": "308dd611707ad5febff7351824c447145377f4a1a5169be6971be50f0efd333e"
+      },
+      {
+        "path": "src/visual/catalog-hero.js",
+        "sha256": "1496c250c49dc0ec2a42c275de35ca35f3e7eb067cc20a1bbeedd2030ad4a44b"
+      },
+      {
+        "path": "src/visual/catalog-rig.js",
+        "sha256": "7f586ca5ca77b79c925eaec59f9b6fb73732b74f3a403fe78b45979ffdc71515"
+      },
+      {
+        "path": "src/visual/catalog.js",
+        "sha256": "527a5f1e5abc81ed5db2ffab582aaaa7e5f6df6eba9cd2afa79e50593e8c8dfc"
+      },
+      {
+        "path": "src/visual/cinematic-lights.js",
+        "sha256": "aadcd649185c18cc03e8d8637016308ef53d7b53093fc7dc3dc0d7a7befc340f"
+      },
+      {
+        "path": "src/visual/cinematic-post.js",
+        "sha256": "6545a82a77212e52b581160365a4666dd1886d3244fce64bc574f5f9df4a65a2"
+      },
+      {
+        "path": "src/visual/crafted.js",
+        "sha256": "d72f201d0cd6202cafd0fc3496cdaba3c40fc570e5a2a82acf127c2ee2e37ce8"
+      },
+      {
+        "path": "src/visual/draw-charts.js",
+        "sha256": "3a2dcd75f9c9ae5fe52eb3aee3111785eabc6144c38427ababe6fc05d8127287"
+      },
+      {
+        "path": "src/visual/draw-composition.js",
+        "sha256": "a602391f08b9385c2f04a85469384abbfcf34744b127fdc9eaee4d0b3aaf3246"
+      },
+      {
+        "path": "src/visual/draw-diagrams.js",
+        "sha256": "6c919c4590d454909f6e3fbc06dfc02d18dc60cf4ec6b4784d7cee1f1021c0bc"
+      },
+      {
+        "path": "src/visual/draw-graph.js",
+        "sha256": "19c276ae9a6ed90c480aaace9043d8a400e53785771b8c1b8e35a72fc62b353f"
+      },
+      {
+        "path": "src/visual/draw-overlays.js",
+        "sha256": "5127a8baa043e89fb032e924fa1ebee275ce11ea6613085fc07791a42f685568"
+      },
+      {
+        "path": "src/visual/fidelity-effects.js",
+        "sha256": "2257e68ca0bbccc3ff2a50e740f4e73ca72c0264ca2ce5129ca063b4a460de4f"
+      },
+      {
+        "path": "src/visual/fonts.js",
+        "sha256": "387a4fdc21ea830546faf0ff6b723bfbbd06ad276fda51402be6af921dd61ffc"
+      },
+      {
+        "path": "src/visual/lemo-bauhaus.js",
+        "sha256": "ed9a9da6ee3ae17657a65cfb9d2baf9bb0fe0ce1cd53043b95389f02cf343099"
+      },
+      {
+        "path": "src/visual/lemo-memphis/animation.js",
+        "sha256": "c0d3c19f02691164587aa9548b40c200876757b4b9fa191c25edfa180d6a7266"
+      },
+      {
+        "path": "src/visual/lemo-memphis/camera.js",
+        "sha256": "b1e3cf4a0377d0310bf4bed90f79afe6edf12b0f3bd3fad8146dd33eb4fc2e72"
+      },
+      {
+        "path": "src/visual/lemo-memphis/constants.js",
+        "sha256": "c1644ac57e18115f7dbe363adfd250487feb4517e0f4adcec2438c0b7dcdd8e9"
+      },
+      {
+        "path": "src/visual/lemo-memphis/geometry.js",
+        "sha256": "d831be967366abe27c4ac67716b9a9c5a9e4aec6bd345a3ca44c5c8080039821"
+      },
+      {
+        "path": "src/visual/lemo-memphis/index.js",
+        "sha256": "cc89f8819853c3721c29f2b25dfb71613476eef18d17101a861729fa8efad8e8"
+      },
+      {
+        "path": "src/visual/lemo-memphis/LICENSE.txt",
+        "sha256": "a0149a4f8a325ed1573f59cab481009a7bece9eb2ef7a1322999f63817a3fcb8"
+      },
+      {
+        "path": "src/visual/lemo-memphis/materials.js",
+        "sha256": "9023fd1cab2252e27ee3d15a93a215225f8ba8404ae1fa48135ca18453a8fe09"
+      },
+      {
+        "path": "src/visual/lemo-memphis/people.js",
+        "sha256": "ea47e9433d36325f71073f00f7c7a925d94075cd425e60eb010a8e741660ac88"
+      },
+      {
+        "path": "src/visual/lemo-memphis/post.js",
+        "sha256": "616c449e5a7a7e2e70ac07baa17cb61b57d134eddb44cd18b3488aa33b52a88c"
+      },
+      {
+        "path": "src/visual/lemo-memphis/PROVENANCE.json",
+        "sha256": "627f00a2cec7b344894cfc991ed2f18cea7af417203cc6559d0ab0e3b3b34bab"
+      },
+      {
+        "path": "src/visual/lemo-memphis/world.js",
+        "sha256": "5e0efbaa24eaf15010d7c0cfff3205d70f3f48ee7ea8c14cd545aec30b7e1346"
+      },
+      {
+        "path": "src/visual/lighting-parity.js",
+        "sha256": "24f8ebf43da790d621b014bba726dc908e647c4482261be1586fb408e32b72e6"
+      },
+      {
+        "path": "src/visual/media-registry.js",
+        "sha256": "4e785161f0fffcf34d81bc523c79e5b6376b413168546cd4221ac4ac20498ea3"
+      },
+      {
+        "path": "src/visual/mesh.js",
+        "sha256": "0737ecfe8b368c673f9babcc0fa4842b6b49098b349a72aba5a8ede40dc30f7c"
+      },
+      {
+        "path": "src/visual/pbr-textures.js",
+        "sha256": "2e058463a9eb56f1bd52265982ea6d339f84f4c40e67c562a3747decb37afe47"
+      },
+      {
+        "path": "src/visual/pbr.js",
+        "sha256": "6be07395eb9c65423fa9f25849af0d322abe5ecf0b2ed8ebf4dfbe621c5fa830"
+      },
+      {
+        "path": "src/visual/preview-media.js",
+        "sha256": "c5b60208222acdb1b32478b28f3200541cff6fb79b9233b086cba1b3e9eedeba"
+      },
+      {
+        "path": "src/visual/primitives.js",
+        "sha256": "e181ba186dd891f5aaba26e8016f34e8155463f90b6ba53c0ff5974b11529fd6"
+      },
+      {
+        "path": "src/visual/science3d-three.js",
+        "sha256": "6f7b6f3434e5923d7363402c333fa95c604ff67593d4621edf50f843bc5755b6"
+      },
+      {
+        "path": "src/visual/three-backend.js",
+        "sha256": "fbe2c611a910379793d04ab0bbff0ec8daf66608b0253e5d43165a05baa909b3"
+      },
+      {
+        "path": "src/visual/vectors.js",
+        "sha256": "332ad01f353a2bd2c97a3b9814d57dc76aaa3392e6f3ae4ec8309899b8be6857"
+      }
+    ]
+  },
+  "postRenderValidationChanges": {
+    "files": [
+      "src/core/lemo-scenes.js",
+      "src/core/render-quality.js"
+    ],
+    "description": "After the final native film: tightened refusal of ignored camera/world fields and unavailable Draft tier. The rendered example remains valid and the full-quality drawing path is unchanged. Focused negative/boundary tests pass; no further native rerender was needed."
+  }
+}

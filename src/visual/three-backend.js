@@ -15,6 +15,7 @@ import {PBR_LIGHT,pbrParameters,surfaceFor} from './pbr.js';
 import {SOFT,softRadius,heroPart} from '../core/hero-characters.js';
 import {createPostPipeline} from './cinematic-post.js';
 import {createScienceLayer} from './science3d-three.js';
+import {createMemphisScene} from './lemo-memphis/index.js';
 // Explicit real WebGL renderer. No silent fallback. Remotion CI uses software GL.
 // GPU-01: options come from threeOptions(project) (src/core/render-profiles.js); {} = GPU Standard, exactly as at v1.2.
 export function createThreeBackend(options={}){
@@ -95,8 +96,16 @@ export function createThreeBackend(options={}){
  // GPU-09 sci3d-v1: 3D science and maths visuals (src/visual/science3d-three.js), Cinematic only.
  const science=cine?createScienceLayer(THREE,scene):null;
  let width=0,height=0;
+ let lemoKit=null,lemoPost=null;
  function render(state,W,H){
   if(width!==W||height!==H){renderer.setSize(W,H,false);width=W;height=H;}
+  if(state.lemo){
+   if(options.renderProfile!=='cinematic-v1'||options.lemo!=='scene-v1'||state.lemo.scene!=='memphis-diorama')throw Error('Unsupported LEMO scene/profile; no renderer substitution');
+   if(Math.abs(W/H-16/9)>1e-6)throw Error('Memphis native provider requires landscape output');
+   if(!lemoKit){lemoKit=createMemphisScene();lemoPost=lemoKit.createPost(renderer);}
+   renderer.shadowMap.type=THREE.PCFShadowMap;renderer.toneMapping=THREE.NoToneMapping;renderer.toneMappingExposure=1;
+   lemoKit.sample(state.lemo.time);return lemoPost.render(state.lemo.time,Math.round(state.lemo.time*60));
+  }
   const {camera:c,environment:env}=state;camera.aspect=W/H;camera.fov=2*Math.atan(640/c.zoom)*180/Math.PI;camera.position.set(...c.position);camera.lookAt(...c.target);camera.updateProjectionMatrix();
   scene.background=new THREE.Color(env.background);scene.fog=new THREE.Fog(env.background,14,32);floorMat.color.set(env.floor);key.color.set(env.key);rim.color.set(env.rim);
   const f=state.fidelity,detail=f?.surfaceDetail??0;ambient.intensity=f?2-.55*f.contactShadow:2;key.intensity=f?3.2+.65*f.atmosphere:3.2;rim.intensity=f?2.2+.8*f.atmosphere:2.2;floorMat.roughness=f?.surfaceDetail>0?.61:.72;renderer.toneMappingExposure=f?1.25+.06*f.grade:1.25;if(isCrafted(state.look)){ambient.intensity*=CRAFTED.three.ambient;renderer.toneMappingExposure*=CRAFTED.three.exposure;}
@@ -129,7 +138,7 @@ export function createThreeBackend(options={}){
   if(state.scene3d&&!science)throw Error('scene3d (sci3d-v1) needs renderProfile cinematic-v1');science?.update(state.scene3d??null,state.progress);
   if(post)post.render(state,W,H);else renderer.render(scene,camera);return renderer.domElement;
  }
- function dispose(){post?.dispose();science?.dispose();for(const s of texSets.values())for(const t of Object.values(s))t?.dispose();texSets.clear();for(const g of uvGeometries.values())g.dispose();uvGeometries.clear();for(const g of heroGeometries.values())g.dispose();heroGeometries.clear();for(const g of wallGeometries.values())g.dispose();wallGeometries.clear();texCache?.clear?.();
+ function dispose(){lemoKit?.dispose();post?.dispose();science?.dispose();for(const s of texSets.values())for(const t of Object.values(s))t?.dispose();texSets.clear();for(const g of uvGeometries.values())g.dispose();uvGeometries.clear();for(const g of heroGeometries.values())g.dispose();heroGeometries.clear();for(const g of wallGeometries.values())g.dispose();wallGeometries.clear();texCache?.clear?.();
   for(const m of pbrMaterials.values())m.dispose();pbrMaterials.clear();roomTexture?.dispose();pmrem?.dispose();premium.dispose();roughnessMap.dispose();geometry.dispose();for(const g of foundryGeometry.values())g.dispose();floorGeo.dispose();floorMat.dispose();grid.geometry.dispose();grid.material.dispose();for(const m of materialCache.values())m.dispose();for(const g of craftedGeometry.values())g.dispose();for(const m of craftedMaterials.values())m.dispose();key.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss();}
  // DUAL-07 audit repair: the actual WebGL adapter (unmasked when the browser allows it), never a guess.
  function adapter(){try{const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');

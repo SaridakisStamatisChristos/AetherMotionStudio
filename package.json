@@ -19,7 +19,10 @@
     "lemo:setup": "node scripts/lemo-dependency.mjs setup",
     "lemo:check": "node scripts/lemo-dependency.mjs check",
     "lemo:styles": "node scripts/lemo-dependency.mjs styles",
-    "lemo:visual-smoke": "node scripts/lemo-visual-smoke.mjs"
+    "lemo:visual-smoke": "node scripts/lemo-visual-smoke.mjs",
+    "lemo:scenes": "node scripts/lemo-scenes.mjs",
+    "lemo:probe": "node scripts/lemo-scene-probe.mjs",
+    "lemo:audit": "node scripts/lemo-scene-audit.mjs"
   },
   "dependencies": {
     "@mathjax/src": "4.1.3",
